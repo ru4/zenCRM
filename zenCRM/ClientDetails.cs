@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using zenCRM.Classes;
 using zenCRM.Controls;
 using zenCRM.Helpers;
 using zenCRM.Models;
@@ -28,8 +29,6 @@ namespace zenCRM
             InitializeData();
             InitializeFp();
             InitializeIdImages();
-
-
         }
 
         private void InitializeData()
@@ -101,5 +100,12 @@ namespace zenCRM
             _tabControl.TabPages.Add(form);
             this.Close();
          }
+
+        private void CPrint_Click(object sender, EventArgs e)
+        {
+
+            PrintClass p = new PrintClass();
+            p.printClient(_client, _idImages);
+        }
     }
 }

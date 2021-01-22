@@ -42,7 +42,7 @@
             this.cNameLbl.Name = "cNameLbl";
             this.cNameLbl.Size = new System.Drawing.Size(329, 28);
             this.cNameLbl.TabIndex = 1;
-            this.cNameLbl.Text = "أحمد على صالح سالم";
+            this.cNameLbl.Text = "اسم العميل";
             this.cNameLbl.Click += new System.EventHandler(this.CNameLbl_Click);
             this.cNameLbl.MouseEnter += new System.EventHandler(this.ClientListItem_MouseEnter);
             this.cNameLbl.MouseLeave += new System.EventHandler(this.ClientListItem_MouseLeave);
@@ -56,7 +56,7 @@
             this.cAddressLbl.Name = "cAddressLbl";
             this.cAddressLbl.Size = new System.Drawing.Size(329, 19);
             this.cAddressLbl.TabIndex = 2;
-            this.cAddressLbl.Text = "المنصورة، عدن";
+            this.cAddressLbl.Text = "عنوان العميل";
             this.cAddressLbl.Click += new System.EventHandler(this.CAddressLbl_Click);
             this.cAddressLbl.MouseEnter += new System.EventHandler(this.ClientListItem_MouseEnter);
             this.cAddressLbl.MouseLeave += new System.EventHandler(this.ClientListItem_MouseLeave);

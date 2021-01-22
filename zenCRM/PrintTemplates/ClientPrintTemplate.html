@@ -1,0 +1,110 @@
+﻿<html lang="en">
+<head dir="rtl">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طباعة بيانات العميل</title>
+    <style>
+        body
+        {
+            direction: rtl;
+        }
+       
+      
+        table
+        {
+            border: 1px solid #ccc;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        table th
+        {
+            background-color: #F7F7F7;
+            color: #333;
+            font-weight: bold;
+            width: 100px;
+        }
+        table th, table td
+        {
+            padding: 5px;
+            border: 1px solid #ccc;
+        }
+        .name
+        {
+            width: 700px;
+        }
+    </style>
+</head>
+<body>
+    <h1>بيانات شخصية</h1>
+    <div id="dvContents" style="border: 1px dotted black; padding: 5px; width:800px">
+        <table cellspacing="0" rules="all" border="1">
+            <tr>
+                <th>الأسم</th>
+                <td class="name" colspan="3" >{{ client.Name }}</td>
+            </tr>
+            <tr>
+                <th>العنوان</th>
+                <td colspan="3">{{ client.Address }}</td>
+            </tr>
+            <tr>
+                <th>
+                    رقم الجوال
+                </th>
+                <td>
+                    {{ client.Mobile }}
+                </td>
+                <th>
+                    رقم التلفون
+                </th>
+                <td>
+                    {{ client.Tel }}
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <th>رقم الفاكس</th>
+                <td>{{ client.Fax }}</td>
+            </tr>
+            <tr>
+                <th>ملاحظات</th>
+                <td colspan="3" >{{ client.Notes }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <h1>الهويات الشخصية</h1>
+    <div id="dvContents" style="border: 1px dotted black; padding: 5px; width:800px">
+        <table cellspacing="0" rules="all" border="1">
+            <tr>
+                <th>مسجل البصمة</th>
+                <td class="name" colspan="3">{{ hasFingerPrint}}</td>
+            </tr>
+            <tr>
+                <th>
+                    نوع الهوية
+                </th>
+                <th>
+                    رقم الهوية
+                </th>
+                <th>
+                    تاريخ الإصدار
+                </th>
+                <th>
+                    تاريخ الإنتهاء
+                </th>
+
+            </tr>
+            {{#each ids}}
+            <tr>
+                <td>{{IdTypeText}}</td>
+                <td>{{IdNo}}</td>
+                <td>{{IdDateIssue}}</td>
+                <td>{{IdDateExp}}</td>
+
+            </tr>
+            {{/each}}
+        </table>
+    </div>
+</body>
+</html>

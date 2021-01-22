@@ -31,37 +31,37 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ClientDetails));
             this.panel1 = new System.Windows.Forms.Panel();
             this.cLastUpdateLbl = new System.Windows.Forms.Label();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.cNotesLbl = new System.Windows.Forms.Label();
+            this.cMobileLbl = new System.Windows.Forms.Label();
+            this.cFaxLbl = new System.Windows.Forms.Label();
+            this.cTelLbl = new System.Windows.Forms.Label();
+            this.cAddressLbl = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.cAddressTopLbl = new System.Windows.Forms.Label();
+            this.cImagePb = new System.Windows.Forms.PictureBox();
             this.cName = new System.Windows.Forms.Label();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.label15 = new System.Windows.Forms.Label();
-            this.cImagePb = new System.Windows.Forms.PictureBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.cAddressLbl = new System.Windows.Forms.Label();
-            this.cTelLbl = new System.Windows.Forms.Label();
-            this.cFaxLbl = new System.Windows.Forms.Label();
-            this.cMobileLbl = new System.Windows.Forms.Label();
-            this.cNotesLbl = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.cSuspend = new System.Windows.Forms.Button();
             this.cActivate = new System.Windows.Forms.Button();
             this.cPrint = new System.Windows.Forms.Button();
             this.cEdit = new System.Windows.Forms.Button();
-            this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
-            this.flowLayoutPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.cImagePb)).BeginInit();
             this.panel2.SuspendLayout();
-            this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.cImagePb)).BeginInit();
+            this.flowLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).BeginInit();
+            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -93,6 +93,159 @@
             this.cLastUpdateLbl.TabIndex = 13;
             this.cLastUpdateLbl.Text = "1/1/2020 10:10AM";
             // 
+            // panel2
+            // 
+            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(252)))), ((int)(((byte)(252)))));
+            this.panel2.Controls.Add(this.cNotesLbl);
+            this.panel2.Controls.Add(this.cMobileLbl);
+            this.panel2.Controls.Add(this.cFaxLbl);
+            this.panel2.Controls.Add(this.cTelLbl);
+            this.panel2.Controls.Add(this.cAddressLbl);
+            this.panel2.Controls.Add(this.label9);
+            this.panel2.Controls.Add(this.label8);
+            this.panel2.Controls.Add(this.label7);
+            this.panel2.Controls.Add(this.label6);
+            this.panel2.Controls.Add(this.label5);
+            this.panel2.Controls.Add(this.label4);
+            this.panel2.Controls.Add(this.label3);
+            this.panel2.Location = new System.Drawing.Point(7, 114);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(427, 243);
+            this.panel2.TabIndex = 7;
+            // 
+            // cNotesLbl
+            // 
+            this.cNotesLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cNotesLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.cNotesLbl.Location = new System.Drawing.Point(3, 170);
+            this.cNotesLbl.Name = "cNotesLbl";
+            this.cNotesLbl.Size = new System.Drawing.Size(297, 73);
+            this.cNotesLbl.TabIndex = 18;
+            this.cNotesLbl.Text = "ملاحظات خاصة بالعميل";
+            // 
+            // cMobileLbl
+            // 
+            this.cMobileLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cMobileLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.cMobileLbl.Location = new System.Drawing.Point(176, 98);
+            this.cMobileLbl.Name = "cMobileLbl";
+            this.cMobileLbl.Size = new System.Drawing.Size(124, 29);
+            this.cMobileLbl.TabIndex = 17;
+            this.cMobileLbl.Text = "734343434";
+            // 
+            // cFaxLbl
+            // 
+            this.cFaxLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cFaxLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.cFaxLbl.Location = new System.Drawing.Point(17, 69);
+            this.cFaxLbl.Name = "cFaxLbl";
+            this.cFaxLbl.Size = new System.Drawing.Size(102, 29);
+            this.cFaxLbl.TabIndex = 16;
+            this.cFaxLbl.Text = "02333333";
+            // 
+            // cTelLbl
+            // 
+            this.cTelLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cTelLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.cTelLbl.Location = new System.Drawing.Point(176, 69);
+            this.cTelLbl.Name = "cTelLbl";
+            this.cTelLbl.Size = new System.Drawing.Size(124, 29);
+            this.cTelLbl.TabIndex = 15;
+            this.cTelLbl.Text = "02333333";
+            // 
+            // cAddressLbl
+            // 
+            this.cAddressLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cAddressLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.cAddressLbl.Location = new System.Drawing.Point(0, 40);
+            this.cAddressLbl.Name = "cAddressLbl";
+            this.cAddressLbl.Size = new System.Drawing.Size(300, 29);
+            this.cAddressLbl.TabIndex = 14;
+            this.cAddressLbl.Text = "بيوت المصافي، البريقة، عدن";
+            // 
+            // label9
+            // 
+            this.label9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label9.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.label9.ForeColor = System.Drawing.Color.Gray;
+            this.label9.Location = new System.Drawing.Point(125, 69);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(58, 29);
+            this.label9.TabIndex = 13;
+            this.label9.Text = "الفاكس";
+            this.label9.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // label8
+            // 
+            this.label8.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label8.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.label8.ForeColor = System.Drawing.Color.Gray;
+            this.label8.Location = new System.Drawing.Point(306, 170);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(65, 29);
+            this.label8.TabIndex = 12;
+            this.label8.Text = "ملاحظات";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // label7
+            // 
+            this.label7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.label7.Location = new System.Drawing.Point(313, 139);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(106, 23);
+            this.label7.TabIndex = 11;
+            this.label7.Text = "بيانات إضافية";
+            // 
+            // label6
+            // 
+            this.label6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.label6.ForeColor = System.Drawing.Color.Gray;
+            this.label6.Location = new System.Drawing.Point(306, 98);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(65, 29);
+            this.label6.TabIndex = 10;
+            this.label6.Text = "الجوال";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // label5
+            // 
+            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.label5.ForeColor = System.Drawing.Color.Gray;
+            this.label5.Location = new System.Drawing.Point(306, 69);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(65, 29);
+            this.label5.TabIndex = 9;
+            this.label5.Text = "الهاتف";
+            this.label5.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // label4
+            // 
+            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.label4.ForeColor = System.Drawing.Color.Gray;
+            this.label4.Location = new System.Drawing.Point(306, 40);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(65, 29);
+            this.label4.TabIndex = 8;
+            this.label4.Text = "العنوان";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // label3
+            // 
+            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.label3.Location = new System.Drawing.Point(306, 7);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(113, 23);
+            this.label3.TabIndex = 7;
+            this.label3.Text = "بيانات شخصية";
+            // 
             // label2
             // 
             this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -114,6 +267,17 @@
             this.cAddressTopLbl.Size = new System.Drawing.Size(323, 29);
             this.cAddressTopLbl.TabIndex = 4;
             this.cAddressTopLbl.Text = "بيوت المصافي، البريقة، عدن";
+            // 
+            // cImagePb
+            // 
+            this.cImagePb.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cImagePb.Image = global::zenCRM.Properties.Resources.default_user_image;
+            this.cImagePb.Location = new System.Drawing.Point(334, 8);
+            this.cImagePb.Name = "cImagePb";
+            this.cImagePb.Size = new System.Drawing.Size(100, 100);
+            this.cImagePb.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.cImagePb.TabIndex = 3;
+            this.cImagePb.TabStop = false;
             // 
             // cName
             // 
@@ -148,169 +312,17 @@
             this.label15.TabIndex = 8;
             this.label15.Text = "الهويات الشخصية";
             // 
-            // cImagePb
+            // fpCheckImag
             // 
-            this.cImagePb.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cImagePb.Image = global::zenCRM.Properties.Resources.default_user_image;
-            this.cImagePb.Location = new System.Drawing.Point(334, 8);
-            this.cImagePb.Name = "cImagePb";
-            this.cImagePb.Size = new System.Drawing.Size(100, 100);
-            this.cImagePb.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.cImagePb.TabIndex = 3;
-            this.cImagePb.TabStop = false;
-            // 
-            // label3
-            // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.label3.Location = new System.Drawing.Point(306, 7);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(113, 23);
-            this.label3.TabIndex = 7;
-            this.label3.Text = "بيانات شخصية";
-            // 
-            // label4
-            // 
-            this.label4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.label4.ForeColor = System.Drawing.Color.Gray;
-            this.label4.Location = new System.Drawing.Point(306, 40);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(65, 29);
-            this.label4.TabIndex = 8;
-            this.label4.Text = "العنوان";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // label5
-            // 
-            this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.label5.ForeColor = System.Drawing.Color.Gray;
-            this.label5.Location = new System.Drawing.Point(306, 69);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(65, 29);
-            this.label5.TabIndex = 9;
-            this.label5.Text = "الهاتف";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // label6
-            // 
-            this.label6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label6.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.label6.ForeColor = System.Drawing.Color.Gray;
-            this.label6.Location = new System.Drawing.Point(306, 98);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(65, 29);
-            this.label6.TabIndex = 10;
-            this.label6.Text = "الجوال";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // label7
-            // 
-            this.label7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.label7.Location = new System.Drawing.Point(313, 139);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(106, 23);
-            this.label7.TabIndex = 11;
-            this.label7.Text = "بيانات إضافية";
-            // 
-            // label8
-            // 
-            this.label8.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label8.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.label8.ForeColor = System.Drawing.Color.Gray;
-            this.label8.Location = new System.Drawing.Point(306, 170);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(65, 29);
-            this.label8.TabIndex = 12;
-            this.label8.Text = "ملاحظات";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // label9
-            // 
-            this.label9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.label9.ForeColor = System.Drawing.Color.Gray;
-            this.label9.Location = new System.Drawing.Point(125, 69);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(58, 29);
-            this.label9.TabIndex = 13;
-            this.label9.Text = "الفاكس";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.TopRight;
-            // 
-            // cAddressLbl
-            // 
-            this.cAddressLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cAddressLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.cAddressLbl.Location = new System.Drawing.Point(0, 40);
-            this.cAddressLbl.Name = "cAddressLbl";
-            this.cAddressLbl.Size = new System.Drawing.Size(300, 29);
-            this.cAddressLbl.TabIndex = 14;
-            this.cAddressLbl.Text = "بيوت المصافي، البريقة، عدن";
-            // 
-            // cTelLbl
-            // 
-            this.cTelLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cTelLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.cTelLbl.Location = new System.Drawing.Point(176, 69);
-            this.cTelLbl.Name = "cTelLbl";
-            this.cTelLbl.Size = new System.Drawing.Size(124, 29);
-            this.cTelLbl.TabIndex = 15;
-            this.cTelLbl.Text = "02333333";
-            // 
-            // cFaxLbl
-            // 
-            this.cFaxLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cFaxLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.cFaxLbl.Location = new System.Drawing.Point(17, 69);
-            this.cFaxLbl.Name = "cFaxLbl";
-            this.cFaxLbl.Size = new System.Drawing.Size(102, 29);
-            this.cFaxLbl.TabIndex = 16;
-            this.cFaxLbl.Text = "02333333";
-            // 
-            // cMobileLbl
-            // 
-            this.cMobileLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cMobileLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.cMobileLbl.Location = new System.Drawing.Point(176, 98);
-            this.cMobileLbl.Name = "cMobileLbl";
-            this.cMobileLbl.Size = new System.Drawing.Size(124, 29);
-            this.cMobileLbl.TabIndex = 17;
-            this.cMobileLbl.Text = "734343434";
-            // 
-            // cNotesLbl
-            // 
-            this.cNotesLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cNotesLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.cNotesLbl.Location = new System.Drawing.Point(3, 170);
-            this.cNotesLbl.Name = "cNotesLbl";
-            this.cNotesLbl.Size = new System.Drawing.Size(297, 73);
-            this.cNotesLbl.TabIndex = 18;
-            this.cNotesLbl.Text = "ملاحظات خاصة بالعميل";
-            // 
-            // panel2
-            // 
-            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(252)))), ((int)(((byte)(252)))));
-            this.panel2.Controls.Add(this.cNotesLbl);
-            this.panel2.Controls.Add(this.cMobileLbl);
-            this.panel2.Controls.Add(this.cFaxLbl);
-            this.panel2.Controls.Add(this.cTelLbl);
-            this.panel2.Controls.Add(this.cAddressLbl);
-            this.panel2.Controls.Add(this.label9);
-            this.panel2.Controls.Add(this.label8);
-            this.panel2.Controls.Add(this.label7);
-            this.panel2.Controls.Add(this.label6);
-            this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.label4);
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Location = new System.Drawing.Point(7, 114);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(427, 243);
-            this.panel2.TabIndex = 7;
+            this.fpCheckImag.Image = ((System.Drawing.Image)(resources.GetObject("fpCheckImag.Image")));
+            this.fpCheckImag.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.fpCheckImag.Location = new System.Drawing.Point(46, 68);
+            this.fpCheckImag.Margin = new System.Windows.Forms.Padding(3, 10, 3, 10);
+            this.fpCheckImag.Name = "fpCheckImag";
+            this.fpCheckImag.Size = new System.Drawing.Size(306, 160);
+            this.fpCheckImag.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.fpCheckImag.TabIndex = 9;
+            this.fpCheckImag.TabStop = false;
             // 
             // panel3
             // 
@@ -373,6 +385,7 @@
             this.cPrint.TabIndex = 13;
             this.cPrint.Text = "طباعة";
             this.cPrint.UseVisualStyleBackColor = false;
+            this.cPrint.Click += new System.EventHandler(this.CPrint_Click);
             // 
             // cEdit
             // 
@@ -392,18 +405,6 @@
             this.cEdit.UseVisualStyleBackColor = false;
             this.cEdit.Click += new System.EventHandler(this.CEdit_Click);
             // 
-            // fpCheckImag
-            // 
-            this.fpCheckImag.Image = ((System.Drawing.Image)(resources.GetObject("fpCheckImag.Image")));
-            this.fpCheckImag.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.fpCheckImag.Location = new System.Drawing.Point(46, 68);
-            this.fpCheckImag.Margin = new System.Windows.Forms.Padding(3, 10, 3, 10);
-            this.fpCheckImag.Name = "fpCheckImag";
-            this.fpCheckImag.Size = new System.Drawing.Size(306, 160);
-            this.fpCheckImag.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.fpCheckImag.TabIndex = 9;
-            this.fpCheckImag.TabStop = false;
-            // 
             // ClientDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
@@ -419,13 +420,13 @@
             this.RightToLeftLayout = true;
             this.Text = "بيانات العميل";
             this.panel1.ResumeLayout(false);
-            this.flowLayoutPanel1.ResumeLayout(false);
-            this.flowLayoutPanel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.cImagePb)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
-            this.panel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.cImagePb)).EndInit();
+            this.flowLayoutPanel1.ResumeLayout(false);
+            this.flowLayoutPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).EndInit();
+            this.panel3.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
