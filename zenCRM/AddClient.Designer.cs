@@ -51,6 +51,7 @@
             this.cFpReg = new System.Windows.Forms.Button();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.statusBar = new zenCRM.Controls.StatusBar();
+            this.label15 = new System.Windows.Forms.Label();
             this.flowLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).BeginInit();
             this.flowLayoutPanel3.SuspendLayout();
@@ -62,6 +63,7 @@
             // flowLayoutPanel2
             // 
             resources.ApplyResources(this.flowLayoutPanel2, "flowLayoutPanel2");
+            this.flowLayoutPanel2.Controls.Add(this.label15);
             this.flowLayoutPanel2.Controls.Add(this.fpCheckImag);
             this.flowLayoutPanel2.Name = "flowLayoutPanel2";
             // 
@@ -209,6 +211,11 @@
             this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
             this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
             // 
+            // label15
+            // 
+            resources.ApplyResources(this.label15, "label15");
+            this.label15.Name = "label15";
+            // 
             // AddClient
             // 
             resources.ApplyResources(this, "$this");
@@ -219,6 +226,7 @@
             this.Controls.Add(this.flowLayoutPanel2);
             this.Name = "AddClient";
             this.flowLayoutPanel2.ResumeLayout(false);
+            this.flowLayoutPanel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).EndInit();
             this.flowLayoutPanel3.ResumeLayout(false);
             this.flowLayoutPanel3.PerformLayout();
@@ -254,6 +262,7 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.RichTextBox cNotes;
         private Controls.StatusBar statusBar;
+        private System.Windows.Forms.Label label15;
     }
 }
 

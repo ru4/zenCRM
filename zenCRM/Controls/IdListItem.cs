@@ -32,7 +32,6 @@ namespace zenCRM.Controls
         private void CreateBtns()
         {
             var alphaIndex = panel3.Controls.IndexOf(cIdPb);
-            Console.WriteLine(alphaIndex);
 
             
             deleteImg.Text = "حذف";

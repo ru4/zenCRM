@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using zenCRM.Controls;
 using zenCRM.Helpers;
 using zenCRM.Models;
+using zenCRM.Properties;
 
 namespace zenCRM
 {
@@ -25,6 +26,7 @@ namespace zenCRM
 
             _client = client;
             InitializeData();
+            InitializeFp();
             InitializeIdImages();
 
 
@@ -35,6 +37,27 @@ namespace zenCRM
             _idImages = IdImage.GetIdImagesForClient(_client.UId);
             
             cName.Text = _client.Name;
+            cMobileLbl.Text = _client.Mobile;
+            cTelLbl.Text = _client.Tel;
+            cFaxLbl.Text = _client.Fax;
+            cAddressLbl.Text = _client.Address;
+            cNotesLbl.Text = _client.Notes;
+            cAddressTopLbl.Text = _client.Address;
+            cLastUpdateLbl.Text = _client.LastUpdatedDate.ToString();
+        }
+
+        private void InitializeFp()
+        {
+            if (String.IsNullOrWhiteSpace(_client.FpTemplate))
+            {
+
+                fpCheckImag.Image = Resources.fp;
+            }
+            else
+            {
+                fpCheckImag.Image = Resources.fp_succ;
+
+            }
         }
 
 
@@ -73,14 +96,10 @@ namespace zenCRM
 
         private void CEdit_Click(object sender, EventArgs e)
         {
-            
-
             AddClient form = new AddClient(_client);
             form.Text = _client.Name;
             _tabControl.TabPages.Add(form);
             this.Close();
-
-
-        }
+         }
     }
 }

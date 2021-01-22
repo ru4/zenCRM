@@ -35,6 +35,7 @@ namespace zenCRM.Models
         public string IdNo { get; set; }
         public string IdDateIssue { get; set; }
         public string IdDateExp { get; set; }
+        [Index]
         public string ImageName { get; set; }
         public string ClientUId { get; set; }
 
@@ -71,11 +72,26 @@ namespace zenCRM.Models
             return this;
         }
 
+
         public static void SaveMany(IEnumerable<IdImage> idImages)
         {
             var repository = new SimpleRepository(provider);
 
             repository.AddMany<IdImage>(idImages);
+
+        }
+
+        public static void Delete(string imageName)
+        {
+            var repository = new SimpleRepository(provider);
+            IdImage x = (from idImage in repository.All<IdImage>()
+                    where idImage.ImageName == imageName
+                    select idImage).FirstOrDefault();
+            if (x != null)
+            {
+                repository.Delete<IdImage>(x.Id);
+               
+            }
 
         }
 

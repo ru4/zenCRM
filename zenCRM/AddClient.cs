@@ -20,9 +20,14 @@ namespace zenCRM
         private string _cName;
         private string _cFpTemplate;
 
+        private JacksiroKe.MdiTabCtrl.TabControl _tabControl = Utilities.tabControl;
+
         private IQueryable<Client> clients;
 
-        Client _client = new Client();
+        //for edit client
+        Client _client;
+        public IQueryable<IdImage> _idImages;
+        //
 
         private string fpTemplate;
         public List<List<string>> idDataList = new List<List<string>>();
@@ -33,10 +38,12 @@ namespace zenCRM
         {
             InitializeComponent();
             _client = client;
+            _idImages = IdImage.GetIdImagesForClient(_client.UId);
 
             ReInitialize();
+
             InitializeEdit();
-            DisplayMessage("أضف بيانات العميل", true);
+            DisplayMessage("تعديل بيانات العميل", true);
 
 
         }
@@ -53,8 +60,27 @@ namespace zenCRM
         private void InitializeEdit()
         {
             cName.Text = _client.Name;
-            cMobile.Text = _client.
+            cMobile.Text = _client.Mobile;
+            cTel.Text = _client.Tel;
+            cFax.Text = _client.Fax;
+            cAddress.Text = _client.Address;
+            cNotes.Text = _client.Notes;
+            fpTemplate = _client.FpTemplate;
 
+            InitializeFp();
+            populateIdImagesEdit();
+            InitializeIdImages();
+
+        }
+        private void populateIdImagesEdit()
+        {
+            foreach(IdImage idImage in _idImages)
+            {
+                string imageLocation = Utilities.idImagePath + idImage.ImageName;
+
+                idDataList.Add(new List<string>{ imageLocation, idImage.IdNo, idImage.IdType.ToString(),
+                    idImage.IdDateIssue, idImage.IdDateExp });
+            }
         }
         private void ReInitialize()
         {
@@ -78,25 +104,26 @@ namespace zenCRM
         }
         private void InitializeFp()
         {
-            if (fpTemplate == null)
+            if (String.IsNullOrWhiteSpace(fpTemplate))
             {
 
-                fpCheckImag.Image = Resources.fp; ;
+                fpCheckImag.Image = Resources.fp;
                 fpCheckImag.Cursor = Cursors.Default;
-
+                cFpReg.Text = "إضافة بصمة";
             }
             else
             {
                 fpCheckImag.Image = Resources.fp_succ;
                 fpCheckImag.Cursor = Cursors.Hand;
+                cFpReg.Text = "تعديل بصمة";
+
             }
         }
 
         private void InitializeIdImages()
         {
-            if (idDataList.Count == 0) return;
             flowLayoutPanel2.Controls.OfType<IdListItem>().ToList().ForEach(idListItem => idListItem.Dispose());
-
+            if (idDataList.Count == 0) return;
             foreach (List<string> idData in idDataList)
             {
                 IdListItem idListItem = new IdListItem();
@@ -132,8 +159,13 @@ namespace zenCRM
                                      MessageBoxButtons.YesNo);
             if (confirmResult == DialogResult.Yes)
             {
-                File.Delete(imageLocation);
 
+                //delete fom db if exisit
+
+                string imageName = Path.GetFileName(imageLocation);
+                IdImage.Delete(imageName);
+
+                File.Delete(imageLocation);
                 //myList.Add(new List<string> { imageLocation, idType });
                 idDataList.RemoveAll(subList => subList.Contains(imageLocation));
                 InitializeIdImages();
@@ -163,7 +195,9 @@ namespace zenCRM
         {
             IDataProvider provider = Database.provider;
 
-            Client client = new Client();
+            Client client = _client != null ? _client: new Client();
+            client.UId = _client != null ? _client.UId :  Guid.NewGuid().ToString();
+
             Client resultClient;
 
             List<IdImage> idImages = new List<IdImage>();
@@ -180,19 +214,29 @@ namespace zenCRM
             }
             else { DisplayMessage("أضف اسما!", false); return; }
 
-            if (_cFpTemplate != null) client.FpTemplate = _cFpTemplate;
+            if (!String.IsNullOrWhiteSpace(fpTemplate)) client.FpTemplate = _cFpTemplate;
 
-            client.CreatedDate = DateTime.Now;
+            client.Mobile = cMobile.Text;
+            client.Tel = cTel.Text;
+            client.Fax = cFax.Text;
+            client.Address = cAddress.Text;
+            client.Notes = cNotes.Text;
+
+            if(_client == null) client.CreatedDate = DateTime.Now;
+
             client.LastUpdatedDate = DateTime.Now;
 
-            client.UId = Guid.NewGuid().ToString();
+
 
             //id images
             foreach (List<string> idData in idDataList)
             {
+                string imageName = Path.GetFileName(idData[0]);
+                if (IdImage.Get(imageName) != null) continue;
+
                 IdImage idImage = new IdImage();
                 idImage.ClientUId = client.UId;
-                idImage.ImageName = Path.GetFileName(idData[0]);
+                idImage.ImageName = imageName;
                 idImage.IdNo = idData[1];
                 idImage.IdType = Int32.Parse(idData[2]);
                 idImage.IdDateIssue = idData[3];
@@ -210,7 +254,8 @@ namespace zenCRM
                     {
                         idImage.Save();
                     }
-                    resultClient = client.Save();
+
+                    resultClient = _client != null ? client.Update() :client.Save();
 
                     ts.Commit();
                 }
@@ -220,7 +265,16 @@ namespace zenCRM
 
             if (resultClient != null)
             {
-                DisplayMessage("تم اضافة العميل!", true);
+
+                if (_client == null) DisplayMessage("تم إضافة العميل!", true);
+                else
+                {
+                    ClientDetails form = new ClientDetails(_client);
+                    form.Text = _client.Name;
+                    _tabControl.TabPages.Add(form);
+                    this.Close();
+                    return;
+                }
                 InitializeData();
                 ReInitialize();
 
@@ -260,7 +314,7 @@ namespace zenCRM
 
         private void FpCheckImag_Click(object sender, EventArgs e)
         {
-            if (fpTemplate == null) return;
+            if (String.IsNullOrWhiteSpace(fpTemplate)) return;
 
             var confirmResult = MessageBox.Show("هل تريد حذف البصمة?",
                                      "تأكيد الحذف!",

@@ -594,7 +594,6 @@ namespace zenCRM
         private void AddFingerPrintTemplate(string fingerPrintTemplate)
         {
             templateStr = fingerPrintTemplate;
-            Console.WriteLine(templateStr);
 
         }
 

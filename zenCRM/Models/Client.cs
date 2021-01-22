@@ -26,6 +26,7 @@ namespace zenCRM.Models
             Mobile = String.Empty;
             Tel = String.Empty;
             Fax = String.Empty;
+            Address = String.Empty;
             Notes = String.Empty;
             NameNormalizeArabic = String.Empty;
             FpTemplate = String.Empty;
@@ -41,6 +42,7 @@ namespace zenCRM.Models
         public string Name { get; set; }
         public string Tel { get; set; }
         public string Fax { get; set; }
+        public string Address { get; set; }
         public string Notes { get; set; }
         public string Mobile { get; set; }
         public string NameNormalizeArabic { get; set; }
@@ -70,7 +72,17 @@ namespace zenCRM.Models
             repository.Add(this);
             return this;
 
-            
+
+        }
+        public Client Update()
+        {
+            var repository = new SimpleRepository(provider);
+            var x = repository.Update(this);
+            return this;
+
+
+
+
         }
 
         public static IQueryable<Client> GetClients()
@@ -94,7 +106,7 @@ namespace zenCRM.Models
         }
         public static IQueryable<Client> GetClients(int pagenum, int pagesize)
         {
-            
+
             var repository = new SimpleRepository(provider, SimpleRepositoryOptions.RunMigrations);
             var clients = from client in repository.All<Client>().Skip(pagenum * pagesize).Take(pagesize)
 

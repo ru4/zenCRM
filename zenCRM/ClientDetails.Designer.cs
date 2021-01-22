@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ClientDetails));
             this.panel1 = new System.Windows.Forms.Panel();
             this.cLastUpdateLbl = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -54,11 +55,13 @@
             this.cActivate = new System.Windows.Forms.Button();
             this.cPrint = new System.Windows.Forms.Button();
             this.cEdit = new System.Windows.Forms.Button();
+            this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.cImagePb)).BeginInit();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -126,6 +129,7 @@
             // 
             this.flowLayoutPanel1.AutoScroll = true;
             this.flowLayoutPanel1.Controls.Add(this.label15);
+            this.flowLayoutPanel1.Controls.Add(this.fpCheckImag);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Right;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(445, 0);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
@@ -388,6 +392,18 @@
             this.cEdit.UseVisualStyleBackColor = false;
             this.cEdit.Click += new System.EventHandler(this.CEdit_Click);
             // 
+            // fpCheckImag
+            // 
+            this.fpCheckImag.Image = ((System.Drawing.Image)(resources.GetObject("fpCheckImag.Image")));
+            this.fpCheckImag.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.fpCheckImag.Location = new System.Drawing.Point(46, 68);
+            this.fpCheckImag.Margin = new System.Windows.Forms.Padding(3, 10, 3, 10);
+            this.fpCheckImag.Name = "fpCheckImag";
+            this.fpCheckImag.Size = new System.Drawing.Size(306, 160);
+            this.fpCheckImag.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.fpCheckImag.TabIndex = 9;
+            this.fpCheckImag.TabStop = false;
+            // 
             // ClientDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
@@ -409,6 +425,7 @@
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -441,5 +458,6 @@
         private System.Windows.Forms.Button cActivate;
         private System.Windows.Forms.Button cPrint;
         private System.Windows.Forms.Button cEdit;
+        private System.Windows.Forms.PictureBox fpCheckImag;
     }
 }
