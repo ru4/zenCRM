@@ -53,9 +53,10 @@
             this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.cSuspend = new System.Windows.Forms.Button();
-            this.cActivate = new System.Windows.Forms.Button();
+            this.cUnsuspend = new System.Windows.Forms.Button();
             this.cPrint = new System.Windows.Forms.Button();
             this.cEdit = new System.Windows.Forms.Button();
+            this.statusBar = new zenCRM.Controls.StatusBar();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.cImagePb)).BeginInit();
@@ -327,8 +328,9 @@
             // panel3
             // 
             this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.panel3.Controls.Add(this.statusBar);
             this.panel3.Controls.Add(this.cSuspend);
-            this.panel3.Controls.Add(this.cActivate);
+            this.panel3.Controls.Add(this.cUnsuspend);
             this.panel3.Controls.Add(this.cPrint);
             this.panel3.Controls.Add(this.cEdit);
             this.panel3.Location = new System.Drawing.Point(0, 374);
@@ -344,29 +346,31 @@
             this.cSuspend.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.cSuspend.ForeColor = System.Drawing.Color.White;
             this.cSuspend.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.cSuspend.Location = new System.Drawing.Point(7, 36);
+            this.cSuspend.Location = new System.Drawing.Point(7, 16);
             this.cSuspend.Name = "cSuspend";
             this.cSuspend.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cSuspend.Size = new System.Drawing.Size(103, 28);
             this.cSuspend.TabIndex = 16;
             this.cSuspend.Text = "تعطيل";
             this.cSuspend.UseVisualStyleBackColor = false;
+            this.cSuspend.Click += new System.EventHandler(this.CSuspend_Click);
             // 
-            // cActivate
+            // cUnsuspend
             // 
-            this.cActivate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(187)))), ((int)(((byte)(64)))));
-            this.cActivate.FlatAppearance.BorderSize = 0;
-            this.cActivate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cActivate.Font = new System.Drawing.Font("Segoe UI", 7.8F);
-            this.cActivate.ForeColor = System.Drawing.Color.White;
-            this.cActivate.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.cActivate.Location = new System.Drawing.Point(7, 36);
-            this.cActivate.Name = "cActivate";
-            this.cActivate.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.cActivate.Size = new System.Drawing.Size(103, 28);
-            this.cActivate.TabIndex = 15;
-            this.cActivate.Text = "تنشيط";
-            this.cActivate.UseVisualStyleBackColor = false;
+            this.cUnsuspend.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(187)))), ((int)(((byte)(64)))));
+            this.cUnsuspend.FlatAppearance.BorderSize = 0;
+            this.cUnsuspend.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cUnsuspend.Font = new System.Drawing.Font("Segoe UI", 7.8F);
+            this.cUnsuspend.ForeColor = System.Drawing.Color.White;
+            this.cUnsuspend.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.cUnsuspend.Location = new System.Drawing.Point(7, 16);
+            this.cUnsuspend.Name = "cUnsuspend";
+            this.cUnsuspend.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.cUnsuspend.Size = new System.Drawing.Size(103, 28);
+            this.cUnsuspend.TabIndex = 15;
+            this.cUnsuspend.Text = "تنشيط";
+            this.cUnsuspend.UseVisualStyleBackColor = false;
+            this.cUnsuspend.Click += new System.EventHandler(this.CUnsuspend_Click);
             // 
             // cPrint
             // 
@@ -377,7 +381,7 @@
             this.cPrint.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.cPrint.ForeColor = System.Drawing.Color.White;
             this.cPrint.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.cPrint.Location = new System.Drawing.Point(335, 36);
+            this.cPrint.Location = new System.Drawing.Point(335, 16);
             this.cPrint.Margin = new System.Windows.Forms.Padding(5, 3, 3, 3);
             this.cPrint.Name = "cPrint";
             this.cPrint.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -396,7 +400,7 @@
             this.cEdit.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.cEdit.ForeColor = System.Drawing.Color.White;
             this.cEdit.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.cEdit.Location = new System.Drawing.Point(226, 36);
+            this.cEdit.Location = new System.Drawing.Point(224, 16);
             this.cEdit.Name = "cEdit";
             this.cEdit.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cEdit.Size = new System.Drawing.Size(103, 28);
@@ -404,6 +408,20 @@
             this.cEdit.Text = "تعديل";
             this.cEdit.UseVisualStyleBackColor = false;
             this.cEdit.Click += new System.EventHandler(this.CEdit_Click);
+            // 
+            // statusBar
+            // 
+            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.statusBar.Location = new System.Drawing.Point(7, 47);
+            this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
+            this.statusBar.Message = "اشعارات";
+            this.statusBar.MessageType = false;
+            this.statusBar.Name = "statusBar";
+            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.statusBar.Size = new System.Drawing.Size(431, 29);
+            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
+            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
+            this.statusBar.TabIndex = 20;
             // 
             // ClientDetails
             // 
@@ -456,9 +474,10 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Button cSuspend;
-        private System.Windows.Forms.Button cActivate;
+        private System.Windows.Forms.Button cUnsuspend;
         private System.Windows.Forms.Button cPrint;
         private System.Windows.Forms.Button cEdit;
         private System.Windows.Forms.PictureBox fpCheckImag;
+        private Controls.StatusBar statusBar;
     }
 }

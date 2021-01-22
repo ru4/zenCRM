@@ -21,6 +21,8 @@ namespace zenCRM
         private IQueryable<IdImage> _idImages;
         private JacksiroKe.MdiTabCtrl.TabControl _tabControl = Utilities.tabControl;
 
+        private Label cStatusMsg = new Label();
+
         public ClientDetails(Client client)
         {
             InitializeComponent();
@@ -29,12 +31,39 @@ namespace zenCRM
             InitializeData();
             InitializeFp();
             InitializeIdImages();
+
+            InitializeBtns();
         }
 
+        private void InitializeBtns()
+        {
+            if (_client.IsSuspended)
+            {
+                cStatusMsg.Parent = cImagePb;
+                cStatusMsg.Location = new Point(0, cImagePb.Height - 20);
+                cStatusMsg.Size = new Size(cImagePb.Width, 20);
+                cStatusMsg.ForeColor = Color.White;
+                cStatusMsg.TextAlign = ContentAlignment.MiddleCenter;
+                cStatusMsg.BackColor = Color.FromArgb(150, 191, 31, 31);
+                cStatusMsg.Visible = true;
+                cStatusMsg.Text = "معطل";
+                cUnsuspend.Visible = true;
+                cSuspend.Visible = false;
+
+            }
+            else
+            {
+                cStatusMsg.Visible = false;
+                cUnsuspend.Visible = false;
+                cSuspend.Visible = true;
+
+            }
+
+        }
         private void InitializeData()
         {
             _idImages = IdImage.GetIdImagesForClient(_client.UId);
-            
+
             cName.Text = _client.Name;
             cMobileLbl.Text = _client.Mobile;
             cTelLbl.Text = _client.Tel;
@@ -68,7 +97,7 @@ namespace zenCRM
                 string imageLocation = Utilities.idImagePath + idImage.ImageName;
                 IdListItem idListItem = new IdListItem();
                 idListItem.ShowDelBtns = false;
-                idListItem.IdImageLocation = imageLocation;                
+                idListItem.IdImageLocation = imageLocation;
                 idListItem.IdNo = idImage.IdNo;
                 idListItem.IdType = IdType.GetName(idImage.IdType.ToString());
                 idListItem.IdDateIssue = idImage.IdDateIssue.ToString();
@@ -99,13 +128,58 @@ namespace zenCRM
             form.Text = _client.Name;
             _tabControl.TabPages.Add(form);
             this.Close();
-         }
+        }
 
         private void CPrint_Click(object sender, EventArgs e)
         {
 
             PrintClass p = new PrintClass();
             p.printClient(_client, _idImages);
+        }
+
+        private void CSuspend_Click(object sender, EventArgs e)
+        {
+            var confirmResult = MessageBox.Show("هل تريد تعطيل العميل?",
+                            "تأكيد التعطيل!",
+                            MessageBoxButtons.YesNo);
+            if (confirmResult == DialogResult.Yes)
+            {
+                int ret = _client.Suspend();
+                if (ret > 0)
+                {
+                    InitializeBtns();
+                    DisplayMessage("تعم تعطيل العميل!", true);
+                }
+            }
+        }
+
+        private void CUnsuspend_Click(object sender, EventArgs e)
+        {
+            var confirmResult = MessageBox.Show("هل تريد تتشيط العميل?",
+                                     "تأكيد النشيط!",
+                                     MessageBoxButtons.YesNo);
+            if (confirmResult == DialogResult.Yes)
+            {
+                int ret = _client.Unsuspend();
+                if (ret > 0)
+                {
+                    InitializeBtns();
+                    DisplayMessage("تم تنشيط العميل!", true);
+                }
+            }
+        }
+
+
+        private void DisplayMessage(string message, bool normalMessage)
+        {
+            try
+            {
+                Utilities.ShowStatusBar(message, statusBar, normalMessage);
+            }
+            catch (Exception ex)
+            {
+                Utilities.ShowStatusBar(ex.Message, statusBar, false);
+            }
         }
     }
 }

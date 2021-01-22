@@ -91,6 +91,24 @@ namespace zenCRM.Models
 
         }
 
+        public int Suspend()
+        {
+            var repository = new SimpleRepository(provider);
+            this.IsSuspended = true;
+            var x = repository.Update(this);
+            return x;
+
+        }
+
+        public int Unsuspend()
+        {
+            var repository = new SimpleRepository(provider);
+            this.IsSuspended = false;
+            var x = repository.Update(this);
+            return x;
+
+        }
+
         public static IQueryable<Client> GetClients()
         {
             var repository = new SimpleRepository(provider, SimpleRepositoryOptions.RunMigrations);

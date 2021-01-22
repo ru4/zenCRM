@@ -74,6 +74,7 @@ namespace zenCRM
                 ClientListItem listItem = new ClientListItem();
                 listItem.ClinetName = client.Name;
                 listItem.ClientAddress = client.Name;
+                listItem.IsSuspend = client.IsSuspended;
 
                 flowLayoutPanel1.Controls.Add(listItem);
 

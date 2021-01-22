@@ -162,6 +162,7 @@ namespace zenCRM
                             {
                                 clientListItem = new ClientListItem();
                                 clientListItem.ClinetName = client.Name;
+                                clientListItem.IsSuspend = client.IsSuspended;
                                 clientListItem.ClientAddress = client.Name;
                                 clientListItem.ListItemClick += new EventHandler((sender, e) => listItem_Click(sender, e, client));
                                 panel1.Controls.Add(clientListItem);

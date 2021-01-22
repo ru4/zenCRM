@@ -12,6 +12,8 @@ namespace zenCRM.Controls
 {
     public partial class ClientListItem : UserControl
     {
+        private Label cStatusMsg = new Label();
+
         public ClientListItem()
         {
             InitializeComponent();
@@ -21,7 +23,33 @@ namespace zenCRM.Controls
 
         private string _cName;
         private string _cAddress;
+        private Boolean _isSuspend;
         private Image _cImage;
+
+
+
+        public Boolean IsSuspend
+        {
+            get { return _isSuspend; }
+            set
+            {
+                _isSuspend = value;
+                if (_isSuspend)
+                {
+                    cStatusMsg.Parent = cPhoto;
+                    cStatusMsg.Location = new Point(0, cPhoto.Height - 20);
+                    cStatusMsg.Size = new Size(cPhoto.Width, 20);
+                    cStatusMsg.ForeColor = Color.White;
+                    cStatusMsg.TextAlign = ContentAlignment.MiddleCenter;
+                    cStatusMsg.BackColor = Color.FromArgb(150, 191, 31, 31);
+                    cStatusMsg.Visible = true;
+                    cStatusMsg.Text = "معطل";
+                    
+                }
+                else cStatusMsg.Visible = false;
+            }
+        }
+
 
         [Category("Custom Props")]
         public string ClinetName
