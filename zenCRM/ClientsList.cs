@@ -1,0 +1,217 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using zenCRM.Controls;
+using zenCRM.Helpers;
+using zenCRM.Models;
+using zenCRM.Properties;
+
+namespace zenCRM
+{
+    public partial class ClientsList : Form
+    {
+        private IQueryable<Client> clients;
+        private int clientsCount;
+        int currentPage = 0;
+        int currentSize = 10;
+        double allPagesCount;
+
+        Label noResultsLbl = new Label();
+
+        private JacksiroKe.MdiTabCtrl.TabControl _tabControl = Utilities.tabControl;
+
+        Panel IconPanel = new Panel();
+        PictureBox fpIcon = new PictureBox();
+
+        public ClientsList()
+        {
+            InitializeComponent();
+
+            InitializeData();
+            populateClients(null, currentPage, currentSize);
+            InitializeSearchIcons();
+
+            noResultsLbl.Text = "لاتوجد نتائج!";
+        }
+
+        private void InitializeData()
+        {
+           
+        }
+
+        private void populateClients(string q, int pagenum, int pagesize)
+        {
+            if (currentPage < 0) { currentPage = 0; return; }
+
+           
+            if (String.IsNullOrWhiteSpace(q))
+            {
+                clients = Client.GetClients(pagenum, pagesize);
+                clientsCount = Client.GetClients().Count();
+
+            }
+            else
+            {
+                clients = Client.GetClients(q, pagenum, pagesize);
+                clientsCount = Client.GetClients(q,0, 0).Count();
+
+            }
+
+            nextBtn.Visible = (currentSize * (currentPage + 1)) >= clientsCount ? false : true;
+
+            prevBtn.Visible = currentPage==0 ? false : true;
+
+            flowLayoutPanel1.Controls.Clear();
+
+            foreach (Client client in clients)
+            {
+                ClientListItem listItem = new ClientListItem();
+                listItem.ClinetName = client.Name;
+                listItem.ClientAddress = client.Name;
+
+                flowLayoutPanel1.Controls.Add(listItem);
+
+                listItem.ListItemClick += new EventHandler((sender, e) => listItem_Click(sender, e, client));
+            }
+
+            if(clients.Count() == 0) flowLayoutPanel1.Controls.Add(noResultsLbl);
+
+            pageLbl.Text = String.Empty;
+            allPagesCount = Math.Ceiling(((double)clientsCount / (double)pagesize));
+
+            if(allPagesCount>0) pageLbl.Text = String.Format("صفحة {0} من {1}", (currentPage + 1).ToString(), (allPagesCount));
+
+            noResultsLbl.Visible = clients.Count() == 0 ? true : false;
+
+        }
+
+        private void listItem_Click(object sender, EventArgs e, Client client)
+        {
+            ClientDetails form = new ClientDetails(client);
+            form.Text = client.Name;
+            _tabControl.TabPages.Add(form);
+        }
+        private void CSearch_Enter(object sender, EventArgs e)
+        {
+            if (cSearch.Text == "ابحث عن عميل ...")
+            {
+                cSearch.ForeColor = Color.Black;
+                cSearch.Text = "";
+            }
+        }
+
+        private void CSearch_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(cSearch.Text))
+            {
+                cSearch.ForeColor = Color.LightGray;
+                cSearch.Text = "ابحث عن عميل ...";
+            }
+        }
+
+        private void InitializeSearchIcons()
+        {
+
+            IconPanel.Parent = cSearch;
+            IconPanel.Size = new Size(22, 22);  // use your numbers!
+            IconPanel.Location = new Point(2, 2);
+            IconPanel.BackgroundImageLayout = ImageLayout.Zoom;
+            IconPanel.BackgroundImage = Resources.search_icon;
+            IconPanel.Cursor = Cursors.Default;
+            IconPanel.Click += IconPanel_Click;
+
+            fpIcon.Parent = fpSearch;
+            fpIcon.BackColor = Color.Transparent;
+            fpIcon.Size = new Size(24, 22);
+            fpIcon.Location = new Point(6, 5);
+            fpIcon.BackgroundImageLayout = ImageLayout.Zoom;
+            fpIcon.BackgroundImage = Resources.fp_small;
+            fpIcon.Click += FpSearch_Click;
+
+        }
+
+
+        void IconPanel_Click(object sender, EventArgs e)
+        {
+            if (cSearch.ForeColor == Color.Black)
+            {
+                cSearch.ForeColor = Color.Black;
+                cSearch.Text = "";
+                populateClients(null, currentPage, currentSize);
+            }
+            else
+            {
+                cSearch.Focus();
+            }
+            // do click stuff
+        }
+
+        private void CSearch_KeyPress(object sender, KeyPressEventArgs e)
+        {
+  
+
+        }
+
+        private void CSearch_TextChanged(object sender, EventArgs e)
+        {
+            IconPanel.BackgroundImage = cSearch.ForeColor == Color.LightGray ?
+            Resources.search_icon :
+            Resources.close_button;
+        }
+
+        private void NextBtn_Click(object sender, EventArgs e)
+        {
+            currentPage = ((currentPage + 1) * currentSize) < clientsCount ?
+               (currentPage + 1) : currentPage;
+
+            string q = cSearch.ForeColor == Color.Black ? cSearch.Text : null;
+            populateClients(q, currentPage, currentSize);
+        }
+
+        private void PrevBtn_Click(object sender, EventArgs e)
+        {
+
+            currentPage = (currentPage - 1) >= 0 ? (currentPage - 1) : 0;
+
+            string q = cSearch.ForeColor == Color.Black ? cSearch.Text : null;
+            populateClients(q, currentPage, currentSize);
+        }
+
+  
+
+        private void CSearch_KeyUp(object sender, KeyEventArgs e)
+        {
+            currentPage = 0;
+            populateClients(cSearch.Text, currentPage, currentSize);
+        }
+
+        private void PaginationPanel_Paint(object sender, PaintEventArgs e)
+        {
+
+            ControlPaint.DrawBorder(e.Graphics, ClientRectangle,
+                                  Color.LightGray, 0, ButtonBorderStyle.None,
+                                  Color.LightGray, 1, ButtonBorderStyle.Solid,
+                                  Color.LightGray, 0, ButtonBorderStyle.None,
+                                  Color.LightGray, 0, ButtonBorderStyle.None);
+        }
+
+        private void FpSearch_Click(object sender, EventArgs e)
+        {
+            var clients = Client.GetClients();
+            using (FingerPrintCheck formfp = new FingerPrintCheck(clients, _tabControl))
+            {
+                formfp.ShowDialog();
+
+                //fpTemplate = formfp.GetMyResult();
+                //InitializeFp();
+                // do what ever with result...
+            }
+        }
+    }
+}
