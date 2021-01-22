@@ -31,8 +31,9 @@ namespace zenCRM
             InitializeData();
             InitializeFp();
             InitializeIdImages();
-
             InitializeBtns();
+            DisplayMessage("بيانات العميل", true);
+
         }
 
         private void InitializeBtns()

@@ -10,8 +10,10 @@ namespace zenCRM.Helpers
 {
     class ConnectionCheck
     {
+        int failerCount = 5;
+
         public event EventHandler<ProgressChangedArgs> ProgressChanged;
-        private int failerCount = 3;
+        
         protected void OnProgressChanged(ProgressChangedArgs e)
         {
             if (ProgressChanged != null)
@@ -27,37 +29,42 @@ namespace zenCRM.Helpers
                 if (CheckInternetConnection() == false)
                     OnProgressChanged(new ProgressChangedArgs("غير متصل بالانترنت"));
                 else
-                    OnProgressChanged(new ProgressChangedArgs("متصل بالانترنت"));
+                { OnProgressChanged(new ProgressChangedArgs("متصل بالانترنت")); failerCount = 5; }
                 Thread.Sleep(30000);
             }
 
         }
+        private void TryReConnect()
+        {
+            while (failerCount > 0)
+            {
+                failerCount--;
+                Console.WriteLine("try connection");
+                Thread.Sleep(3000);
+                CheckInternetConnection();
 
+            }
+        }
         private Boolean CheckInternetConnection()
         {
+            
             using (var ping = new Ping())
             {
                 try
                 {
                     var reply = ping.Send("www.google.com");
-                    if (reply != null && reply.Status != IPStatus.Success)
+                     if (reply != null && reply.Status != IPStatus.Success)
                     {
                         // Raise an event
                         // you might want to check for consistent failures 
                         // before signalling a the Internet is down
-                        while (failerCount > 0)
-                        {
-                            failerCount--;
-                            Console.WriteLine("try connection");
-                            Thread.Sleep(3000);
-                            CheckInternetConnection();
-                            
-                        }
+                        TryReConnect();
                         return false;
                     }
                 }
                 catch
                 {
+                    TryReConnect();
                     return false;
                 }
 
@@ -66,7 +73,7 @@ namespace zenCRM.Helpers
         }
     }
 
-
+    
 
     public class ProgressChangedArgs : EventArgs
     {

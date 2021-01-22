@@ -346,7 +346,7 @@
             this.cSuspend.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.cSuspend.ForeColor = System.Drawing.Color.White;
             this.cSuspend.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.cSuspend.Location = new System.Drawing.Point(7, 16);
+            this.cSuspend.Location = new System.Drawing.Point(7, 19);
             this.cSuspend.Name = "cSuspend";
             this.cSuspend.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cSuspend.Size = new System.Drawing.Size(103, 28);
@@ -363,7 +363,7 @@
             this.cUnsuspend.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.cUnsuspend.ForeColor = System.Drawing.Color.White;
             this.cUnsuspend.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.cUnsuspend.Location = new System.Drawing.Point(7, 16);
+            this.cUnsuspend.Location = new System.Drawing.Point(7, 19);
             this.cUnsuspend.Name = "cUnsuspend";
             this.cUnsuspend.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cUnsuspend.Size = new System.Drawing.Size(103, 28);
@@ -381,7 +381,7 @@
             this.cPrint.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.cPrint.ForeColor = System.Drawing.Color.White;
             this.cPrint.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.cPrint.Location = new System.Drawing.Point(335, 16);
+            this.cPrint.Location = new System.Drawing.Point(335, 19);
             this.cPrint.Margin = new System.Windows.Forms.Padding(5, 3, 3, 3);
             this.cPrint.Name = "cPrint";
             this.cPrint.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -400,7 +400,7 @@
             this.cEdit.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.cEdit.ForeColor = System.Drawing.Color.White;
             this.cEdit.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.cEdit.Location = new System.Drawing.Point(224, 16);
+            this.cEdit.Location = new System.Drawing.Point(223, 19);
             this.cEdit.Name = "cEdit";
             this.cEdit.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cEdit.Size = new System.Drawing.Size(103, 28);
