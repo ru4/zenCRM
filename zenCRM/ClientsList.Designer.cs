@@ -30,12 +30,12 @@
         {
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.fpSearch = new System.Windows.Forms.Button();
             this.cSearch = new System.Windows.Forms.TextBox();
             this.paginationPanel = new System.Windows.Forms.Panel();
             this.pageLbl = new System.Windows.Forms.Label();
             this.prevBtn = new System.Windows.Forms.Button();
             this.nextBtn = new System.Windows.Forms.Button();
-            this.fpSearch = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.paginationPanel.SuspendLayout();
             this.SuspendLayout();
@@ -63,6 +63,19 @@
             this.panel1.Size = new System.Drawing.Size(800, 71);
             this.panel1.TabIndex = 2;
             // 
+            // fpSearch
+            // 
+            this.fpSearch.FlatAppearance.BorderColor = System.Drawing.Color.DarkGray;
+            this.fpSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.fpSearch.Font = new System.Drawing.Font("Segoe UI", 7F);
+            this.fpSearch.Location = new System.Drawing.Point(12, 20);
+            this.fpSearch.Name = "fpSearch";
+            this.fpSearch.Size = new System.Drawing.Size(39, 32);
+            this.fpSearch.TabIndex = 2;
+            this.fpSearch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.fpSearch.UseVisualStyleBackColor = true;
+            this.fpSearch.Click += new System.EventHandler(this.FpSearch_Click);
+            // 
             // cSearch
             // 
             this.cSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -75,6 +88,7 @@
             this.cSearch.Text = "ابحث عن عميل ...";
             this.cSearch.TextChanged += new System.EventHandler(this.CSearch_TextChanged);
             this.cSearch.Enter += new System.EventHandler(this.CSearch_Enter);
+            this.cSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CSearch_KeyDown);
             this.cSearch.KeyUp += new System.Windows.Forms.KeyEventHandler(this.CSearch_KeyUp);
             this.cSearch.Leave += new System.EventHandler(this.CSearch_Leave);
             // 
@@ -127,19 +141,6 @@
             this.nextBtn.UseVisualStyleBackColor = true;
             this.nextBtn.Click += new System.EventHandler(this.NextBtn_Click);
             // 
-            // fpSearch
-            // 
-            this.fpSearch.FlatAppearance.BorderColor = System.Drawing.Color.DarkGray;
-            this.fpSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.fpSearch.Font = new System.Drawing.Font("Segoe UI", 7F);
-            this.fpSearch.Location = new System.Drawing.Point(12, 20);
-            this.fpSearch.Name = "fpSearch";
-            this.fpSearch.Size = new System.Drawing.Size(39, 32);
-            this.fpSearch.TabIndex = 2;
-            this.fpSearch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.fpSearch.UseVisualStyleBackColor = true;
-            this.fpSearch.Click += new System.EventHandler(this.FpSearch_Click);
-            // 
             // ClientsList
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
@@ -150,6 +151,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.flowLayoutPanel1);
             this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
+            this.KeyPreview = true;
             this.Name = "ClientsList";
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.RightToLeftLayout = true;

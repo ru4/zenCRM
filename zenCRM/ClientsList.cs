@@ -152,11 +152,7 @@ namespace zenCRM
             // do click stuff
         }
 
-        private void CSearch_KeyPress(object sender, KeyPressEventArgs e)
-        {
-  
-
-        }
+        
 
         private void CSearch_TextChanged(object sender, EventArgs e)
         {
@@ -187,8 +183,7 @@ namespace zenCRM
 
         private void CSearch_KeyUp(object sender, KeyEventArgs e)
         {
-            currentPage = 0;
-            populateClients(cSearch.Text, currentPage, currentSize);
+            
         }
 
         private void PaginationPanel_Paint(object sender, PaintEventArgs e)
@@ -211,6 +206,16 @@ namespace zenCRM
                 //fpTemplate = formfp.GetMyResult();
                 //InitializeFp();
                 // do what ever with result...
+            }
+        }
+
+        private void CSearch_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.Handled = e.SuppressKeyPress = true;
+                currentPage = 0;
+                populateClients(cSearch.Text, currentPage, currentSize);
             }
         }
     }

@@ -187,7 +187,7 @@
             this.label5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.label5.ForeColor = System.Drawing.Color.Gray;
-            this.label5.Location = new System.Drawing.Point(306, 74);
+            this.label5.Location = new System.Drawing.Point(306, 69);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(65, 29);
             this.label5.TabIndex = 9;

@@ -37,12 +37,12 @@ namespace zenCRM.Controls
             set { _cAddress = value; cAddressLbl.Text = value; }
         }
 
-        //[Category("Custom Props")]
-        //public Image ClientImage
-        //{
-        //    get { return _cImage; }
-        //    set { _cImage = value; cPhoto.Image = value; }
-        //}
+        [Category("Custom Props")]
+        public Image ClientImage
+        {
+            get { return _cImage; }
+            set { _cImage = value; cPhoto.Image = value; }
+        }
 
         #endregion
 
