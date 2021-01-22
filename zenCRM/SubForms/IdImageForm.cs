@@ -116,14 +116,13 @@ namespace zenCRM
 
         private void buttonScan_Click(object sender, EventArgs e)
         {
-            if (cIdNo.Text.Trim() == "" || cIdType.SelectedValue == null) { DisplayMessage("قم بتعبئة بيانات الهوية!", false); return; }
+            if (!IdValidation()) return;
             ScanImage();
         }
 
         private void ButtonBrowse_Click(object sender, EventArgs e)
         {
-            if (cIdNo.Text.Trim() == "" || cIdType.SelectedValue == null) { DisplayMessage("قم بتعبئة بيانات الهوية!", false); return; }
-
+            if (!IdValidation()) return;
             // open file dialog   
             OpenFileDialog open = new OpenFileDialog();
             // image filters  
@@ -146,7 +145,35 @@ namespace zenCRM
             }
         }
 
+        private Boolean IdValidation()
+        {
+            if (cIdNo.Text.Trim() == "" || cIdType.SelectedValue == null)
+            {
+                DisplayMessage("قم بتعبئة بيانات الهوية!", false);
+                return false;
+            }
+            try
+            {
+                Convert.ToDateTime(cIdDateIssue.Text.ToString());
+            }
+            catch
+            {
+                DisplayMessage("تاريخ الإصدار غير صحيح!", false);
+                return false;
+            }
 
+            try
+            {
+                Convert.ToDateTime(cIdDateExp.Text.ToString());
+            }
+            catch
+            {
+                DisplayMessage("تاريخ الإنتهاء غير صحيح!", false);
+                return false;
+            }
+
+            return true;
+        }
 
         private void DisplayMessage(string message, bool normalMessage)
         {

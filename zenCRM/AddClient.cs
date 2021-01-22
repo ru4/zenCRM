@@ -79,7 +79,7 @@ namespace zenCRM
                 string imageLocation = Utilities.idImagePath + idImage.ImageName;
 
                 idDataList.Add(new List<string>{ imageLocation, idImage.IdNo, idImage.IdType.ToString(),
-                    idImage.IdDateIssue, idImage.IdDateExp });
+                    idImage.IdDateIssue.ToString(), idImage.IdDateExp.ToString() });
             }
         }
         private void ReInitialize()
@@ -185,7 +185,7 @@ namespace zenCRM
             {
                 formfp.ShowDialog();
 
-                fpTemplate = formfp.GetMyResult();
+                fpTemplate =  String.IsNullOrWhiteSpace(formfp.GetMyResult()) ? fpTemplate : formfp.GetMyResult();
                 InitializeFp();
                 // do what ever with result...
             }
@@ -239,8 +239,8 @@ namespace zenCRM
                 idImage.ImageName = imageName;
                 idImage.IdNo = idData[1];
                 idImage.IdType = Int32.Parse(idData[2]);
-                idImage.IdDateIssue = idData[3];
-                idImage.IdDateExp = idData[4];
+                idImage.IdDateIssue = Convert.ToDateTime(idData[3]);
+                idImage.IdDateExp = Convert.ToDateTime(idData[4]);
                 idImages.Add(idImage);
 
 
@@ -322,7 +322,12 @@ namespace zenCRM
             if (confirmResult == DialogResult.Yes)
             {
                 fpTemplate = null;
-                InitializeFp();
+                if(_client.DeleteFp()==1)
+                {
+                    InitializeFp();
+                    DisplayMessage("تم حذف البصمة!", true);
+
+                }
             }
             else
             {

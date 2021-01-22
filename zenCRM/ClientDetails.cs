@@ -72,8 +72,8 @@ namespace zenCRM
                 idListItem.IdImageLocation = imageLocation;                
                 idListItem.IdNo = idImage.IdNo;
                 idListItem.IdType = IdType.GetName(idImage.IdType.ToString());
-                idListItem.IdDateIssue = idImage.IdDateIssue;
-                idListItem.IdDateExp = idImage.IdDateExp;
+                idListItem.IdDateIssue = idImage.IdDateIssue.ToString();
+                idListItem.IdDateExp = idImage.IdDateExp.ToString();
                 //.ListItemClick += new EventHandler((sender, e) => listItem_Click(sender, e, client));
                 //idListItem.IdListDelClick += new EventHandler((sender, e) => IdListDel_Click(sender, e, idData));
                 idListItem.IdListViewClick += new EventHandler((sender, e) => IdListView_Click(sender, e, imageLocation));

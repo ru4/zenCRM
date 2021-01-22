@@ -23,8 +23,7 @@ namespace zenCRM.Models
             // Set Defaults
             IdType = 0;
             IdNo = String.Empty;
-            IdDateIssue = String.Empty;
-            IdDateExp = String.Empty;
+            
             ImageName = String.Empty;
 
 
@@ -33,8 +32,8 @@ namespace zenCRM.Models
         public int Id { get; set; }
         public int IdType { get; set; }
         public string IdNo { get; set; }
-        public string IdDateIssue { get; set; }
-        public string IdDateExp { get; set; }
+        public DateTime? IdDateIssue { get; set; }
+        public DateTime? IdDateExp { get; set; }
         [Index]
         public string ImageName { get; set; }
         public string ClientUId { get; set; }

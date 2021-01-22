@@ -34,9 +34,7 @@
             this.cIdDateIssueLbl = new System.Windows.Forms.Label();
             this.label23 = new System.Windows.Forms.Label();
             this.cIdNoLbl = new System.Windows.Forms.Label();
-            this.label19 = new System.Windows.Forms.Label();
             this.cIdTypeLbl = new System.Windows.Forms.Label();
-            this.label17 = new System.Windows.Forms.Label();
             this.cIdPb = new System.Windows.Forms.PictureBox();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.cIdPb)).BeginInit();
@@ -50,9 +48,7 @@
             this.panel3.Controls.Add(this.cIdDateIssueLbl);
             this.panel3.Controls.Add(this.label23);
             this.panel3.Controls.Add(this.cIdNoLbl);
-            this.panel3.Controls.Add(this.label19);
             this.panel3.Controls.Add(this.cIdTypeLbl);
-            this.panel3.Controls.Add(this.label17);
             this.panel3.Location = new System.Drawing.Point(3, 3);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(317, 125);
@@ -105,24 +101,12 @@
             // cIdNoLbl
             // 
             this.cIdNoLbl.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.cIdNoLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.cIdNoLbl.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.cIdNoLbl.Location = new System.Drawing.Point(120, 35);
             this.cIdNoLbl.Name = "cIdNoLbl";
-            this.cIdNoLbl.Size = new System.Drawing.Size(99, 29);
+            this.cIdNoLbl.Size = new System.Drawing.Size(190, 29);
             this.cIdNoLbl.TabIndex = 19;
             this.cIdNoLbl.Text = "00000000000";
-            // 
-            // label19
-            // 
-            this.label19.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label19.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.label19.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.label19.Location = new System.Drawing.Point(226, 35);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(88, 29);
-            this.label19.TabIndex = 18;
-            this.label19.Text = "رقم الهوية";
-            this.label19.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // cIdTypeLbl
             // 
@@ -130,21 +114,9 @@
             this.cIdTypeLbl.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.cIdTypeLbl.Location = new System.Drawing.Point(120, 9);
             this.cIdTypeLbl.Name = "cIdTypeLbl";
-            this.cIdTypeLbl.Size = new System.Drawing.Size(99, 29);
+            this.cIdTypeLbl.Size = new System.Drawing.Size(190, 29);
             this.cIdTypeLbl.TabIndex = 17;
             this.cIdTypeLbl.Text = "بطاقة شخصية";
-            // 
-            // label17
-            // 
-            this.label17.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label17.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.label17.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.label17.Location = new System.Drawing.Point(226, 9);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(88, 29);
-            this.label17.TabIndex = 16;
-            this.label17.Text = "نوع الهوية";
-            this.label17.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // cIdPb
             // 
@@ -182,8 +154,6 @@
         private System.Windows.Forms.Label cIdDateIssueLbl;
         private System.Windows.Forms.Label label23;
         private System.Windows.Forms.Label cIdNoLbl;
-        private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Label cIdTypeLbl;
-        private System.Windows.Forms.Label label17;
     }
 }

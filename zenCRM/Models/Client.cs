@@ -80,8 +80,14 @@ namespace zenCRM.Models
             var x = repository.Update(this);
             return this;
 
+        }
 
-
+        public int DeleteFp()
+        {
+            var repository = new SimpleRepository(provider);
+            this.FpTemplate = String.Empty;
+            var x = repository.Update(this);
+            return x;
 
         }
 
