@@ -8,7 +8,6 @@ using zenCRM.Helpers;
 using zenCRM.Properties;
 using System.IO;
 using SubSonic.DataProviders;
-using System.Transactions;
 using System.Data;
 using SubSonic.Repository;
 using zenCRM.Controls;

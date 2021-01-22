@@ -113,6 +113,16 @@ namespace zenCRM.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap fp_small_w {
+            get {
+                object obj = ResourceManager.GetObject("fp_small_w", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap fp_succ {
             get {
                 object obj = ResourceManager.GetObject("fp_succ", resourceCulture);

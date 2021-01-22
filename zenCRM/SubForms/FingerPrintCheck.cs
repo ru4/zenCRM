@@ -10,12 +10,14 @@ using System.Windows.Forms;
 using zenCRM.Models;
 using zenCRM.Helpers;
 using zenCRM.Properties;
+using zenCRM.Controls;
 
 namespace zenCRM
 {
 
     public partial class FingerPrintCheck : Form
     {
+        ClientListItem clientListItem = new ClientListItem();
         private IQueryable<Client> _clients;
         private JacksiroKe.MdiTabCtrl.TabControl _tabControl;
 
@@ -42,10 +44,10 @@ namespace zenCRM
         private int mfpHeight = 0;
 
 
-        public FingerPrintCheck(IQueryable<Client> clients, JacksiroKe.MdiTabCtrl.TabControl tabControl)
+        public FingerPrintCheck(JacksiroKe.MdiTabCtrl.TabControl tabControl)
         {
             InitializeComponent();
-            _clients = clients;
+            _clients = Client.GetClients();
             _tabControl = tabControl;
 
             InitializeFpDevices();
@@ -72,10 +74,6 @@ namespace zenCRM
                     DisplayMessage($"Uable to connect with the device! (Return Code: {openDeviceCallBackCode} )", false);
                     return;
                 }
-
-
-
-
 
 
                 byte[] paramValue = new byte[4];
@@ -144,8 +142,8 @@ namespace zenCRM
             {
                 case MESSAGE_CAPTURED_OK:
                     {
-                        clientListItem1.ClinetName =String.Empty;
-                        clientListItem1.ClientAddress = String.Empty;
+
+                        panel1.Controls.Remove(clientListItem);
 
                         DisplayFingerPrintImage();
 
@@ -162,12 +160,16 @@ namespace zenCRM
                             int ret = fpInstance.Match(CapTmp, RegTmp);
                             if (90 < ret)
                             {
-                                clientListItem1.ClinetName = client.Name;
-                                clientListItem1.ClientAddress = client.Name;
-                                clientListItem1.ListItemClick += new EventHandler((sender, e) => listItem_Click(sender, e, client));
+                                clientListItem = new ClientListItem();
+                                clientListItem.ClinetName = client.Name;
+                                clientListItem.ClientAddress = client.Name;
+                                clientListItem.ListItemClick += new EventHandler((sender, e) => listItem_Click(sender, e, client));
+                                panel1.Controls.Add(clientListItem);
+
                                 DisplayMessage("%"+ret + " [" + client.Name + "]", true);
                                 return;
                             }
+
 
                         }
                         DisplayMessage("فشل التحقق!", false);

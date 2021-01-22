@@ -34,6 +34,7 @@ namespace zenCRM
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.btnClientList = new zenCRM.Controls.FlatButton();
             this.btnAddClient = new zenCRM.Controls.FlatButton();
+            this.checkFingerPrintBtn = new zenCRM.Controls.FlatButton();
             this.tabControl1 = new JacksiroKe.MdiTabCtrl.TabControl();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.connectedLbl = new System.Windows.Forms.ToolStripStatusLabel();
@@ -79,6 +80,7 @@ namespace zenCRM
             // 
             this.flowLayoutPanel1.Controls.Add(this.btnClientList);
             this.flowLayoutPanel1.Controls.Add(this.btnAddClient);
+            this.flowLayoutPanel1.Controls.Add(this.checkFingerPrintBtn);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(5);
@@ -119,6 +121,24 @@ namespace zenCRM
             this.btnAddClient.Text = "عميل جديد";
             this.btnAddClient.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnAddClient.Click += new System.EventHandler(this.BtnAddClient_Click);
+            // 
+            // checkFingerPrintBtn
+            // 
+            this.checkFingerPrintBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(170)))), ((int)(((byte)(239)))));
+            this.checkFingerPrintBtn.BackgroundImage = global::zenCRM.Properties.Resources.fp_small_w;
+            this.checkFingerPrintBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.checkFingerPrintBtn.BorderThickness = 2F;
+            this.checkFingerPrintBtn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.checkFingerPrintBtn.ForeColor = System.Drawing.Color.White;
+            this.checkFingerPrintBtn.Location = new System.Drawing.Point(550, 20);
+            this.checkFingerPrintBtn.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
+            this.checkFingerPrintBtn.Name = "checkFingerPrintBtn";
+            this.checkFingerPrintBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
+            this.checkFingerPrintBtn.OnMouseUpBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(170)))), ((int)(((byte)(239)))));
+            this.checkFingerPrintBtn.Size = new System.Drawing.Size(52, 31);
+            this.checkFingerPrintBtn.TabIndex = 5;
+            this.checkFingerPrintBtn.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.checkFingerPrintBtn.Click += new System.EventHandler(this.CheckFingerPrintBtn_Click);
             // 
             // tabControl1
             // 
@@ -219,5 +239,6 @@ namespace zenCRM
         private System.Windows.Forms.ToolStripStatusLabel updateDataLbl;
         private System.Windows.Forms.ToolStripProgressBar updateDataProgressBar;
         private JacksiroKe.MdiTabCtrl.TabControl tabControl1;
+        private FlatButton checkFingerPrintBtn;
     }
 }

@@ -31,9 +31,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FingerPrintCheck));
             this.label1 = new System.Windows.Forms.Label();
             this.picFPImg = new System.Windows.Forms.PictureBox();
-            this.clientListItem1 = new zenCRM.Controls.ClientListItem();
             this.statusBar = new zenCRM.Controls.StatusBar();
             this.lblDeviceStatus = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.picFPImg)).BeginInit();
             this.SuspendLayout();
             // 
@@ -61,19 +61,6 @@
             this.picFPImg.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picFPImg.TabIndex = 780;
             this.picFPImg.TabStop = false;
-            // 
-            // clientListItem1
-            // 
-            this.clientListItem1.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
-            this.clientListItem1.BackColor = System.Drawing.Color.White;
-            this.clientListItem1.ClientAddress = "";
-            this.clientListItem1.ClinetName = "";
-            this.clientListItem1.Font = new System.Drawing.Font("Segoe UI", 7.8F);
-            this.clientListItem1.Location = new System.Drawing.Point(25, 281);
-            this.clientListItem1.Name = "clientListItem1";
-            this.clientListItem1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.clientListItem1.Size = new System.Drawing.Size(400, 72);
-            this.clientListItem1.TabIndex = 781;
             // 
             // statusBar
             // 
@@ -103,14 +90,22 @@
             this.lblDeviceStatus.TabIndex = 783;
             this.lblDeviceStatus.Text = "غير متصل";
             // 
+            // panel1
+            // 
+            this.panel1.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.panel1.Location = new System.Drawing.Point(27, 268);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(400, 72);
+            this.panel1.TabIndex = 784;
+            // 
             // FingerPrintCheck
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(450, 415);
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.lblDeviceStatus);
             this.Controls.Add(this.statusBar);
-            this.Controls.Add(this.clientListItem1);
             this.Controls.Add(this.picFPImg);
             this.Controls.Add(this.label1);
             this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
@@ -131,8 +126,8 @@
 
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox picFPImg;
-        private Controls.ClientListItem clientListItem1;
         private Controls.StatusBar statusBar;
         private System.Windows.Forms.Label lblDeviceStatus;
+        private System.Windows.Forms.Panel panel1;
     }
 }

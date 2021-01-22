@@ -126,14 +126,6 @@ namespace zenCRM
             IconPanel.Cursor = Cursors.Default;
             IconPanel.Click += IconPanel_Click;
 
-            fpIcon.Parent = fpSearch;
-            fpIcon.BackColor = Color.Transparent;
-            fpIcon.Size = new Size(24, 22);
-            fpIcon.Location = new Point(6, 5);
-            fpIcon.BackgroundImageLayout = ImageLayout.Zoom;
-            fpIcon.BackgroundImage = Resources.fp_small;
-            fpIcon.Click += FpSearch_Click;
-
         }
 
 
@@ -198,14 +190,10 @@ namespace zenCRM
 
         private void FpSearch_Click(object sender, EventArgs e)
         {
-            var clients = Client.GetClients();
-            using (FingerPrintCheck formfp = new FingerPrintCheck(clients, _tabControl))
+            using (FingerPrintCheck formfp = new FingerPrintCheck(_tabControl))
             {
                 formfp.ShowDialog();
 
-                //fpTemplate = formfp.GetMyResult();
-                //InitializeFp();
-                // do what ever with result...
             }
         }
 

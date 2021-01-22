@@ -65,12 +65,14 @@
             // 
             // fpSearch
             // 
+            this.fpSearch.BackgroundImage = global::zenCRM.Properties.Resources.fp_small;
+            this.fpSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.fpSearch.FlatAppearance.BorderColor = System.Drawing.Color.DarkGray;
             this.fpSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.fpSearch.Font = new System.Drawing.Font("Segoe UI", 7F);
-            this.fpSearch.Location = new System.Drawing.Point(12, 20);
+            this.fpSearch.Location = new System.Drawing.Point(12, 19);
             this.fpSearch.Name = "fpSearch";
-            this.fpSearch.Size = new System.Drawing.Size(39, 32);
+            this.fpSearch.Size = new System.Drawing.Size(39, 33);
             this.fpSearch.TabIndex = 2;
             this.fpSearch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.fpSearch.UseVisualStyleBackColor = true;

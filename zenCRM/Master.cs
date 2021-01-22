@@ -116,5 +116,14 @@ namespace zenCRM
 
 
         }
+
+        private void CheckFingerPrintBtn_Click(object sender, EventArgs e)
+        {
+             using (FingerPrintCheck formfp = new FingerPrintCheck(tabControl1))
+            {
+                formfp.ShowDialog();
+
+            }
+        }
     }
 }
