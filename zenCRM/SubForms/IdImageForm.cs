@@ -13,7 +13,7 @@ namespace zenCRM
     public partial class IdImageForm : Form
     {
 
-        string fileDirPath = Utilities.idImagePath;
+        string fileDirPath = Utilities.idImagePath();
         List<string> idData = new List<string>();
 
         Utilities utilities = new Utilities();

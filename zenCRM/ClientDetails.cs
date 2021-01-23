@@ -99,7 +99,7 @@ namespace zenCRM
 
             foreach (IdImage idImage in _idImages)
             {
-                string imageLocation = Utilities.idImagePath + idImage.ImageName;
+                string imageLocation = Utilities.idImagePath() + idImage.ImageName;
                 IdListItem idListItem = new IdListItem();
                 idListItem.ShowDelBtns = false;
                 idListItem.IdImageLocation = imageLocation;

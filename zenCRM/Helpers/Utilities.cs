@@ -18,7 +18,13 @@ namespace zenCRM.Helpers
     {
         
 
-        public static string  idImagePath = AppDomain.CurrentDomain.BaseDirectory + "id_images\\";       
+        public static string  idImagePath()
+        {
+            string idImagePath = AppDomain.CurrentDomain.BaseDirectory + "id_images\\";
+            Directory.CreateDirectory(idImagePath);
+            return idImagePath;
+
+        }
 
         public static string ComputeSha256Hash(string rawData)
         {

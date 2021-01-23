@@ -75,7 +75,7 @@ namespace zenCRM
         {
             foreach(IdImage idImage in _idImages)
             {
-                string imageLocation = Utilities.idImagePath + idImage.ImageName;
+                string imageLocation = Utilities.idImagePath() + idImage.ImageName;
 
                 idDataList.Add(new List<string>{ imageLocation, idImage.IdNo, idImage.IdType.ToString(),
                     idImage.IdDateIssue.ToString(), idImage.IdDateExp.ToString() });
@@ -163,7 +163,7 @@ namespace zenCRM
                 {
                     string imageName = Path.GetFileName(imageLocation);
                     IdImage.Delete(db, imageName);
-
+                    
                     File.Delete(imageLocation);
                     idDataList.RemoveAll(subList => subList.Contains(imageLocation));
                     InitializeIdImages();
