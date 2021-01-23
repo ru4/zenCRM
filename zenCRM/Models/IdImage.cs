@@ -66,6 +66,7 @@ namespace zenCRM.Models
             if (x != null)
             {
                 db.Remove<IdImage>(x);
+                db.SaveChanges();
 
             }
 
