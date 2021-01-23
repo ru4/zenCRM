@@ -18,7 +18,7 @@ namespace zenCRM
     public partial class FingerPrintCheck : Form
     {
         ClientListItem clientListItem = new ClientListItem();
-        private IQueryable<Client> _clients;
+        private List<Client> _clients = new List<Client>();
         private JacksiroKe.MdiTabCtrl.TabControl _tabControl;
 
         Thread captureThread = null;
@@ -47,7 +47,9 @@ namespace zenCRM
         public FingerPrintCheck(JacksiroKe.MdiTabCtrl.TabControl tabControl)
         {
             InitializeComponent();
-            _clients = Client.GetClients();
+            using (var db = new DatabaseContext())
+                _clients = Client.GetClients(db);
+
             _tabControl = tabControl;
 
             InitializeFpDevices();
@@ -147,13 +149,14 @@ namespace zenCRM
 
                         DisplayFingerPrintImage();
 
-                        if (_clients == null)
+                        if (!_clients.Any())
                         {
                             DisplayMessage(MessageManager.msg_FP_UnidentifiedFingerPrint, false);
                             return;
                         }
                         foreach (Client client in _clients)
                         {
+                            if (String.IsNullOrWhiteSpace(client.FpTemplate)) continue;
 
                             RegTmp = zkfp.Base64String2Blob(client.FpTemplate);
 

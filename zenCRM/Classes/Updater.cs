@@ -29,24 +29,29 @@ namespace zenCRM.Classes
             List<Client> clients = JsonConvert.DeserializeObject<List<Client>>((string)response);
 
             Client.AddClients(clients);
-            //clients.ForEach(c => { c.IsSynced = true; c.Save(); });
+            using (var db = new DatabaseContext())
+                clients.ForEach(c => { c.IsSynced = true; c.Save(db); });
         }
 
 
         public static void UploadClients()
         {
-            IQueryable<Client> clients = Client.GetUnSyncedClients();
-            string json = JsonConvert.SerializeObject(clients.ToArray());
-            var request = new Request();
-            request.HttpRequest.Headers.Add("Authentication", "d");
-
-            var response = request.Execute("http://localhost:1234/string", json, "POST");
-
-            if (response.ToString() == "ok")
+            using (var db = new DatabaseContext())
             {
-                clients.ToList().ForEach(c => { c.IsSynced = true; c.Save(); });
+                List<Client> clients = Client.GetUnSyncedClients(db);
+                string json = JsonConvert.SerializeObject(clients.ToArray());
+                var request = new Request();
+                request.HttpRequest.Headers.Add("Authentication", "d");
+
+                var response = request.Execute("http://localhost:1234/string", json, "POST");
+
+                if (response.ToString() == "ok")
+                {
+                    clients.ToList().ForEach(c => { c.IsSynced = true; c.Save(db); });
+                }
+                Console.WriteLine(response);
             }
-            Console.WriteLine(response);
+
         }
     }
 }

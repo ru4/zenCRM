@@ -1,42 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Windows.Forms;
-using System.Data.SQLite;
-using SubSonic;
-using SubSonic.Schema;
-using SubSonic.Repository;
-using SubSonic.DataProviders;
-using SubSonic.SqlGeneration.Schema;
 using zenCRM.Helpers;
 
 namespace zenCRM.Models
 {
     public class Client
     {
-        static IDataProvider provider = Database.provider;
-
-        public Client()
-        {
-
-            // Set Defaults
-            UId = String.Empty;
-            Name = String.Empty;
-            Mobile = String.Empty;
-            Tel = String.Empty;
-            Fax = String.Empty;
-            Address = String.Empty;
-            Notes = String.Empty;
-            NameNormalizeArabic = String.Empty;
-            FpTemplate = String.Empty;
-            IsSynced = false;
-            IsSuspended = false;
-
-
-        }
-
-        [SubSonicPrimaryKey]
+       
         public int Id { get; set; }
         public string UId { get; set; }
         public string Name { get; set; }
@@ -53,12 +24,11 @@ namespace zenCRM.Models
         public DateTime? CreatedDate { get; set; }
         public DateTime? LastUpdatedDate { get; set; }
 
-        public static Client Get(string UId)
+
+        public static Client Get(DatabaseContext db, string UId)
         {
 
-
-            var repository = new SimpleRepository(provider, SimpleRepositoryOptions.RunMigrations);
-            var clients = from client in repository.All<Client>()
+            var clients = from client in db.Clients
                           where client.UId == UId
                           select client;
 
@@ -66,97 +36,87 @@ namespace zenCRM.Models
 
         }
 
-        public Client Save()
+        public Client Save(DatabaseContext db)
         {
-            var repository = new SimpleRepository(provider);
-            repository.Add(this);
+            db.Add(this);
+            db.SaveChanges();
             return this;
 
 
         }
-        public Client Update()
+        public Client Update(DatabaseContext db)
         {
-            var repository = new SimpleRepository(provider);
-            var x = repository.Update(this);
+            db.Update(this);
+            db.SaveChanges();
             return this;
 
         }
 
-        public int DeleteFp()
+        public Client DeleteFp(DatabaseContext db)
         {
-            var repository = new SimpleRepository(provider);
             this.FpTemplate = String.Empty;
-            var x = repository.Update(this);
-            return x;
+            var x = db.Update(this);
+            db.SaveChanges();
+            return this;
 
         }
 
-        public int Suspend()
+        public Client Suspend(DatabaseContext db)
         {
-            var repository = new SimpleRepository(provider);
             this.IsSuspended = true;
-            var x = repository.Update(this);
-            return x;
+            var x = db.Update(this);
+            db.SaveChanges();
+            return this;
 
         }
 
-        public int Unsuspend()
+        public Client Unsuspend(DatabaseContext db)
         {
-            var repository = new SimpleRepository(provider);
             this.IsSuspended = false;
-            var x = repository.Update(this);
-            return x;
+            var x = db.Update(this);
+            db.SaveChanges();
+            return this;
 
         }
 
-        public static IQueryable<Client> GetClients()
+        public static List<Client> GetClients(DatabaseContext db)
         {
-            var repository = new SimpleRepository(provider, SimpleRepositoryOptions.RunMigrations);
-            var clients = from client in repository.All<Client>()
+            var clients = from client in db.Clients
                           select client;
-            return clients.OrderByDescending(client => client.CreatedDate);
+            return clients.OrderByDescending(client => client.CreatedDate).ToList();
         }
-        public static IQueryable<Client> GetClients(string q, int pagenum, int pagesize)
+        public static List<Client> GetClients(DatabaseContext db, string q, int pagenum, int pagesize)
         {
             q = Utilities.NormalizeArabic(q);
-            var repository = new SimpleRepository(provider, SimpleRepositoryOptions.RunMigrations);
-            var clients = from client in repository.All<Client>()
+            var clients = from client in db.Clients
                           where client.NameNormalizeArabic.Contains(q)
                           || client.Name.Contains(q)
                           select client;
             if (pagesize > 0) clients = clients.Skip(pagenum * pagesize).Take(pagesize);
 
-            return clients.OrderByDescending(client => client.CreatedDate);
+            return clients.OrderByDescending(client => client.CreatedDate).ToList(); ;
         }
-        public static IQueryable<Client> GetClients(int pagenum, int pagesize)
+        public static List<Client> GetClients(DatabaseContext db, int pagenum, int pagesize)
         {
 
-            var repository = new SimpleRepository(provider, SimpleRepositoryOptions.RunMigrations);
-            var clients = from client in repository.All<Client>().Skip(pagenum * pagesize).Take(pagesize)
-
+            var clients = from client in db.Clients.Skip(pagenum * pagesize).Take(pagesize)
                           select client;
-            return clients.OrderByDescending(client => client.CreatedDate);
+
+            return clients.OrderByDescending(client => client.CreatedDate).ToList();
         }
 
-        public static IQueryable<Client> GetUnSyncedClients()
+        public static List<Client> GetUnSyncedClients(DatabaseContext db)
         {
-            string databasePath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Application.ExecutablePath), "database.db");
-            IDataProvider provider = ProviderFactory.GetProvider("Data Source=" + databasePath + ";Version=3;New=True;Pooling=True;Max Pool Size=1;", "System.Data.SQLite");
-            var repository = new SimpleRepository(provider, SimpleRepositoryOptions.RunMigrations);
-            var clients = from client in repository.All<Client>()
+
+            var clients = from client in db.Clients
                           where client.IsSynced == false
                           select client;
-            return clients.OrderByDescending(client => client.CreatedDate);
+            return clients.OrderByDescending(client => client.CreatedDate).ToList(); ;
         }
 
         public static void AddClients(List<Client> clients)
         {
-            foreach (Client client in clients)
-            {
-                Client currentClient = Client.Get(client.UId);
-                if (currentClient == null) client.Save();
-
-            }
+           
         }
     }
 }

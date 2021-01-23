@@ -53,10 +53,10 @@ namespace zenCRM
 
         string templateStr;
 
-        private IQueryable<Client> _clients;
+        private List<Client> _clients = new List<Client>();
 
         #endregion
-        public FingerPrintForm(IQueryable<Client> clients)
+        public FingerPrintForm(List<Client> clients)
         {
             InitializeComponent();
             InitializeFpDevices();
@@ -229,6 +229,7 @@ namespace zenCRM
 
                             foreach (Client client in _clients)
                             {
+                                if (String.IsNullOrWhiteSpace(client.FpTemplate)) continue;
                                 byte[] RegTmpCheck= new byte[2048];
 
                                 RegTmpCheck = zkfp.Base64String2Blob(client.FpTemplate);
@@ -322,14 +323,14 @@ namespace zenCRM
                             // If unidentified random fingerprint is applied
                            
 
-                            if (_clients == null)
+                            if (!_clients.Any())
                             {
                                 DisplayMessage(MessageManager.msg_FP_UnidentifiedFingerPrint, false);
                                 return;
                             }
                             foreach (Client client in _clients)
                             {
-
+                                if (String.IsNullOrWhiteSpace(client.FpTemplate)) continue;
                                 RegTmp = zkfp.Base64String2Blob(client.FpTemplate);
 
                                 int ret = fpInstance.Match(CapTmp, RegTmp);

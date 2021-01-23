@@ -16,7 +16,7 @@ namespace zenCRM
 {
     public partial class ClientsList : Form
     {
-        private IQueryable<Client> clients;
+        private List<Client> clients;
         private int clientsCount;
         int currentPage = 0;
         int currentSize = 10;
@@ -49,19 +49,22 @@ namespace zenCRM
         {
             if (currentPage < 0) { currentPage = 0; return; }
 
-           
-            if (String.IsNullOrWhiteSpace(q))
+            var db = new DatabaseContext();
             {
-                clients = Client.GetClients(pagenum, pagesize);
-                clientsCount = Client.GetClients().Count();
+                if (String.IsNullOrWhiteSpace(q))
+                {
+                    clients = Client.GetClients(db, pagenum, pagesize);
+                    clientsCount = Client.GetClients(db).Count();
 
-            }
-            else
-            {
-                clients = Client.GetClients(q, pagenum, pagesize);
-                clientsCount = Client.GetClients(q,0, 0).Count();
+                }
+                else
+                {
+                    clients = Client.GetClients(db, q, pagenum, pagesize);
+                    clientsCount = Client.GetClients(db, q, 0, 0).Count();
 
+                }
             }
+            
 
             nextBtn.Visible = (currentSize * (currentPage + 1)) >= clientsCount ? false : true;
 

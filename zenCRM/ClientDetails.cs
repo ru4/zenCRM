@@ -18,7 +18,7 @@ namespace zenCRM
     public partial class ClientDetails : Form
     {
         private Client _client = new Client();
-        private IQueryable<IdImage> _idImages;
+        private List<IdImage> _idImages = new List<IdImage>();
         private JacksiroKe.MdiTabCtrl.TabControl _tabControl = Utilities.tabControl;
 
         private Label cStatusMsg = new Label();
@@ -63,16 +63,20 @@ namespace zenCRM
         }
         private void InitializeData()
         {
-            _idImages = IdImage.GetIdImagesForClient(_client.UId);
+            using (var db = new DatabaseContext())
+            {
+                _idImages = IdImage.GetIdImagesForClient(db, _client.UId);
 
-            cName.Text = _client.Name;
-            cMobileLbl.Text = _client.Mobile;
-            cTelLbl.Text = _client.Tel;
-            cFaxLbl.Text = _client.Fax;
-            cAddressLbl.Text = _client.Address;
-            cNotesLbl.Text = _client.Notes;
-            cAddressTopLbl.Text = _client.Address;
-            cLastUpdateLbl.Text = _client.LastUpdatedDate.ToString();
+                cName.Text = _client.Name;
+                cMobileLbl.Text = _client.Mobile;
+                cTelLbl.Text = _client.Tel;
+                cFaxLbl.Text = _client.Fax;
+                cAddressLbl.Text = _client.Address;
+                cNotesLbl.Text = _client.Notes;
+                cAddressTopLbl.Text = _client.Address;
+                cLastUpdateLbl.Text = _client.LastUpdatedDate.ToString();
+            }
+  
         }
 
         private void InitializeFp()
@@ -103,13 +107,10 @@ namespace zenCRM
                 idListItem.IdType = IdType.GetName(idImage.IdType.ToString());
                 idListItem.IdDateIssue = idImage.IdDateIssue.ToString();
                 idListItem.IdDateExp = idImage.IdDateExp.ToString();
-                //.ListItemClick += new EventHandler((sender, e) => listItem_Click(sender, e, client));
-                //idListItem.IdListDelClick += new EventHandler((sender, e) => IdListDel_Click(sender, e, idData));
                 idListItem.IdListViewClick += new EventHandler((sender, e) => IdListView_Click(sender, e, imageLocation));
 
                 flowLayoutPanel1.Controls.Add(idListItem);
 
-                //utilities.showImage(idData, flowLayoutPanel2, this);
 
             }
         }
@@ -145,12 +146,16 @@ namespace zenCRM
                             MessageBoxButtons.YesNo);
             if (confirmResult == DialogResult.Yes)
             {
-                int ret = _client.Suspend();
-                if (ret > 0)
+                using (var db = new DatabaseContext())
                 {
-                    InitializeBtns();
-                    DisplayMessage("تعم تعطيل العميل!", true);
+                    _client = _client.Suspend(db);
+                    if (_client.IsSuspended == true)
+                    {
+                        InitializeBtns();
+                        DisplayMessage("تعم تعطيل العميل!", true);
+                    }
                 }
+             
             }
         }
 
@@ -161,12 +166,16 @@ namespace zenCRM
                                      MessageBoxButtons.YesNo);
             if (confirmResult == DialogResult.Yes)
             {
-                int ret = _client.Unsuspend();
-                if (ret > 0)
+                using (var db = new DatabaseContext())
                 {
-                    InitializeBtns();
-                    DisplayMessage("تم تنشيط العميل!", true);
+                    _client = _client.Unsuspend(db);
+                    if (_client.IsSuspended == false)
+                    {
+                        InitializeBtns();
+                        DisplayMessage("تم تنشيط العميل!", true);
+                    }
                 }
+              
             }
         }
 

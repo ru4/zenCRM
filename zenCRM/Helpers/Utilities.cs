@@ -6,6 +6,8 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using zenCRM.Models;
@@ -16,11 +18,25 @@ namespace zenCRM.Helpers
     {
         
 
-        //public List<string> idImagesPath = new List<string>();
-        //to store id image path with id type
+        public static string  idImagePath = AppDomain.CurrentDomain.BaseDirectory + "id_images\\";       
 
-        public static string  idImagePath = AppDomain.CurrentDomain.BaseDirectory + "id_images\\";
+        public static string ComputeSha256Hash(string rawData)
+        {
+            // Create a SHA256   
+            using (SHA256 sha256Hash = SHA256.Create())
+            {
+                // ComputeHash - returns byte array  
+                byte[] bytes = sha256Hash.ComputeHash(Encoding.UTF8.GetBytes(rawData));
 
+                // Convert byte array to a string   
+                StringBuilder builder = new StringBuilder();
+                for (int i = 0; i < bytes.Length; i++)
+                {
+                    builder.Append(bytes[i].ToString("x2"));
+                }
+                return builder.ToString();
+            }
+        }
         public static string NormalizeArabic(string text)
         {
    
@@ -82,26 +98,7 @@ namespace zenCRM.Helpers
 
         }
 
-      
-        //private void viewImg_Click(object sender, EventArgs e)
-        //{
-        //    Button btn = (Button)sender;
-
-        //    for (int i = 1; i <= counter; i++)
-        //    {
-        //        if (btn.Name == ("viewImg_" + i))
-        //        {
-        //            // When find specific button do what do you want.
-        //            //Then exit from loop by break.
-        //            PictureBox pictureBox = (PictureBox)_form.Controls.Find("pictureBox_" + i, true)[0];
-        //            string imageLocation = pictureBox.ImageLocation;
-
-        //            Process.Start(imageLocation);
-
-        //            break;
-        //        }
-        //    }
-        //}
+     
 
 
 

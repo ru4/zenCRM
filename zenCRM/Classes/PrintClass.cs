@@ -15,7 +15,7 @@ namespace zenCRM.Classes
     {
         WebBrowser myWebBrowser = new WebBrowser();
 
-        public  void printClient(Client client, IQueryable<IdImage> idImages)
+        public  void printClient(Client client, List<IdImage> idImages)
         {
             var idImagesPrint = from m in idImages
                        let IdTypeText = IdType.GetName(m.IdType.ToString())

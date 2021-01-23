@@ -98,7 +98,6 @@ namespace zenCRM
                     idData = new List<string> { filePath, cIdNo.Text, cIdType.SelectedValue.ToString(),
                     cIdDateIssue.Text, cIdDateExp.Text };
 
-                    //utilities.showImage(idData, flowLayoutPanel1, this);
                     this.Close();
 
                 }

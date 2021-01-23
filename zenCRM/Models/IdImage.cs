@@ -1,95 +1,72 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Windows.Forms;
-using System.Data.SQLite;
-using SubSonic;
-using SubSonic.Schema;
-using SubSonic.Repository;
-using SubSonic.DataProviders;
-using SubSonic.SqlGeneration.Schema;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace zenCRM.Models
 {
     public class IdImage
     {
-        static IDataProvider provider = Database.provider;
-
-        public IdImage()
-        {
-
-            // Set Defaults
-            IdType = 0;
-            IdNo = String.Empty;
-            
-            ImageName = String.Empty;
-
-
-        }
-        [SubSonicPrimaryKey]
+        
         public int Id { get; set; }
+        public string UId { get; set; }
         public int IdType { get; set; }
         public string IdNo { get; set; }
         public DateTime? IdDateIssue { get; set; }
         public DateTime? IdDateExp { get; set; }
-        [Index]
         public string ImageName { get; set; }
         public string ClientUId { get; set; }
-
-        [ForeignKey("ClientUId")]
-        public virtual Client Client { get; set; }
 
         public DateTime? CreatedDate { get; set; }
         public DateTime? LastUpdatedDate { get; set; }
 
-        public static IdImage Get(string ImageName)
+
+        public static List<IdImage> GetIdImagesForClient(DatabaseContext db, string clientUId)
+        {
+            var idImages = from it in db.IdImages
+                          where it.ClientUId == clientUId
+                          select it;
+
+            return idImages.ToList();
+
+        }
+
+        public static IdImage Get(DatabaseContext db, string ImageName)
         {
 
-            var repository = new SimpleRepository(provider, SimpleRepositoryOptions.RunMigrations);
-            var idImages = from idImage in repository.All<IdImage>()
+            var idImages = from idImage in db.IdImages
                            where idImage.ImageName == ImageName
                            select idImage;
 
             return idImages.FirstOrDefault<IdImage>();
         }
 
-        public static IQueryable<IdImage> GetIdImagesForClient(string clientUId)
-        {
-            var repository = new SimpleRepository(provider, SimpleRepositoryOptions.RunMigrations);
-            var idImages = from idImage in repository.All<IdImage>()
-                           where idImage.ClientUId == clientUId
-                           select idImage;
-            return idImages;
-        }
 
-        public IdImage Save()
+
+        public IdImage Save(DatabaseContext db)
         {
-            var repository = new SimpleRepository(provider);
-            repository.Add(this);
+            db.Add(this);
+            db.SaveChanges();
             return this;
         }
 
 
-        public static void SaveMany(IEnumerable<IdImage> idImages)
+        public static void SaveMany(DatabaseContext db, IEnumerable<IdImage> idImages)
         {
-            var repository = new SimpleRepository(provider);
 
-            repository.AddMany<IdImage>(idImages);
+            db.AddRange(idImages);
+            db.SaveChanges();
 
         }
 
-        public static void Delete(string imageName)
+        public static void Delete(DatabaseContext db, string imageName)
         {
-            var repository = new SimpleRepository(provider);
-            IdImage x = (from idImage in repository.All<IdImage>()
-                    where idImage.ImageName == imageName
-                    select idImage).FirstOrDefault();
+            IdImage x = (from idImage in db.IdImages
+                         where idImage.ImageName == imageName
+                         select idImage).FirstOrDefault();
             if (x != null)
             {
-                repository.Delete<IdImage>(x.Id);
-               
+                db.Remove<IdImage>(x);
+
             }
 
         }

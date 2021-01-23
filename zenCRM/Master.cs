@@ -77,6 +77,7 @@ namespace zenCRM
             this.connectedLbl.Text = e.Progress;
         }
 
+        //move the form
         public bool PreFilterMessage(ref Message m)
         {
             if (m.Msg == WM_LBUTTONDOWN &&
@@ -113,7 +114,6 @@ namespace zenCRM
 
             form.Text += String.Format(" {0}", tabcount); //Declare text for this tab
             tabControl1.TabPages.Add(form);
-
 
         }
 

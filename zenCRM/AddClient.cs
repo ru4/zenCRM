@@ -7,10 +7,9 @@ using zenCRM.Models;
 using zenCRM.Helpers;
 using zenCRM.Properties;
 using System.IO;
-using SubSonic.DataProviders;
 using System.Data;
-using SubSonic.Repository;
 using zenCRM.Controls;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace zenCRM
 {
@@ -21,11 +20,11 @@ namespace zenCRM
 
         private JacksiroKe.MdiTabCtrl.TabControl _tabControl = Utilities.tabControl;
 
-        private IQueryable<Client> clients;
+        private List<Client> clients = new List<Client>();
 
         //for edit client
         Client _client;
-        public IQueryable<IdImage> _idImages;
+        public List<IdImage> _idImages = new List<IdImage>();
         //
 
         private string fpTemplate;
@@ -37,7 +36,8 @@ namespace zenCRM
         {
             InitializeComponent();
             _client = client;
-            _idImages = IdImage.GetIdImagesForClient(_client.UId);
+            using (var db = new DatabaseContext())
+                _idImages = IdImage.GetIdImagesForClient(db, _client.UId);
 
             ReInitialize();
 
@@ -98,7 +98,8 @@ namespace zenCRM
 
         private void InitializeData()
         {
-            clients = Client.GetClients();
+            using (DatabaseContext db = new DatabaseContext())
+                clients = Client.GetClients(db);
 
         }
         private void InitializeFp()
@@ -131,13 +132,11 @@ namespace zenCRM
                 idListItem.IdType = IdType.GetName(idData[2]);
                 idListItem.IdDateIssue = idData[3];
                 idListItem.IdDateExp = idData[4];
-                //.ListItemClick += new EventHandler((sender, e) => listItem_Click(sender, e, client));
                 idListItem.IdListDelClick += new EventHandler((sender, e) => IdListDel_Click(sender, e, idData[0]));
                 idListItem.IdListViewClick += new EventHandler((sender, e) => IdListView_Click(sender, e, idData[0]));
 
                 flowLayoutPanel2.Controls.Add(idListItem);
 
-                //utilities.showImage(idData, flowLayoutPanel2, this);
 
 
             }
@@ -160,14 +159,17 @@ namespace zenCRM
             {
 
                 //delete fom db if exisit
+                using (var db = new DatabaseContext())
+                {
+                    string imageName = Path.GetFileName(imageLocation);
+                    IdImage.Delete(db, imageName);
 
-                string imageName = Path.GetFileName(imageLocation);
-                IdImage.Delete(imageName);
+                    File.Delete(imageLocation);
+                    idDataList.RemoveAll(subList => subList.Contains(imageLocation));
+                    InitializeIdImages();
 
-                File.Delete(imageLocation);
-                //myList.Add(new List<string> { imageLocation, idType });
-                idDataList.RemoveAll(subList => subList.Contains(imageLocation));
-                InitializeIdImages();
+                }
+      
 
             }
             else
@@ -192,12 +194,11 @@ namespace zenCRM
 
         private void CSave_Click(object sender, EventArgs e)
         {
-            IDataProvider provider = Database.provider;
 
             Client client = _client != null ? _client: new Client();
             client.UId = _client != null ? _client.UId :  Guid.NewGuid().ToString();
 
-            Client resultClient;
+            Client resultClient = null;
 
             List<IdImage> idImages = new List<IdImage>();
 
@@ -231,9 +232,11 @@ namespace zenCRM
             foreach (List<string> idData in idDataList)
             {
                 string imageName = Path.GetFileName(idData[0]);
-                if (IdImage.Get(imageName) != null) continue;
+                using (var db = new DatabaseContext())
+                    if (IdImage.Get(db, imageName) != null) continue;
 
                 IdImage idImage = new IdImage();
+                idImage.UId = Guid.NewGuid().ToString();
                 idImage.ClientUId = client.UId;
                 idImage.ImageName = imageName;
                 idImage.IdNo = idData[1];
@@ -245,20 +248,23 @@ namespace zenCRM
 
             }
 
-            using (SharedDbConnectionScope sharedConnectionScope = new SharedDbConnectionScope(provider))
+
+            
+            using (DatabaseContext db = new DatabaseContext())
+            using (var transaction = db.Database.BeginTransaction())
             {
-                using (IDbTransaction ts = sharedConnectionScope.CurrentConnection.BeginTransaction())
-                {
+                
                     foreach (IdImage idImage in idImages)
                     {
-                        idImage.Save();
+                        idImage.Save(db);
                     }
 
-                    resultClient = _client != null ? client.Update() :client.Save();
+                    resultClient = _client != null ? client.Update(db) : client.Save(db);
 
-                    ts.Commit();
-                }
+                    transaction.Commit();
+               
             }
+
 
 
 
@@ -313,6 +319,7 @@ namespace zenCRM
 
         private void FpCheckImag_Click(object sender, EventArgs e)
         {
+
             if (String.IsNullOrWhiteSpace(fpTemplate)) return;
 
             var confirmResult = MessageBox.Show("هل تريد حذف البصمة?",
@@ -320,13 +327,17 @@ namespace zenCRM
                                      MessageBoxButtons.YesNo);
             if (confirmResult == DialogResult.Yes)
             {
-                fpTemplate = null;
-                if(_client.DeleteFp()==1)
+                using (var db = new DatabaseContext())
                 {
-                    InitializeFp();
-                    DisplayMessage("تم حذف البصمة!", true);
+                    fpTemplate = null;
+                    if (_client.DeleteFp(db).FpTemplate == null)
+                    {
+                        InitializeFp();
+                        DisplayMessage("تم حذف البصمة!", true);
 
+                    }
                 }
+               
             }
             else
             {
