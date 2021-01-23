@@ -19,7 +19,12 @@ namespace zenCRM
         [STAThread]
         static void Main()
         {
-            DatabaseContext db = new DatabaseContext();
+            using (var db = new DatabaseContext())
+            {
+                Client.GetClients(db);
+                IdImage.GetIdImages(db);
+            }
+              
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

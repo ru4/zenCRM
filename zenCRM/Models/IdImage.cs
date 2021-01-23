@@ -29,6 +29,15 @@ namespace zenCRM.Models
 
         }
 
+        public static List<IdImage> GetIdImages(DatabaseContext db)
+        {
+            var idImages = from it in db.IdImages
+                           select it;
+
+            return idImages.ToList();
+
+        }
+
         public static IdImage Get(DatabaseContext db, string ImageName)
         {
 

@@ -41,8 +41,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.cIdDateIssue = new System.Windows.Forms.DateTimePicker();
-            this.statusBar = new zenCRM.Controls.StatusBar();
             this.cIdDateExp = new System.Windows.Forms.DateTimePicker();
+            this.statusBar = new zenCRM.Controls.StatusBar();
             this.flowLayoutPanel2.SuspendLayout();
             this.flowLayoutPanel3.SuspendLayout();
             this.SuspendLayout();
@@ -184,6 +184,15 @@
             this.cIdDateIssue.Size = new System.Drawing.Size(414, 34);
             this.cIdDateIssue.TabIndex = 27;
             // 
+            // cIdDateExp
+            // 
+            this.cIdDateExp.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.cIdDateExp.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.cIdDateExp.Location = new System.Drawing.Point(10, 214);
+            this.cIdDateExp.Name = "cIdDateExp";
+            this.cIdDateExp.Size = new System.Drawing.Size(414, 34);
+            this.cIdDateExp.TabIndex = 28;
+            // 
             // statusBar
             // 
             this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -197,15 +206,6 @@
             this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
             this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
             this.statusBar.TabIndex = 11;
-            // 
-            // cIdDateExp
-            // 
-            this.cIdDateExp.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.cIdDateExp.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.cIdDateExp.Location = new System.Drawing.Point(10, 214);
-            this.cIdDateExp.Name = "cIdDateExp";
-            this.cIdDateExp.Size = new System.Drawing.Size(414, 34);
-            this.cIdDateExp.TabIndex = 28;
             // 
             // IdImageForm
             // 
