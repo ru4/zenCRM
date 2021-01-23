@@ -126,9 +126,5 @@ namespace zenCRM
             }
         }
 
-        private void Master_Load(object sender, EventArgs e)
-        {
-            MessageBox.Show ("Welcome!");
-        }
     }
 }
