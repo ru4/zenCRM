@@ -136,9 +136,6 @@ namespace zenCRM
                 idListItem.IdListViewClick += new EventHandler((sender, e) => IdListView_Click(sender, e, idData[0]));
 
                 flowLayoutPanel2.Controls.Add(idListItem);
-
-
-
             }
         }
 
@@ -169,8 +166,6 @@ namespace zenCRM
                     InitializeIdImages();
 
                 }
-      
-
             }
             else
             {

@@ -6,7 +6,6 @@ namespace zenCRM.Models
 {
     public class IdImage
     {
-        
         public int Id { get; set; }
         public string UId { get; set; }
         public int IdType { get; set; }
@@ -39,8 +38,6 @@ namespace zenCRM.Models
 
             return idImages.FirstOrDefault<IdImage>();
         }
-
-
 
         public IdImage Save(DatabaseContext db)
         {

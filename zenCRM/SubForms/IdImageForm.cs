@@ -21,8 +21,6 @@ namespace zenCRM
         {
             InitializeComponent();
             ReInitialize();
-
-
         }
 
         private void ReInitialize()
