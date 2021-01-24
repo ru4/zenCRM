@@ -46,13 +46,12 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(382, 96);
+            this.panel1.Size = new System.Drawing.Size(398, 96);
             this.panel1.TabIndex = 0;
             // 
             // panel2
             // 
-            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(239)))), ((int)(((byte)(255)))));
             this.panel2.Controls.Add(this.statusBar);
             this.panel2.Controls.Add(this.ExitBtn);
             this.panel2.Controls.Add(this.LoginBtn);
@@ -60,9 +59,10 @@
             this.panel2.Controls.Add(this.Username);
             this.panel2.Controls.Add(this.label10);
             this.panel2.Controls.Add(this.Password);
-            this.panel2.Location = new System.Drawing.Point(12, 102);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel2.Location = new System.Drawing.Point(0, 96);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(358, 193);
+            this.panel2.Size = new System.Drawing.Size(398, 228);
             this.panel2.TabIndex = 1;
             // 
             // ExitBtn
@@ -73,7 +73,7 @@
             this.ExitBtn.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.ExitBtn.ForeColor = System.Drawing.Color.White;
             this.ExitBtn.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.ExitBtn.Location = new System.Drawing.Point(127, 133);
+            this.ExitBtn.Location = new System.Drawing.Point(154, 127);
             this.ExitBtn.Name = "ExitBtn";
             this.ExitBtn.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.ExitBtn.Size = new System.Drawing.Size(103, 28);
@@ -90,7 +90,7 @@
             this.LoginBtn.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.LoginBtn.ForeColor = System.Drawing.Color.White;
             this.LoginBtn.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.LoginBtn.Location = new System.Drawing.Point(238, 133);
+            this.LoginBtn.Location = new System.Drawing.Point(265, 127);
             this.LoginBtn.Margin = new System.Windows.Forms.Padding(5, 3, 3, 3);
             this.LoginBtn.Name = "LoginBtn";
             this.LoginBtn.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
@@ -104,7 +104,7 @@
             // 
             this.label9.AutoSize = true;
             this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(251, 43);
+            this.label9.Location = new System.Drawing.Point(278, 43);
             this.label9.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(94, 19);
@@ -114,7 +114,7 @@
             // Username
             // 
             this.Username.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.Username.Location = new System.Drawing.Point(10, 36);
+            this.Username.Location = new System.Drawing.Point(37, 36);
             this.Username.Name = "Username";
             this.Username.Size = new System.Drawing.Size(233, 30);
             this.Username.TabIndex = 15;
@@ -124,7 +124,7 @@
             // 
             this.label10.AutoSize = true;
             this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label10.Location = new System.Drawing.Point(251, 82);
+            this.label10.Location = new System.Drawing.Point(278, 82);
             this.label10.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(75, 19);
@@ -134,7 +134,7 @@
             // Password
             // 
             this.Password.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.Password.Location = new System.Drawing.Point(10, 75);
+            this.Password.Location = new System.Drawing.Point(37, 75);
             this.Password.Name = "Password";
             this.Password.Size = new System.Drawing.Size(233, 30);
             this.Password.TabIndex = 16;
@@ -143,14 +143,15 @@
             // 
             // statusBar
             // 
+            this.statusBar.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.statusBar.Location = new System.Drawing.Point(10, 164);
+            this.statusBar.Location = new System.Drawing.Point(0, 199);
             this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
             this.statusBar.Message = "اشعارات";
             this.statusBar.MessageType = false;
             this.statusBar.Name = "statusBar";
             this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.statusBar.Size = new System.Drawing.Size(331, 29);
+            this.statusBar.Size = new System.Drawing.Size(398, 29);
             this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
             this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
             this.statusBar.TabIndex = 21;
@@ -159,7 +160,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(382, 324);
+            this.ClientSize = new System.Drawing.Size(398, 324);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
