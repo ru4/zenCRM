@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace zenCRM.Migrations
 {
-    public partial class InitialCreate : Migration
+    public partial class Initial : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -11,9 +11,7 @@ namespace zenCRM.Migrations
                 name: "Clients",
                 columns: table => new
                 {
-                    Id = table.Column<int>(nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    UId = table.Column<string>(nullable: true),
+                    UId = table.Column<string>(nullable: false),
                     Name = table.Column<string>(nullable: true),
                     Tel = table.Column<string>(nullable: true),
                     Fax = table.Column<string>(nullable: true),
@@ -29,16 +27,14 @@ namespace zenCRM.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Clients", x => x.Id);
+                    table.PrimaryKey("PK_Clients", x => x.UId);
                 });
 
             migrationBuilder.CreateTable(
                 name: "IdImages",
                 columns: table => new
                 {
-                    Id = table.Column<int>(nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    UId = table.Column<string>(nullable: true),
+                    UId = table.Column<string>(nullable: false),
                     IdType = table.Column<int>(nullable: false),
                     IdNo = table.Column<string>(nullable: true),
                     IdDateIssue = table.Column<DateTime>(nullable: true),
@@ -50,17 +46,28 @@ namespace zenCRM.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_IdImages", x => x.Id);
+                    table.PrimaryKey("PK_IdImages", x => x.UId);
+                    table.ForeignKey(
+                        name: "FK_IdImages_Clients_ClientUId",
+                        column: x => x.ClientUId,
+                        principalTable: "Clients",
+                        principalColumn: "UId",
+                        onDelete: ReferentialAction.Restrict);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_IdImages_ClientUId",
+                table: "IdImages",
+                column: "ClientUId");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Clients");
+                name: "IdImages");
 
             migrationBuilder.DropTable(
-                name: "IdImages");
+                name: "Clients");
         }
     }
 }

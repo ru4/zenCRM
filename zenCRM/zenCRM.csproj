@@ -201,9 +201,9 @@
       <DependentUpon>IdListItem.cs</DependentUpon>
     </Compile>
     <Compile Include="Helpers\ConnectionCheck.cs" />
-    <Compile Include="Migrations\20210123172939_InitialCreate.cs" />
-    <Compile Include="Migrations\20210123172939_InitialCreate.designer.cs">
-      <DependentUpon>20210123172939_InitialCreate.cs</DependentUpon>
+    <Compile Include="Migrations\20210124023040_Initial.cs" />
+    <Compile Include="Migrations\20210124023040_Initial.designer.cs">
+      <DependentUpon>20210124023040_Initial.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\DatabaseContextModelSnapshot.cs" />
     <Compile Include="Models\Client.cs" />
@@ -363,6 +363,7 @@
     <Content Include="PrintTemplates\ClientPrintTemplate.html" />
     <None Include="Resources\fp_small_w.png" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

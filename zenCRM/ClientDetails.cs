@@ -63,19 +63,18 @@ namespace zenCRM
         }
         private void InitializeData()
         {
-            using (var db = new DatabaseContext())
-            {
-                _idImages = IdImage.GetIdImagesForClient(db, _client.UId);
+            using (DatabaseContext db = new DatabaseContext())
+                _idImages = IdImage.GetIdImagesByClient(db, _client);
 
-                cName.Text = _client.Name;
-                cMobileLbl.Text = _client.Mobile;
-                cTelLbl.Text = _client.Tel;
-                cFaxLbl.Text = _client.Fax;
-                cAddressLbl.Text = _client.Address;
-                cNotesLbl.Text = _client.Notes;
-                cAddressTopLbl.Text = _client.Address;
-                cLastUpdateLbl.Text = _client.LastUpdatedDate.ToString();
-            }
+            cName.Text = _client.Name;
+            cMobileLbl.Text = _client.Mobile;
+            cTelLbl.Text = _client.Tel;
+            cFaxLbl.Text = _client.Fax;
+            cAddressLbl.Text = _client.Address;
+            cNotesLbl.Text = _client.Notes;
+            cAddressTopLbl.Text = _client.Address;
+            cLastUpdateLbl.Text = _client.LastUpdatedDate.ToString();
+            
   
         }
 

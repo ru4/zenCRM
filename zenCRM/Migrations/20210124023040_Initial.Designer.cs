@@ -9,8 +9,8 @@ using zenCRM.Models;
 namespace zenCRM.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20210123172939_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20210124023040_Initial")]
+    partial class Initial
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -20,9 +20,8 @@ namespace zenCRM.Migrations
 
             modelBuilder.Entity("zenCRM.Models.Client", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("UId")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Address")
                         .HasColumnType("TEXT");
@@ -60,19 +59,15 @@ namespace zenCRM.Migrations
                     b.Property<string>("Tel")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("UId")
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
+                    b.HasKey("UId");
 
                     b.ToTable("Clients");
                 });
 
             modelBuilder.Entity("zenCRM.Models.IdImage", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("UId")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ClientUId")
                         .HasColumnType("TEXT");
@@ -98,12 +93,18 @@ namespace zenCRM.Migrations
                     b.Property<DateTime?>("LastUpdatedDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("UId")
-                        .HasColumnType("TEXT");
+                    b.HasKey("UId");
 
-                    b.HasKey("Id");
+                    b.HasIndex("ClientUId");
 
                     b.ToTable("IdImages");
+                });
+
+            modelBuilder.Entity("zenCRM.Models.IdImage", b =>
+                {
+                    b.HasOne("zenCRM.Models.Client", "Client")
+                        .WithMany("IdImages")
+                        .HasForeignKey("ClientUId");
                 });
 #pragma warning restore 612, 618
         }
