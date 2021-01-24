@@ -9,7 +9,6 @@ using System.Threading;
 using System.Windows.Forms;
 using zenCRM.Models;
 using zenCRM.Helpers;
-using zenCRM.Properties;
 using zenCRM.Controls;
 
 namespace zenCRM

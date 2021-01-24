@@ -33,16 +33,16 @@
             this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
             this.buttonBrowse = new System.Windows.Forms.Button();
             this.buttonScan = new System.Windows.Forms.Button();
+            this.statusBar = new zenCRM.Controls.StatusBar();
             this.flowLayoutPanel3 = new System.Windows.Forms.FlowLayoutPanel();
             this.label1 = new System.Windows.Forms.Label();
             this.cIdNo = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.cIdType = new System.Windows.Forms.ComboBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
             this.cIdDateIssue = new System.Windows.Forms.DateTimePicker();
+            this.label4 = new System.Windows.Forms.Label();
             this.cIdDateExp = new System.Windows.Forms.DateTimePicker();
-            this.statusBar = new zenCRM.Controls.StatusBar();
             this.flowLayoutPanel2.SuspendLayout();
             this.flowLayoutPanel3.SuspendLayout();
             this.SuspendLayout();
@@ -93,6 +93,20 @@
             this.buttonScan.Text = "تصوير ضوئي";
             this.buttonScan.UseVisualStyleBackColor = false;
             this.buttonScan.Click += new System.EventHandler(this.buttonScan_Click);
+            // 
+            // statusBar
+            // 
+            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.statusBar.Location = new System.Drawing.Point(10, 34);
+            this.statusBar.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.statusBar.Message = "اشعارات";
+            this.statusBar.MessageType = false;
+            this.statusBar.Name = "statusBar";
+            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.statusBar.Size = new System.Drawing.Size(414, 37);
+            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
+            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
+            this.statusBar.TabIndex = 11;
             // 
             // flowLayoutPanel3
             // 
@@ -164,6 +178,15 @@
             this.label3.TabIndex = 21;
             this.label3.Text = "تاريخ الإصدار";
             // 
+            // cIdDateIssue
+            // 
+            this.cIdDateIssue.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.cIdDateIssue.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.cIdDateIssue.Location = new System.Drawing.Point(10, 155);
+            this.cIdDateIssue.Name = "cIdDateIssue";
+            this.cIdDateIssue.Size = new System.Drawing.Size(414, 34);
+            this.cIdDateIssue.TabIndex = 27;
+            // 
             // label4
             // 
             this.label4.AutoSize = true;
@@ -175,15 +198,6 @@
             this.label4.TabIndex = 23;
             this.label4.Text = "تاريخ الإنتهاء";
             // 
-            // cIdDateIssue
-            // 
-            this.cIdDateIssue.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.cIdDateIssue.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.cIdDateIssue.Location = new System.Drawing.Point(10, 155);
-            this.cIdDateIssue.Name = "cIdDateIssue";
-            this.cIdDateIssue.Size = new System.Drawing.Size(414, 34);
-            this.cIdDateIssue.TabIndex = 27;
-            // 
             // cIdDateExp
             // 
             this.cIdDateExp.Font = new System.Drawing.Font("Segoe UI", 12F);
@@ -193,20 +207,6 @@
             this.cIdDateExp.Size = new System.Drawing.Size(414, 34);
             this.cIdDateExp.TabIndex = 28;
             // 
-            // statusBar
-            // 
-            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.statusBar.Location = new System.Drawing.Point(10, 34);
-            this.statusBar.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.statusBar.Message = "اشعارات";
-            this.statusBar.MessageType = false;
-            this.statusBar.Name = "statusBar";
-            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.statusBar.Size = new System.Drawing.Size(414, 37);
-            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
-            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
-            this.statusBar.TabIndex = 11;
-            // 
             // IdImageForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
@@ -215,6 +215,8 @@
             this.ClientSize = new System.Drawing.Size(424, 450);
             this.Controls.Add(this.flowLayoutPanel3);
             this.Controls.Add(this.flowLayoutPanel2);
+            this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "IdImageForm";
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.RightToLeftLayout = true;

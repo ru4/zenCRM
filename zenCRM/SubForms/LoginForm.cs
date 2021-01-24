@@ -1,0 +1,90 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using zenCRM.Classes;
+using zenCRM.Helpers;
+using zenCRM.Models;
+
+namespace zenCRM
+{
+    public partial class LoginForm : Form
+    {
+        private string _username;
+        private string _password;
+
+        public LoginForm()
+        {
+            InitializeComponent();
+            DisplayMessage("قم بتسجيل الدخول", true);
+
+        }
+
+
+        private void LoginBtn_Click(object sender, EventArgs e)
+        {
+            _username = Username.Text;
+            _password = Password.Text;
+            statusBar.Visible = false;
+            Utilities.loginMessage = String.Empty;
+
+            using (var db = new DatabaseContext())
+            {
+
+                if (AuthClass.LoginUser(db, _username, _password))
+                {
+                    Username.Text = String.Empty;
+                    Password.Text = String.Empty;
+                    _username = String.Empty;
+                    _password = String.Empty;
+                    
+                    
+                    this.Close();
+                    DialogResult = DialogResult.OK;
+                }
+
+                else
+                {
+                   
+                    DisplayMessage(Utilities.loginMessage, false);
+                }
+            }
+
+        }
+
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized; this.WindowState = FormWindowState.Normal; this.Focus(); this.Show();
+        }
+
+        private void ExitBtn_Click(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.Abort;
+        }
+
+
+        private void DisplayMessage(string message, bool normalMessage)
+        {
+            try
+            {
+                Utilities.ShowStatusBar(message, statusBar, normalMessage);
+            }
+            catch (Exception ex)
+            {
+                Utilities.ShowStatusBar(ex.Message, statusBar, false);
+            }
+        }
+
+        private void Password_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+                LoginBtn.PerformClick();
+        }
+    }
+}

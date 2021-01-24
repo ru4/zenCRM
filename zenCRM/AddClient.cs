@@ -241,6 +241,7 @@ namespace zenCRM
                     idImage.IdType = Int32.Parse(idData[2]);
                     idImage.IdDateIssue = Convert.ToDateTime(idData[3]);
                     idImage.IdDateExp = Convert.ToDateTime(idData[4]);
+                    idImage.CreatedDate = DateTime.Now;
                     idImages.Add(idImage);
 
                 }

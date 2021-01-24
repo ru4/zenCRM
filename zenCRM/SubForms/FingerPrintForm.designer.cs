@@ -215,7 +215,7 @@
             this.Controls.Add(this.btnIdentify);
             this.Controls.Add(this.lblDeviceStatus);
             this.Controls.Add(this.picFPImg);
-            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.Name = "FingerPrintForm";
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.RightToLeftLayout = true;

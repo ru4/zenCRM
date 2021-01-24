@@ -126,5 +126,9 @@ namespace zenCRM
             }
         }
 
+        private void Master_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

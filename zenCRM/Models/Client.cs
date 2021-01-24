@@ -25,6 +25,7 @@ namespace zenCRM.Models
         public string FpTemplate { get; set; }
         public Boolean IsSynced { get; set; }
         public Boolean IsSuspended { get; set; }
+        public Boolean IsDeleted { get; set; }
 
         public DateTime? CreatedDate { get; set; }
         public DateTime? LastUpdatedDate { get; set; }

@@ -186,14 +186,14 @@ namespace zenCRM
             this.connectedLbl.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
             this.connectedLbl.ForeColor = System.Drawing.Color.White;
             this.connectedLbl.Name = "connectedLbl";
-            this.connectedLbl.Size = new System.Drawing.Size(86, 24);
+            this.connectedLbl.Size = new System.Drawing.Size(108, 24);
             this.connectedLbl.Text = "متصل بالانترنت";
             // 
             // updateDataLbl
             // 
             this.updateDataLbl.ForeColor = System.Drawing.Color.White;
             this.updateDataLbl.Name = "updateDataLbl";
-            this.updateDataLbl.Size = new System.Drawing.Size(78, 24);
+            this.updateDataLbl.Size = new System.Drawing.Size(100, 24);
             this.updateDataLbl.Text = "تحديث البيانات";
             // 
             // updateDataProgressBar
@@ -216,6 +216,7 @@ namespace zenCRM
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.RightToLeftLayout = true;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Master_FormClosing);
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();

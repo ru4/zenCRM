@@ -15,6 +15,8 @@ namespace zenCRM.Models
         public DateTime? IdDateIssue { get; set; }
         public DateTime? IdDateExp { get; set; }
         public string ImageName { get; set; }
+        
+        public Boolean IsDeleted { get; set; }
 
         public string ClientUId { get; set; }
         public Client Client { get; set; }

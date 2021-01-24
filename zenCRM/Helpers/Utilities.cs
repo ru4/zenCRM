@@ -16,7 +16,7 @@ namespace zenCRM.Helpers
 {
     public class Utilities
     {
-        
+        public static string loginMessage = "بيانات الدخول خاطئة!";
 
         public static string  idImagePath()
         {
@@ -26,13 +26,12 @@ namespace zenCRM.Helpers
 
         }
 
-        public static string ComputeSha256Hash(string rawData)
-        {
-            // Create a SHA256   
+        public static string HashPassword(string input)
+        { // Create a function to easily hash passwords
             using (SHA256 sha256Hash = SHA256.Create())
             {
                 // ComputeHash - returns byte array  
-                byte[] bytes = sha256Hash.ComputeHash(Encoding.UTF8.GetBytes(rawData));
+                byte[] bytes = sha256Hash.ComputeHash(Encoding.UTF8.GetBytes(input));
 
                 // Convert byte array to a string   
                 StringBuilder builder = new StringBuilder();
@@ -41,8 +40,12 @@ namespace zenCRM.Helpers
                     builder.Append(bytes[i].ToString("x2"));
                 }
                 return builder.ToString();
-            }
+            }// One function to hash using SHA256 with EasyEncryption library, returns a string.
         }
+
+       
+
+
         public static string NormalizeArabic(string text)
         {
    
