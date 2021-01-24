@@ -33,12 +33,8 @@ namespace zenCRM
         byte[] RegTmp = new byte[2048];
         byte[] CapTmp = new byte[2048];
         int cbCapTmp = 2048;
-        int iFid = 1;
 
         const int MESSAGE_CAPTURED_OK = 0x0400 + 6;
-
-
-
 
         private int mfpWidth = 0;
         private int mfpHeight = 0;

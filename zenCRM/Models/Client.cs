@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Data.Entity;
 using System.Linq;
 using zenCRM.Helpers;
 
@@ -35,7 +34,7 @@ namespace zenCRM.Models
         public static Client Get(DatabaseContext db, string UId)
         {
 
-            var clients = from client in db.Clients.Include(client => client.IdImages)
+            var clients = from client in db.Clients
                           where client.UId == UId
                           select client;
 
@@ -88,7 +87,7 @@ namespace zenCRM.Models
 
         public static List<Client> GetClients(DatabaseContext db)
         {
-            var clients = from client in db.Clients.Include(client => client.IdImages)
+            var clients = from client in db.Clients
                           select client;
             return clients.OrderByDescending(client => client.CreatedDate).ToList();
 
@@ -96,7 +95,7 @@ namespace zenCRM.Models
         public static List<Client> GetClients(DatabaseContext db, string q, int pagenum, int pagesize)
         {
             q = Utilities.NormalizeArabic(q);
-            var clients = from client in db.Clients.Include(client => client.IdImages)
+            var clients = from client in db.Clients
                           where client.NameNormalizeArabic.Contains(q)
                           || client.Name.Contains(q)
                           select client;
@@ -106,7 +105,7 @@ namespace zenCRM.Models
         }
         public static List<Client> GetClients(DatabaseContext db, int pagenum, int pagesize)
         {
-            var clients = from client in db.Clients.Include(client => client.IdImages).Skip(pagenum * pagesize).Take(pagesize)
+            var clients = from client in db.Clients.Skip(pagenum * pagesize).Take(pagesize)
                           select client;
 
             return clients.OrderByDescending(client => client.CreatedDate).ToList();
