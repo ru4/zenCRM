@@ -48,21 +48,21 @@
             this.cAddressTopLbl = new System.Windows.Forms.Label();
             this.cImagePb = new System.Windows.Forms.PictureBox();
             this.cName = new System.Windows.Forms.Label();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.label15 = new System.Windows.Forms.Label();
-            this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.cSuspend = new System.Windows.Forms.Button();
             this.cUnsuspend = new System.Windows.Forms.Button();
             this.cPrint = new System.Windows.Forms.Button();
             this.cEdit = new System.Windows.Forms.Button();
             this.statusBar = new zenCRM.Controls.StatusBar();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.label15 = new System.Windows.Forms.Label();
+            this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.cImagePb)).BeginInit();
+            this.panel3.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).BeginInit();
-            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -290,45 +290,9 @@
             this.cName.TabIndex = 2;
             this.cName.Text = "ابراهيم عبدالحكيم عبدالغني ابراهيم";
             // 
-            // flowLayoutPanel1
-            // 
-            this.flowLayoutPanel1.AutoScroll = true;
-            this.flowLayoutPanel1.Controls.Add(this.label15);
-            this.flowLayoutPanel1.Controls.Add(this.fpCheckImag);
-            this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(445, 0);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(355, 450);
-            this.flowLayoutPanel1.TabIndex = 1;
-            // 
-            // label15
-            // 
-            this.label15.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.label15.AutoSize = true;
-            this.label15.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.label15.Location = new System.Drawing.Point(216, 25);
-            this.label15.Margin = new System.Windows.Forms.Padding(3, 25, 3, 10);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(136, 23);
-            this.label15.TabIndex = 8;
-            this.label15.Text = "الهويات الشخصية";
-            // 
-            // fpCheckImag
-            // 
-            this.fpCheckImag.Image = ((System.Drawing.Image)(resources.GetObject("fpCheckImag.Image")));
-            this.fpCheckImag.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.fpCheckImag.Location = new System.Drawing.Point(46, 68);
-            this.fpCheckImag.Margin = new System.Windows.Forms.Padding(3, 10, 3, 10);
-            this.fpCheckImag.Name = "fpCheckImag";
-            this.fpCheckImag.Size = new System.Drawing.Size(306, 160);
-            this.fpCheckImag.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.fpCheckImag.TabIndex = 9;
-            this.fpCheckImag.TabStop = false;
-            // 
             // panel3
             // 
             this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.panel3.Controls.Add(this.statusBar);
             this.panel3.Controls.Add(this.cSuspend);
             this.panel3.Controls.Add(this.cUnsuspend);
             this.panel3.Controls.Add(this.cPrint);
@@ -411,17 +375,53 @@
             // 
             // statusBar
             // 
+            this.statusBar.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.statusBar.Location = new System.Drawing.Point(7, 47);
+            this.statusBar.Location = new System.Drawing.Point(0, 421);
             this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
             this.statusBar.Message = "اشعارات";
             this.statusBar.MessageType = false;
             this.statusBar.Name = "statusBar";
             this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.statusBar.Size = new System.Drawing.Size(431, 29);
+            this.statusBar.Size = new System.Drawing.Size(800, 29);
             this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
             this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
-            this.statusBar.TabIndex = 20;
+            this.statusBar.TabIndex = 21;
+            // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.AutoScroll = true;
+            this.flowLayoutPanel1.Controls.Add(this.label15);
+            this.flowLayoutPanel1.Controls.Add(this.fpCheckImag);
+            this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Right;
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(445, 0);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(355, 421);
+            this.flowLayoutPanel1.TabIndex = 22;
+            // 
+            // label15
+            // 
+            this.label15.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label15.AutoSize = true;
+            this.label15.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.label15.Location = new System.Drawing.Point(216, 25);
+            this.label15.Margin = new System.Windows.Forms.Padding(3, 25, 3, 10);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(136, 23);
+            this.label15.TabIndex = 8;
+            this.label15.Text = "الهويات الشخصية";
+            // 
+            // fpCheckImag
+            // 
+            this.fpCheckImag.Image = ((System.Drawing.Image)(resources.GetObject("fpCheckImag.Image")));
+            this.fpCheckImag.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.fpCheckImag.Location = new System.Drawing.Point(46, 68);
+            this.fpCheckImag.Margin = new System.Windows.Forms.Padding(3, 10, 3, 10);
+            this.fpCheckImag.Name = "fpCheckImag";
+            this.fpCheckImag.Size = new System.Drawing.Size(306, 160);
+            this.fpCheckImag.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.fpCheckImag.TabIndex = 9;
+            this.fpCheckImag.TabStop = false;
             // 
             // ClientDetails
             // 
@@ -429,8 +429,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.panel3);
             this.Controls.Add(this.flowLayoutPanel1);
+            this.Controls.Add(this.statusBar);
+            this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.Name = "ClientDetails";
@@ -441,10 +442,10 @@
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.cImagePb)).EndInit();
+            this.panel3.ResumeLayout(false);
             this.flowLayoutPanel1.ResumeLayout(false);
             this.flowLayoutPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).EndInit();
-            this.panel3.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -456,8 +457,6 @@
         private System.Windows.Forms.Label cName;
         private System.Windows.Forms.Label cAddressTopLbl;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
-        private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label cLastUpdateLbl;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label cNotesLbl;
@@ -477,7 +476,9 @@
         private System.Windows.Forms.Button cUnsuspend;
         private System.Windows.Forms.Button cPrint;
         private System.Windows.Forms.Button cEdit;
-        private System.Windows.Forms.PictureBox fpCheckImag;
         private Controls.StatusBar statusBar;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.PictureBox fpCheckImag;
     }
 }

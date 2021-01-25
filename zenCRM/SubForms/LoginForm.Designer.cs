@@ -192,13 +192,13 @@
             this.statusBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.statusBar.Location = new System.Drawing.Point(0, 166);
+            this.statusBar.Location = new System.Drawing.Point(0, 170);
             this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
             this.statusBar.Message = "اشعارات";
             this.statusBar.MessageType = false;
             this.statusBar.Name = "statusBar";
             this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.statusBar.Size = new System.Drawing.Size(398, 33);
+            this.statusBar.Size = new System.Drawing.Size(398, 29);
             this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
             this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
             this.statusBar.TabIndex = 22;

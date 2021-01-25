@@ -36,11 +36,11 @@
             this.btnVerify = new System.Windows.Forms.Button();
             this.btnFree = new System.Windows.Forms.Button();
             this.btnIdentify = new System.Windows.Forms.Button();
-            this.statusBar = new zenCRM.Controls.StatusBar();
             this.fpImage3 = new System.Windows.Forms.PictureBox();
             this.fpImage2 = new System.Windows.Forms.PictureBox();
             this.fpImage1 = new System.Windows.Forms.PictureBox();
             this.picFPImg = new System.Windows.Forms.PictureBox();
+            this.statusBar = new zenCRM.Controls.StatusBar();
             ((System.ComponentModel.ISupportInitialize)(this.fpImage3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fpImage2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fpImage1)).BeginInit();
@@ -141,20 +141,6 @@
             this.btnIdentify.Visible = false;
             this.btnIdentify.Click += new System.EventHandler(this.bnIdentify_Click);
             // 
-            // statusBar
-            // 
-            this.statusBar.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.statusBar.Location = new System.Drawing.Point(0, 331);
-            this.statusBar.Message = "اشعارات";
-            this.statusBar.MessageType = false;
-            this.statusBar.Name = "statusBar";
-            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.statusBar.Size = new System.Drawing.Size(416, 32);
-            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
-            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
-            this.statusBar.TabIndex = 787;
-            // 
             // fpImage3
             // 
             this.fpImage3.Image = global::zenCRM.Properties.Resources.fp_add;
@@ -197,16 +183,31 @@
             this.picFPImg.TabIndex = 779;
             this.picFPImg.TabStop = false;
             // 
+            // statusBar
+            // 
+            this.statusBar.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.statusBar.Location = new System.Drawing.Point(0, 334);
+            this.statusBar.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.statusBar.Message = "اشعارات";
+            this.statusBar.MessageType = false;
+            this.statusBar.Name = "statusBar";
+            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.statusBar.Size = new System.Drawing.Size(416, 29);
+            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
+            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
+            this.statusBar.TabIndex = 791;
+            // 
             // FingerPrintForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(416, 363);
+            this.Controls.Add(this.statusBar);
             this.Controls.Add(this.fpImage3);
             this.Controls.Add(this.fpImage2);
             this.Controls.Add(this.fpImage1);
-            this.Controls.Add(this.statusBar);
             this.Controls.Add(this.lblFingerPrintCount);
             this.Controls.Add(this.btnFree);
             this.Controls.Add(this.cmbIdx);
@@ -241,9 +242,9 @@
         private System.Windows.Forms.Button btnFree;
         public System.Windows.Forms.ComboBox cmbIdx;
         private System.Windows.Forms.Button btnIdentify;
-        private Controls.StatusBar statusBar;
         private System.Windows.Forms.PictureBox fpImage1;
         private System.Windows.Forms.PictureBox fpImage2;
         private System.Windows.Forms.PictureBox fpImage3;
+        private Controls.StatusBar statusBar;
     }
 }
