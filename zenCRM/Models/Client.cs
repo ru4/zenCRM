@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using zenCRM.Helpers;
 
@@ -7,8 +8,12 @@ namespace zenCRM.Models
 {
     public class Client
     {
+        public Client()
+        {
+            IdImages = new List<IdImage>();
+        }
        
-        public int Id { get; set; }
+        [Key]
         public string UId { get; set; }
         public string Name { get; set; }
         public string Tel { get; set; }
@@ -20,10 +25,12 @@ namespace zenCRM.Models
         public string FpTemplate { get; set; }
         public Boolean IsSynced { get; set; }
         public Boolean IsSuspended { get; set; }
+        public Boolean IsDeleted { get; set; }
 
         public DateTime? CreatedDate { get; set; }
         public DateTime? LastUpdatedDate { get; set; }
 
+        public List<IdImage> IdImages { get; set; }
 
         public static Client Get(DatabaseContext db, string UId)
         {
@@ -84,6 +91,7 @@ namespace zenCRM.Models
             var clients = from client in db.Clients
                           select client;
             return clients.OrderByDescending(client => client.CreatedDate).ToList();
+
         }
         public static List<Client> GetClients(DatabaseContext db, string q, int pagenum, int pagesize)
         {
@@ -98,7 +106,6 @@ namespace zenCRM.Models
         }
         public static List<Client> GetClients(DatabaseContext db, int pagenum, int pagesize)
         {
-
             var clients = from client in db.Clients.Skip(pagenum * pagesize).Take(pagesize)
                           select client;
 

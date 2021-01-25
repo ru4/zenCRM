@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Data.Entity;
 using System.IO;
+using System.Linq;
 using System.Security.Permissions;
 using System.Windows.Forms;
 using zenCRM.Classes;
@@ -9,9 +12,14 @@ namespace zenCRM
 {
     static class Program
     {
+        private static System.Threading.Mutex mutex = null;
+        const string appName = "zenCRM";
+        
+
         public static Timer IdleTimer = new Timer();
-        const int MinuteMicroseconds = 60000 * 15;
-        static Master f = null;
+        const int MinuteMicroseconds =60000*15;
+        static LoginForm loginForm = null;
+        static Master master = null;
 
         /// <summary>
         /// The main entry point for the application.
@@ -21,25 +29,47 @@ namespace zenCRM
         {
             using (var db = new DatabaseContext())
             {
-                Client.GetClients(db);
-                IdImage.GetIdImages(db);
+                db.Clients.Include(client => client.IdImages).ToList();
+                db.IdImages.ToList();
+                
             }
-              
-
+          
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             LeaveIdleMessageFilter limf = new LeaveIdleMessageFilter();
             Application.AddMessageFilter(limf);
-            Application.Idle += new EventHandler(Application_Idle);
-            IdleTimer.Interval = MinuteMicroseconds;    // One minute; change as needed
-            IdleTimer.Tick += TimeDone;
-            IdleTimer.Start();
-            f = new Master();
-            Application.Run(f);
-            Application.Idle -= new EventHandler(Application_Idle);
+
+            loginForm = new LoginForm();
+            master = new Master();
+
+            Splash.ShowSplashScreen();
+            
+            Splash.CloseForm();
+
+            LaunchApp();
 
         }
 
+        private static void LaunchApp()
+        {
+            if (loginForm.ShowDialog() == DialogResult.OK)
+            {
+                
+                Application.Idle += new EventHandler(Application_Idle);
+                IdleTimer.Interval = MinuteMicroseconds;    // One minute; change as needed
+                IdleTimer.Tick += TimeDone;
+                IdleTimer.Start();
+                master.Show();
+
+                bool createdNew;
+                mutex = new System.Threading.Mutex(true, appName, out createdNew);
+                if (createdNew) Application.Run();
+            }
+            else
+            {
+                Application.Exit();
+            }
+        }
         static private void Application_Idle(Object sender, EventArgs e)
         {
             if (!IdleTimer.Enabled)     // not yet idling?
@@ -48,9 +78,16 @@ namespace zenCRM
 
         static private void TimeDone(object sender, EventArgs e)
         {
-            IdleTimer.Stop();   // not really necessary
-            MessageBox.Show("Auto logoff");
-            f.Close();
+            IdleTimer.Interval = MinuteMicroseconds;
+            IdleTimer.Tick -= TimeDone;
+            Application.Idle -= new EventHandler(Application_Idle);
+            // not really necessary
+            IdleTimer.Stop(); // not really necessary
+            
+            //MessageBox.Show("Auto logoff");
+            
+            master.Hide();
+            LaunchApp();
         }
 
     }

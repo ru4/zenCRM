@@ -36,8 +36,9 @@ namespace zenCRM
         {
             InitializeComponent();
             _client = client;
-            using (var db = new DatabaseContext())
-                _idImages = IdImage.GetIdImagesForClient(db, _client.UId);
+
+            using (DatabaseContext db = new DatabaseContext())
+                _idImages = IdImage.GetIdImagesByClient(db, _client);
 
             ReInitialize();
 
@@ -73,7 +74,7 @@ namespace zenCRM
         }
         private void populateIdImagesEdit()
         {
-            foreach(IdImage idImage in _idImages)
+            foreach (IdImage idImage in _idImages)
             {
                 string imageLocation = Utilities.idImagePath() + idImage.ImageName;
 
@@ -160,7 +161,7 @@ namespace zenCRM
                 {
                     string imageName = Path.GetFileName(imageLocation);
                     IdImage.Delete(db, imageName);
-                    
+
                     File.Delete(imageLocation);
                     idDataList.RemoveAll(subList => subList.Contains(imageLocation));
                     InitializeIdImages();
@@ -181,7 +182,7 @@ namespace zenCRM
             {
                 formfp.ShowDialog();
 
-                fpTemplate =  String.IsNullOrWhiteSpace(formfp.GetMyResult()) ? fpTemplate : formfp.GetMyResult();
+                fpTemplate = String.IsNullOrWhiteSpace(formfp.GetMyResult()) ? fpTemplate : formfp.GetMyResult();
                 InitializeFp();
                 // do what ever with result...
             }
@@ -190,8 +191,8 @@ namespace zenCRM
         private void CSave_Click(object sender, EventArgs e)
         {
 
-            Client client = _client != null ? _client: new Client();
-            client.UId = _client != null ? _client.UId :  Guid.NewGuid().ToString();
+            Client client = _client != null ? _client : new Client();
+            client.UId = _client != null ? _client.UId : Guid.NewGuid().ToString();
 
             Client resultClient = null;
 
@@ -217,51 +218,37 @@ namespace zenCRM
             client.Address = cAddress.Text;
             client.Notes = cNotes.Text;
 
-            if(_client == null) client.CreatedDate = DateTime.Now;
+            if (_client == null) client.CreatedDate = DateTime.Now;
 
             client.LastUpdatedDate = DateTime.Now;
 
-
-
-            //id images
-            foreach (List<string> idData in idDataList)
-            {
-                string imageName = Path.GetFileName(idData[0]);
-                using (var db = new DatabaseContext())
-                    if (IdImage.Get(db, imageName) != null) continue;
-
-                IdImage idImage = new IdImage();
-                idImage.UId = Guid.NewGuid().ToString();
-                idImage.ClientUId = client.UId;
-                idImage.ImageName = imageName;
-                idImage.IdNo = idData[1];
-                idImage.IdType = Int32.Parse(idData[2]);
-                idImage.IdDateIssue = Convert.ToDateTime(idData[3]);
-                idImage.IdDateExp = Convert.ToDateTime(idData[4]);
-                idImages.Add(idImage);
-
-
-            }
-
-
-            
             using (DatabaseContext db = new DatabaseContext())
             using (var transaction = db.Database.BeginTransaction())
             {
-                
-                    foreach (IdImage idImage in idImages)
-                    {
-                        idImage.Save(db);
-                    }
+                resultClient = _client != null ? client.Update(db) : client.Save(db);
+                //id images
+                foreach (List<string> idData in idDataList)
+                {
+                    string imageName = Path.GetFileName(idData[0]);
+                    if (IdImage.Get(db, imageName) != null) continue;
 
-                    resultClient = _client != null ? client.Update(db) : client.Save(db);
+                    IdImage idImage = new IdImage();
+                    idImage.UId = Guid.NewGuid().ToString();
 
-                    transaction.Commit();
-               
+                    idImage.Client = resultClient;
+                    idImage.ImageName = imageName;
+                    idImage.IdNo = idData[1];
+                    idImage.IdType = Int32.Parse(idData[2]);
+                    idImage.IdDateIssue = Convert.ToDateTime(idData[3]);
+                    idImage.IdDateExp = Convert.ToDateTime(idData[4]);
+                    idImage.CreatedDate = DateTime.Now;
+                    idImages.Add(idImage);
+
+                }
+                db.IdImages.AddRange(idImages);
+                db.SaveChanges();
+                transaction.Commit();
             }
-
-
-
 
             if (resultClient != null)
             {
@@ -332,7 +319,7 @@ namespace zenCRM
 
                     }
                 }
-               
+
             }
             else
             {

@@ -18,9 +18,8 @@ namespace zenCRM.Migrations
 
             modelBuilder.Entity("zenCRM.Models.Client", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("UId")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Address")
                         .HasColumnType("TEXT");
@@ -33,6 +32,9 @@ namespace zenCRM.Migrations
 
                     b.Property<string>("FpTemplate")
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsSuspended")
                         .HasColumnType("INTEGER");
@@ -58,19 +60,15 @@ namespace zenCRM.Migrations
                     b.Property<string>("Tel")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("UId")
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
+                    b.HasKey("UId");
 
                     b.ToTable("Clients");
                 });
 
             modelBuilder.Entity("zenCRM.Models.IdImage", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("UId")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("ClientUId")
                         .HasColumnType("TEXT");
@@ -93,15 +91,65 @@ namespace zenCRM.Migrations
                     b.Property<string>("ImageName")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime?>("LastUpdatedDate")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UId");
+
+                    b.HasIndex("ClientUId");
+
+                    b.ToTable("IdImages");
+                });
+
+            modelBuilder.Entity("zenCRM.Models.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AccessLevel")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsSuspended")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("LastUpdatedDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Token")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("UId")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("UserName")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
-                    b.ToTable("IdImages");
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("zenCRM.Models.IdImage", b =>
+                {
+                    b.HasOne("zenCRM.Models.Client", "Client")
+                        .WithMany("IdImages")
+                        .HasForeignKey("ClientUId");
                 });
 #pragma warning restore 612, 618
         }

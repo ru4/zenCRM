@@ -1,10 +1,10 @@
-﻿using JsonRequest;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using zenCRM.Helpers;
 using zenCRM.Models;
 
 namespace zenCRM.Classes
@@ -13,7 +13,7 @@ namespace zenCRM.Classes
     {
 
 
-        public static void GetClients()
+        public static void GetClientsFromCloud()
         {
 
             var request = new Request();
@@ -34,7 +34,7 @@ namespace zenCRM.Classes
         }
 
 
-        public static void UploadClients()
+        public static void UploadClientsToCloud()
         {
             using (var db = new DatabaseContext())
             {
