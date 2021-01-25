@@ -30,13 +30,13 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.statusBar = new zenCRM.Controls.StatusBar();
             this.ExitBtn = new System.Windows.Forms.Button();
             this.LoginBtn = new System.Windows.Forms.Button();
             this.label9 = new System.Windows.Forms.Label();
             this.Username = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.Password = new System.Windows.Forms.TextBox();
-            this.statusBar = new zenCRM.Controls.StatusBar();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -51,7 +51,7 @@
             // 
             // panel2
             // 
-            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(239)))), ((int)(((byte)(255)))));
+            this.panel2.BackColor = System.Drawing.Color.White;
             this.panel2.Controls.Add(this.statusBar);
             this.panel2.Controls.Add(this.ExitBtn);
             this.panel2.Controls.Add(this.LoginBtn);
@@ -64,6 +64,21 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(398, 228);
             this.panel2.TabIndex = 1;
+            // 
+            // statusBar
+            // 
+            this.statusBar.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.statusBar.Location = new System.Drawing.Point(0, 199);
+            this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
+            this.statusBar.Message = "اشعارات";
+            this.statusBar.MessageType = false;
+            this.statusBar.Name = "statusBar";
+            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.statusBar.Size = new System.Drawing.Size(398, 29);
+            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
+            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
+            this.statusBar.TabIndex = 21;
             // 
             // ExitBtn
             // 
@@ -140,21 +155,6 @@
             this.Password.TabIndex = 16;
             this.Password.UseSystemPasswordChar = true;
             this.Password.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Password_KeyDown);
-            // 
-            // statusBar
-            // 
-            this.statusBar.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.statusBar.Location = new System.Drawing.Point(0, 199);
-            this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
-            this.statusBar.Message = "اشعارات";
-            this.statusBar.MessageType = false;
-            this.statusBar.Name = "statusBar";
-            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.statusBar.Size = new System.Drawing.Size(398, 29);
-            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
-            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
-            this.statusBar.TabIndex = 21;
             // 
             // LoginForm
             // 
