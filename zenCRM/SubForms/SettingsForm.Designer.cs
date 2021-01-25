@@ -173,8 +173,8 @@
             // 
             // SettingsForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(421, 431);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel2);
@@ -183,6 +183,7 @@
             this.Name = "SettingsForm";
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.RightToLeftLayout = true;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "الأعدادات";
             this.panel2.ResumeLayout(false);
             this.panel1.ResumeLayout(false);

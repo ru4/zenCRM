@@ -32,6 +32,8 @@ namespace zenCRM
         {
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.logoutBtn = new zenCRM.Controls.FlatButton();
             this.btnClientList = new zenCRM.Controls.FlatButton();
             this.btnAddClient = new zenCRM.Controls.FlatButton();
             this.checkFingerPrintBtn = new zenCRM.Controls.FlatButton();
@@ -41,12 +43,12 @@ namespace zenCRM
             this.connectedLbl = new System.Windows.Forms.ToolStripStatusLabel();
             this.updateDataLbl = new System.Windows.Forms.ToolStripStatusLabel();
             this.updateDataProgressBar = new System.Windows.Forms.ToolStripProgressBar();
-            this.logoutBtn = new zenCRM.Controls.FlatButton();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -73,13 +75,14 @@ namespace zenCRM
             this.splitContainer1.Panel2.Padding = new System.Windows.Forms.Padding(1, 0, 1, 28);
             this.splitContainer1.Panel2.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.splitContainer1.Size = new System.Drawing.Size(853, 673);
-            this.splitContainer1.SplitterDistance = 70;
+            this.splitContainer1.SplitterDistance = 92;
             this.splitContainer1.SplitterWidth = 6;
             this.splitContainer1.TabIndex = 0;
             this.splitContainer1.Paint += new System.Windows.Forms.PaintEventHandler(this.SplitContainer1_Paint);
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Controls.Add(this.logoutBtn);
             this.panel1.Controls.Add(this.btnClientList);
             this.panel1.Controls.Add(this.btnAddClient);
@@ -88,8 +91,37 @@ namespace zenCRM
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(853, 70);
+            this.panel1.Size = new System.Drawing.Size(853, 92);
             this.panel1.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::zenCRM.Properties.Resources.splash_logo_white;
+            this.pictureBox1.Location = new System.Drawing.Point(17, 14);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(187, 78);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 16;
+            this.pictureBox1.TabStop = false;
+            // 
+            // logoutBtn
+            // 
+            this.logoutBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.logoutBtn.BackColor = System.Drawing.Color.DimGray;
+            this.logoutBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.logoutBtn.BorderThickness = 2F;
+            this.logoutBtn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.logoutBtn.ForeColor = System.Drawing.Color.Black;
+            this.logoutBtn.Location = new System.Drawing.Point(753, 10);
+            this.logoutBtn.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
+            this.logoutBtn.Name = "logoutBtn";
+            this.logoutBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
+            this.logoutBtn.OnMouseUpBackColor = System.Drawing.Color.DimGray;
+            this.logoutBtn.Size = new System.Drawing.Size(86, 31);
+            this.logoutBtn.TabIndex = 15;
+            this.logoutBtn.Text = "تسجيل خروج";
+            this.logoutBtn.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.logoutBtn.Click += new System.EventHandler(this.LogoutBtn_Click);
             // 
             // btnClientList
             // 
@@ -98,7 +130,7 @@ namespace zenCRM
             this.btnClientList.BorderThickness = 2F;
             this.btnClientList.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.btnClientList.ForeColor = System.Drawing.Color.White;
-            this.btnClientList.Location = new System.Drawing.Point(727, 20);
+            this.btnClientList.Location = new System.Drawing.Point(727, 56);
             this.btnClientList.Margin = new System.Windows.Forms.Padding(10, 20, 5, 5);
             this.btnClientList.Name = "btnClientList";
             this.btnClientList.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
@@ -116,7 +148,7 @@ namespace zenCRM
             this.btnAddClient.BorderThickness = 2F;
             this.btnAddClient.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.btnAddClient.ForeColor = System.Drawing.Color.White;
-            this.btnAddClient.Location = new System.Drawing.Point(608, 20);
+            this.btnAddClient.Location = new System.Drawing.Point(608, 56);
             this.btnAddClient.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
             this.btnAddClient.Name = "btnAddClient";
             this.btnAddClient.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
@@ -136,7 +168,7 @@ namespace zenCRM
             this.checkFingerPrintBtn.BorderThickness = 2F;
             this.checkFingerPrintBtn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.checkFingerPrintBtn.ForeColor = System.Drawing.Color.White;
-            this.checkFingerPrintBtn.Location = new System.Drawing.Point(546, 20);
+            this.checkFingerPrintBtn.Location = new System.Drawing.Point(546, 56);
             this.checkFingerPrintBtn.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
             this.checkFingerPrintBtn.Name = "checkFingerPrintBtn";
             this.checkFingerPrintBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
@@ -148,12 +180,13 @@ namespace zenCRM
             // 
             // settingsBtn
             // 
+            this.settingsBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.settingsBtn.BackColor = System.Drawing.Color.DimGray;
             this.settingsBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.settingsBtn.BorderThickness = 2F;
             this.settingsBtn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.settingsBtn.ForeColor = System.Drawing.Color.Black;
-            this.settingsBtn.Location = new System.Drawing.Point(14, 20);
+            this.settingsBtn.Location = new System.Drawing.Point(677, 10);
             this.settingsBtn.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
             this.settingsBtn.Name = "settingsBtn";
             this.settingsBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
@@ -176,7 +209,7 @@ namespace zenCRM
             this.tabControl1.MenuRenderer = null;
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.tabControl1.Size = new System.Drawing.Size(851, 569);
+            this.tabControl1.Size = new System.Drawing.Size(851, 547);
             this.tabControl1.TabBackHighColorDisabled = System.Drawing.Color.White;
             this.tabControl1.TabBackLowColor = System.Drawing.Color.White;
             this.tabControl1.TabBorderEnhanced = true;
@@ -226,24 +259,6 @@ namespace zenCRM
             this.updateDataProgressBar.Size = new System.Drawing.Size(50, 23);
             this.updateDataProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
             // 
-            // logoutBtn
-            // 
-            this.logoutBtn.BackColor = System.Drawing.Color.DimGray;
-            this.logoutBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.logoutBtn.BorderThickness = 2F;
-            this.logoutBtn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.logoutBtn.ForeColor = System.Drawing.Color.Black;
-            this.logoutBtn.Location = new System.Drawing.Point(90, 20);
-            this.logoutBtn.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
-            this.logoutBtn.Name = "logoutBtn";
-            this.logoutBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
-            this.logoutBtn.OnMouseUpBackColor = System.Drawing.Color.DimGray;
-            this.logoutBtn.Size = new System.Drawing.Size(86, 31);
-            this.logoutBtn.TabIndex = 15;
-            this.logoutBtn.Text = "تسجيل خروج";
-            this.logoutBtn.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.logoutBtn.Click += new System.EventHandler(this.LogoutBtn_Click);
-            // 
             // Master
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -264,6 +279,7 @@ namespace zenCRM
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.statusStrip1.ResumeLayout(false);
             this.statusStrip1.PerformLayout();
             this.ResumeLayout(false);
@@ -285,5 +301,6 @@ namespace zenCRM
         private FlatButton checkFingerPrintBtn;
         private FlatButton settingsBtn;
         private FlatButton logoutBtn;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

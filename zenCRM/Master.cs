@@ -28,9 +28,9 @@ namespace zenCRM
 
         private HashSet<Control> controlsToMove = new HashSet<Control>();
 
-        ConnectionCheck connectionCheck;
+        ConnectionCheck connectionCheck = Program.connectionCheck;
 
-        Thread connectionCheckThread;
+        Thread connectionCheckThread =Program.connectionCheckThread;
 
         public Master()
         {
@@ -55,11 +55,9 @@ namespace zenCRM
         }
         private void InitializeConnectionCheck()
         {
-            connectionCheck = new ConnectionCheck();
+          
             connectionCheck.ProgressChanged += new EventHandler<ProgressChangedArgs>(OnConnectionCheckChanged);
-            connectionCheckThread = new Thread(new ThreadStart(connectionCheck.StartWork));
-            connectionCheckThread.IsBackground = true;
-            connectionCheckThread.Start();
+           
         }
         private void OnConnectionCheckChanged(object sender, ProgressChangedArgs e)
         {

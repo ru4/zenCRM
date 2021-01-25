@@ -19,11 +19,43 @@ namespace zenCRM
         private string _username;
         private string _password;
 
+        ConnectionCheck connectionCheck = Program.connectionCheck;
+
+        Thread connectionCheckThread = Program.connectionCheckThread;
+
         public LoginForm()
         {
             InitializeComponent();
             DisplayMessage("قم بتسجيل الدخول", true);
+            InitializeConnectionCheck();
 
+            InitializeDataUpdate();
+
+        }
+        private void InitializeDataUpdate()
+        {
+            updateDataLbl.Visible = false;
+            updateDataProgressBar.Visible = false;
+        }
+        private void InitializeConnectionCheck()
+        {
+            connectionCheck.ProgressChanged += new EventHandler<ProgressChangedArgs>(OnConnectionCheckChanged);
+          
+        }
+        private void OnConnectionCheckChanged(object sender, ProgressChangedArgs e)
+        {
+            // Cross thread - so you don't get the cross-threading exception
+            if (this.InvokeRequired)
+            {
+                this.BeginInvoke((MethodInvoker)delegate
+                {
+                    OnConnectionCheckChanged(sender, e);
+                });
+                return;
+            }
+
+            // Change control
+            this.connectedLbl.Text = e.Progress;
         }
 
 

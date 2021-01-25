@@ -4,20 +4,27 @@ using System.Data.Entity;
 using System.IO;
 using System.Linq;
 using System.Security.Permissions;
+using System.Threading;
 using System.Windows.Forms;
 using zenCRM.Classes;
+using zenCRM.Helpers;
 using zenCRM.Models;
+using Timer = System.Windows.Forms.Timer;
 
 namespace zenCRM
 {
     static class Program
     {
+        public static ConnectionCheck connectionCheck;
+
+        public static Thread connectionCheckThread;
+
         private static System.Threading.Mutex mutex = null;
         const string appName = "zenCRM";
 
         public static int logoutTimeOut = Properties.Settings.Default.LogoutTimeOut;
         public static Timer IdleTimer = new Timer();
-        public static int MinuteMicroseconds =60000*logoutTimeOut;
+        public static int MinuteMicroseconds = 60000 * logoutTimeOut;
         static LoginForm loginForm = null;
         static Master master = null;
 
@@ -38,22 +45,31 @@ namespace zenCRM
             LeaveIdleMessageFilter limf = new LeaveIdleMessageFilter();
             Application.AddMessageFilter(limf);
 
+            StartConnectionCheckThread();
             loginForm = new LoginForm();
             master = new Master();
 
             Splash.ShowSplashScreen();
-            
+
             Splash.CloseForm();
 
             LaunchApp();
 
         }
 
+        static private void StartConnectionCheckThread()
+        {
+            connectionCheck = new ConnectionCheck();
+            connectionCheckThread = new Thread(new ThreadStart(connectionCheck.StartWork));
+            connectionCheckThread.IsBackground = true;
+            connectionCheckThread.Start();
+        }
+
         public static void LaunchApp()
         {
             if (loginForm.ShowDialog() == DialogResult.OK)
             {
-                
+
                 Application.Idle += new EventHandler(Application_Idle);
                 IdleTimer.Interval = MinuteMicroseconds;    // One minute; change as needed
                 IdleTimer.Tick += TimeDone;
@@ -82,9 +98,9 @@ namespace zenCRM
             Application.Idle -= new EventHandler(Application_Idle);
             // not really necessary
             IdleTimer.Stop(); // not really necessary
-            
+
             //MessageBox.Show("Auto logoff");
-            
+
             master.Hide();
             LaunchApp();
         }

@@ -30,19 +30,28 @@
         {
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.statusBar = new zenCRM.Controls.StatusBar();
             this.ExitBtn = new System.Windows.Forms.Button();
             this.LoginBtn = new System.Windows.Forms.Button();
             this.label9 = new System.Windows.Forms.Label();
             this.Username = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.Password = new System.Windows.Forms.TextBox();
+            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+            this.connectedLbl = new System.Windows.Forms.ToolStripStatusLabel();
+            this.updateDataLbl = new System.Windows.Forms.ToolStripStatusLabel();
+            this.updateDataProgressBar = new System.Windows.Forms.ToolStripProgressBar();
+            this.statusBar = new zenCRM.Controls.StatusBar();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.statusStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
+            this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
@@ -64,21 +73,6 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(398, 228);
             this.panel2.TabIndex = 1;
-            // 
-            // statusBar
-            // 
-            this.statusBar.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.statusBar.Location = new System.Drawing.Point(0, 199);
-            this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
-            this.statusBar.Message = "اشعارات";
-            this.statusBar.MessageType = false;
-            this.statusBar.Name = "statusBar";
-            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.statusBar.Size = new System.Drawing.Size(398, 29);
-            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
-            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
-            this.statusBar.TabIndex = 21;
             // 
             // ExitBtn
             // 
@@ -156,11 +150,75 @@
             this.Password.UseSystemPasswordChar = true;
             this.Password.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Password_KeyDown);
             // 
+            // statusStrip1
+            // 
+            this.statusStrip1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
+            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.connectedLbl,
+            this.updateDataLbl,
+            this.updateDataProgressBar});
+            this.statusStrip1.Location = new System.Drawing.Point(0, 295);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new System.Drawing.Size(398, 29);
+            this.statusStrip1.SizingGrip = false;
+            this.statusStrip1.TabIndex = 2;
+            this.statusStrip1.Text = "statusStrip1";
+            // 
+            // connectedLbl
+            // 
+            this.connectedLbl.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Left;
+            this.connectedLbl.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
+            this.connectedLbl.ForeColor = System.Drawing.Color.White;
+            this.connectedLbl.Name = "connectedLbl";
+            this.connectedLbl.Size = new System.Drawing.Size(108, 24);
+            this.connectedLbl.Text = "متصل بالانترنت";
+            // 
+            // updateDataLbl
+            // 
+            this.updateDataLbl.ForeColor = System.Drawing.Color.White;
+            this.updateDataLbl.Name = "updateDataLbl";
+            this.updateDataLbl.Size = new System.Drawing.Size(100, 24);
+            this.updateDataLbl.Text = "تحديث البيانات";
+            // 
+            // updateDataProgressBar
+            // 
+            this.updateDataProgressBar.Name = "updateDataProgressBar";
+            this.updateDataProgressBar.Size = new System.Drawing.Size(50, 23);
+            this.updateDataProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            // 
+            // statusBar
+            // 
+            this.statusBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.statusBar.Location = new System.Drawing.Point(0, 166);
+            this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
+            this.statusBar.Message = "اشعارات";
+            this.statusBar.MessageType = false;
+            this.statusBar.Name = "statusBar";
+            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.statusBar.Size = new System.Drawing.Size(398, 33);
+            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
+            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
+            this.statusBar.TabIndex = 22;
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = global::zenCRM.Properties.Resources.splash_logo_white;
+            this.pictureBox1.Location = new System.Drawing.Point(12, 12);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(187, 78);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
+            // 
             // LoginForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.ClientSize = new System.Drawing.Size(398, 324);
+            this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
@@ -171,9 +229,14 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "تسجيل الدخول";
             this.Load += new System.EventHandler(this.LoginForm_Load);
+            this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.statusStrip1.ResumeLayout(false);
+            this.statusStrip1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -187,6 +250,11 @@
         private System.Windows.Forms.TextBox Password;
         private System.Windows.Forms.Button LoginBtn;
         private System.Windows.Forms.Button ExitBtn;
+        private System.Windows.Forms.StatusStrip statusStrip1;
+        private System.Windows.Forms.ToolStripStatusLabel connectedLbl;
+        private System.Windows.Forms.ToolStripStatusLabel updateDataLbl;
+        private System.Windows.Forms.ToolStripProgressBar updateDataProgressBar;
         private Controls.StatusBar statusBar;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }
