@@ -24,6 +24,12 @@ namespace zenCRM.Helpers
             Directory.CreateDirectory(idImagePath);
             return idImagePath;
 
+        }public static string  idImagePathTemp()
+        {
+            string idImagePathTemp = AppDomain.CurrentDomain.BaseDirectory + "id_images_temp\\";
+            Directory.CreateDirectory(idImagePathTemp);
+            return idImagePathTemp;
+
         }
 
         public static string HashPassword(string input)
