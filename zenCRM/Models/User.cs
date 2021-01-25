@@ -56,7 +56,7 @@ namespace zenCRM.Models
             return false;
 
         }
-        public static Boolean CheckUserByPassword(DatabaseContext db, string username, string password)
+        public static Boolean CheckUserByPassword(DatabaseContext db, string username, string password, ref Boolean isSuspended)
         {
             var users = from user in db.Users
                         where user.Password == Utilities.HashPassword(password)
@@ -69,12 +69,12 @@ namespace zenCRM.Models
             {
                 if (retUSer.IsSuspended)
                 {
-                    Utilities.loginMessage = "هذا الحساب تم تعطيله!";
+                    isSuspended = true;
                     return false;
                 }
                 return true;
             }
-            Utilities.loginMessage = "بيانات الدخول خاطئة!";
+           
             return false;
 
         }
