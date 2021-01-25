@@ -84,7 +84,7 @@ namespace zenCRM
             // not really necessary
             IdleTimer.Stop(); // not really necessary
             
-            MessageBox.Show("Auto logoff");
+            //MessageBox.Show("Auto logoff");
             
             master.Hide();
             LaunchApp();
