@@ -139,5 +139,11 @@ namespace zenCRM
 
             }
         }
+
+        private void LogoutBtn_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Program.LaunchApp();
+        }
     }
 }

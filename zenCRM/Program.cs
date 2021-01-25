@@ -49,7 +49,7 @@ namespace zenCRM
 
         }
 
-        private static void LaunchApp()
+        public static void LaunchApp()
         {
             if (loginForm.ShowDialog() == DialogResult.OK)
             {

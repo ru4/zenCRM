@@ -22,7 +22,6 @@ namespace zenCRM
         public LoginForm()
         {
             InitializeComponent();
-            this.ActiveControl = Username;
             DisplayMessage("قم بتسجيل الدخول", true);
 
         }
@@ -61,6 +60,7 @@ namespace zenCRM
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
+            this.ActiveControl = Username;
             this.WindowState = FormWindowState.Minimized; this.WindowState = FormWindowState.Normal; this.Focus(); this.Show();
         }
 
