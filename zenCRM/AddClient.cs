@@ -221,6 +221,7 @@ namespace zenCRM
             if (_client == null) client.CreatedDate = DateTime.Now;
 
             client.LastUpdatedDate = DateTime.Now;
+            client.IsSynced = false;
 
             using (DatabaseContext db = new DatabaseContext())
             using (var transaction = db.Database.BeginTransaction())

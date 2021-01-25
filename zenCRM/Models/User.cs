@@ -37,31 +37,18 @@ namespace zenCRM.Models
 
         public static User GetByUsername(DatabaseContext db, string username)
         {
-
             var users = from user in db.Users
                         where user.UserName == username
                         select user;
-
             return users.FirstOrDefault<User>();
-
         }
 
-        public static Boolean CheckUserActived(DatabaseContext db, string username)
-        {
-            var users = from user in db.Users
-                        where user.UserName == username && user.IsSuspended == false
-                        select user;
 
-            if (users.FirstOrDefault<User>() != null) return true;
-            return false;
-
-        }
         public static Boolean CheckUserByPassword(DatabaseContext db, string username, string password, ref Boolean isSuspended)
         {
             var users = from user in db.Users
                         where user.Password == Utilities.HashPassword(password)
                         && user.UserName == username
-                        //&& user.IsSuspended == false
                         select user;
 
             User retUSer = users.FirstOrDefault<User>();
@@ -74,9 +61,7 @@ namespace zenCRM.Models
                 }
                 return true;
             }
-           
             return false;
-
         }
     }
 

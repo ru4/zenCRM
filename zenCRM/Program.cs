@@ -14,10 +14,10 @@ namespace zenCRM
     {
         private static System.Threading.Mutex mutex = null;
         const string appName = "zenCRM";
-        
 
+        public static int logoutTimeOut = Properties.Settings.Default.LogoutTimeOut;
         public static Timer IdleTimer = new Timer();
-        const int MinuteMicroseconds =60000*15;
+        public static int MinuteMicroseconds =60000*logoutTimeOut;
         static LoginForm loginForm = null;
         static Master master = null;
 
@@ -29,11 +29,10 @@ namespace zenCRM
         {
             using (var db = new DatabaseContext())
             {
-                db.Clients.Include(client => client.IdImages).ToList();
-                db.IdImages.ToList();
-                
+                db.Clients.Load();
+                db.IdImages.Load();
             }
-          
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             LeaveIdleMessageFilter limf = new LeaveIdleMessageFilter();

@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -10,7 +8,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using zenCRM.Models;
 
 namespace zenCRM.Helpers
 {
@@ -18,13 +15,14 @@ namespace zenCRM.Helpers
     {
         public static string loginMessage = "بيانات الدخول خاطئة!";
 
-        public static string  idImagePath()
+        public static string idImagePath()
         {
             string idImagePath = AppDomain.CurrentDomain.BaseDirectory + "id_images\\";
             Directory.CreateDirectory(idImagePath);
             return idImagePath;
 
-        }public static string  idImagePathTemp()
+        }
+        public static string idImagePathTemp()
         {
             string idImagePathTemp = AppDomain.CurrentDomain.BaseDirectory + "id_images_temp\\";
             Directory.CreateDirectory(idImagePathTemp);
@@ -49,12 +47,12 @@ namespace zenCRM.Helpers
             }// One function to hash using SHA256 with EasyEncryption library, returns a string.
         }
 
-       
+
 
 
         public static string NormalizeArabic(string text)
         {
-   
+
             text = Regex.Replace(text, @"[إأٱآا]", "ا");
             text = Regex.Replace(text, @"ى", "ي");
             text = Regex.Replace(text, @"ؤ", "ء");
@@ -107,13 +105,29 @@ namespace zenCRM.Helpers
             statusBar.Message = message;
             statusBar.StatusBarForeColor = Color.White;
             if (type)
+            {
                 statusBar.StatusBarBackColor = Color.FromArgb(79, 208, 154);
+                HideStatusBar(statusBar);
+            }
+
             else
                 statusBar.StatusBarBackColor = Color.FromArgb(230, 112, 134);
 
         }
 
-     
+        private static void HideStatusBar(Controls.StatusBar statusBar)
+        {
+            var t = new Timer();
+            t.Interval = 3000; // it will Tick in 3 seconds
+            t.Tick += (s, e) =>
+            {
+                statusBar.Visible = false;
+                t.Stop();
+            };
+            t.Start();
+        }
+
+
 
 
 

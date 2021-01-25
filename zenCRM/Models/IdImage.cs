@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Data.Entity;
 using System.Linq;
 
 namespace zenCRM.Models
@@ -19,7 +20,7 @@ namespace zenCRM.Models
         public Boolean IsDeleted { get; set; }
 
         public string ClientUId { get; set; }
-        public Client Client { get; set; }
+        public virtual Client Client { get; set; }
         public DateTime? CreatedDate { get; set; }
         public DateTime? LastUpdatedDate { get; set; }
 
@@ -54,30 +55,25 @@ namespace zenCRM.Models
             return idImages.FirstOrDefault<IdImage>();
         }
 
-        public IdImage Save(DatabaseContext db)
-        {
-            db.Add(this);
-            db.SaveChanges();
-            return this;
-        }
+       
 
-
-        public static void SaveMany(DatabaseContext db, IEnumerable<IdImage> idImages)
-        {
-
-            db.AddRange(idImages);
-            db.SaveChanges();
-
-        }
+       
 
         public static void Delete(DatabaseContext db, string imageName)
         {
             IdImage x = (from idImage in db.IdImages
                          where idImage.ImageName == imageName
                          select idImage).FirstOrDefault();
+
+            db.Entry(x).Reference(s => s.Client).Load();
+
             if (x != null)
             {
+               
+                x.Client.IsSynced = false;
+                x.Client.LastUpdatedDate = DateTime.Now;
                 db.Remove<IdImage>(x);
+
                 db.SaveChanges();
 
             }

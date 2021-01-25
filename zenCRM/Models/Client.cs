@@ -29,8 +29,8 @@ namespace zenCRM.Models
 
         public DateTime? CreatedDate { get; set; }
         public DateTime? LastUpdatedDate { get; set; }
+        public virtual List<IdImage> IdImages { get; set; }
 
-        public List<IdImage> IdImages { get; set; }
 
         public static Client Get(DatabaseContext db, string UId)
         {

@@ -55,7 +55,8 @@ namespace zenCRM.Classes
 
             try
             {
-                HttpWebResponse response = request.Execute("http://localhost:8002/api-token-auth/", json, "POST");
+                string serverAddress = Properties.Settings.Default.ServerAddress;
+                HttpWebResponse response = request.Execute($"{serverAddress}api-token-auth/", json, "POST");
 
                 if (response.StatusCode == HttpStatusCode.OK)
                 {

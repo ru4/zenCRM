@@ -41,7 +41,7 @@ namespace zenCRM
             Application.AddMessageFilter(this);
 
             controlsToMove.Add(this);
-            controlsToMove.Add(this.flowLayoutPanel1);
+            controlsToMove.Add(this.panel1);
 
             InitializeConnectionCheck();
 
@@ -129,6 +129,15 @@ namespace zenCRM
         private void Master_FormClosing(object sender, FormClosingEventArgs e)
         {
             Application.Exit();
+        }
+
+        private void SettingsBtn_Click(object sender, EventArgs e)
+        {
+            using (SettingsForm form = new SettingsForm())
+            {
+                form.ShowDialog();
+
+            }
         }
     }
 }

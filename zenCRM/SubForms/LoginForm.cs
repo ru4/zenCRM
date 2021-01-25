@@ -22,6 +22,7 @@ namespace zenCRM
         public LoginForm()
         {
             InitializeComponent();
+            this.ActiveControl = Username;
             DisplayMessage("قم بتسجيل الدخول", true);
 
         }

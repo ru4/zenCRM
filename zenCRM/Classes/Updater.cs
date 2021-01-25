@@ -11,14 +11,13 @@ namespace zenCRM.Classes
 {
     class Updater
     {
-
+        static string serverAddress = Properties.Settings.Default.ServerAddress;
 
         public static void GetClientsFromCloud()
         {
-
             var request = new Request();
             request.Verb = "GET";
-            request.URL = "http://localhost:1234/";
+            request.URL = serverAddress;
 
             request.HttpRequest.Headers.Add("Authentication", "d");
 
@@ -43,7 +42,7 @@ namespace zenCRM.Classes
                 var request = new Request();
                 request.HttpRequest.Headers.Add("Authentication", "d");
 
-                var response = request.Execute("http://localhost:1234/string", json, "POST");
+                var response = request.Execute($"{serverAddress}string", json, "POST");
 
                 if (response.ToString() == "ok")
                 {

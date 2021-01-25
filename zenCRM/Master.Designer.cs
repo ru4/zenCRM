@@ -31,10 +31,11 @@ namespace zenCRM
         private void InitializeComponent()
         {
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.btnClientList = new zenCRM.Controls.FlatButton();
             this.btnAddClient = new zenCRM.Controls.FlatButton();
             this.checkFingerPrintBtn = new zenCRM.Controls.FlatButton();
+            this.settingsBtn = new zenCRM.Controls.FlatButton();
             this.tabControl1 = new JacksiroKe.MdiTabCtrl.TabControl();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.connectedLbl = new System.Windows.Forms.ToolStripStatusLabel();
@@ -44,7 +45,7 @@ namespace zenCRM
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
-            this.flowLayoutPanel1.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -60,7 +61,7 @@ namespace zenCRM
             // splitContainer1.Panel1
             // 
             this.splitContainer1.Panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
-            this.splitContainer1.Panel1.Controls.Add(this.flowLayoutPanel1);
+            this.splitContainer1.Panel1.Controls.Add(this.panel1);
             this.splitContainer1.Panel1.ForeColor = System.Drawing.Color.White;
             this.splitContainer1.Panel1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             // 
@@ -76,69 +77,90 @@ namespace zenCRM
             this.splitContainer1.TabIndex = 0;
             this.splitContainer1.Paint += new System.Windows.Forms.PaintEventHandler(this.SplitContainer1_Paint);
             // 
-            // flowLayoutPanel1
+            // panel1
             // 
-            this.flowLayoutPanel1.Controls.Add(this.btnClientList);
-            this.flowLayoutPanel1.Controls.Add(this.btnAddClient);
-            this.flowLayoutPanel1.Controls.Add(this.checkFingerPrintBtn);
-            this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 0);
-            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(5);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(853, 70);
-            this.flowLayoutPanel1.TabIndex = 1;
+            this.panel1.Controls.Add(this.btnClientList);
+            this.panel1.Controls.Add(this.btnAddClient);
+            this.panel1.Controls.Add(this.checkFingerPrintBtn);
+            this.panel1.Controls.Add(this.settingsBtn);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(853, 70);
+            this.panel1.TabIndex = 0;
             // 
             // btnClientList
             // 
+            this.btnClientList.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClientList.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(170)))), ((int)(((byte)(239)))));
             this.btnClientList.BorderThickness = 2F;
             this.btnClientList.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.btnClientList.ForeColor = System.Drawing.Color.White;
-            this.btnClientList.Location = new System.Drawing.Point(731, 20);
+            this.btnClientList.Location = new System.Drawing.Point(727, 20);
             this.btnClientList.Margin = new System.Windows.Forms.Padding(10, 20, 5, 5);
             this.btnClientList.Name = "btnClientList";
             this.btnClientList.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
             this.btnClientList.OnMouseUpBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(170)))), ((int)(((byte)(239)))));
             this.btnClientList.Size = new System.Drawing.Size(112, 31);
-            this.btnClientList.TabIndex = 2;
+            this.btnClientList.TabIndex = 11;
             this.btnClientList.Text = "العملاء";
             this.btnClientList.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnClientList.Click += new System.EventHandler(this.BtnClientList_Click);
             // 
             // btnAddClient
             // 
+            this.btnAddClient.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnAddClient.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(170)))), ((int)(((byte)(239)))));
             this.btnAddClient.BorderThickness = 2F;
             this.btnAddClient.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.btnAddClient.ForeColor = System.Drawing.Color.White;
-            this.btnAddClient.Location = new System.Drawing.Point(612, 20);
+            this.btnAddClient.Location = new System.Drawing.Point(608, 20);
             this.btnAddClient.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
             this.btnAddClient.Name = "btnAddClient";
             this.btnAddClient.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
             this.btnAddClient.OnMouseUpBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(170)))), ((int)(((byte)(239)))));
             this.btnAddClient.Size = new System.Drawing.Size(109, 31);
-            this.btnAddClient.TabIndex = 4;
+            this.btnAddClient.TabIndex = 12;
             this.btnAddClient.Text = "عميل جديد";
             this.btnAddClient.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.btnAddClient.Click += new System.EventHandler(this.BtnAddClient_Click);
             // 
             // checkFingerPrintBtn
             // 
+            this.checkFingerPrintBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.checkFingerPrintBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(170)))), ((int)(((byte)(239)))));
             this.checkFingerPrintBtn.BackgroundImage = global::zenCRM.Properties.Resources.fp_small_w;
             this.checkFingerPrintBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.checkFingerPrintBtn.BorderThickness = 2F;
             this.checkFingerPrintBtn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.checkFingerPrintBtn.ForeColor = System.Drawing.Color.White;
-            this.checkFingerPrintBtn.Location = new System.Drawing.Point(550, 20);
+            this.checkFingerPrintBtn.Location = new System.Drawing.Point(546, 20);
             this.checkFingerPrintBtn.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
             this.checkFingerPrintBtn.Name = "checkFingerPrintBtn";
             this.checkFingerPrintBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
             this.checkFingerPrintBtn.OnMouseUpBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(170)))), ((int)(((byte)(239)))));
             this.checkFingerPrintBtn.Size = new System.Drawing.Size(52, 31);
-            this.checkFingerPrintBtn.TabIndex = 5;
+            this.checkFingerPrintBtn.TabIndex = 13;
             this.checkFingerPrintBtn.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.checkFingerPrintBtn.Click += new System.EventHandler(this.CheckFingerPrintBtn_Click);
+            // 
+            // settingsBtn
+            // 
+            this.settingsBtn.BackColor = System.Drawing.Color.DimGray;
+            this.settingsBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.settingsBtn.BorderThickness = 2F;
+            this.settingsBtn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.settingsBtn.ForeColor = System.Drawing.Color.Black;
+            this.settingsBtn.Location = new System.Drawing.Point(14, 20);
+            this.settingsBtn.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
+            this.settingsBtn.Name = "settingsBtn";
+            this.settingsBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
+            this.settingsBtn.OnMouseUpBackColor = System.Drawing.Color.DimGray;
+            this.settingsBtn.Size = new System.Drawing.Size(66, 31);
+            this.settingsBtn.TabIndex = 14;
+            this.settingsBtn.Text = "الأعدادات";
+            this.settingsBtn.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.settingsBtn.Click += new System.EventHandler(this.SettingsBtn_Click);
             // 
             // tabControl1
             // 
@@ -221,7 +243,7 @@ namespace zenCRM
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
-            this.flowLayoutPanel1.ResumeLayout(false);
+            this.panel1.ResumeLayout(false);
             this.statusStrip1.ResumeLayout(false);
             this.statusStrip1.PerformLayout();
             this.ResumeLayout(false);
@@ -232,14 +254,15 @@ namespace zenCRM
         #endregion
 
         private System.Windows.Forms.SplitContainer splitContainer1;
-        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
-        private FlatButton btnClientList;
-        private FlatButton btnAddClient;
         private System.Windows.Forms.StatusStrip statusStrip1;
         private System.Windows.Forms.ToolStripStatusLabel connectedLbl;
         private System.Windows.Forms.ToolStripStatusLabel updateDataLbl;
         private System.Windows.Forms.ToolStripProgressBar updateDataProgressBar;
         private JacksiroKe.MdiTabCtrl.TabControl tabControl1;
+        private System.Windows.Forms.Panel panel1;
+        private FlatButton btnClientList;
+        private FlatButton btnAddClient;
         private FlatButton checkFingerPrintBtn;
+        private FlatButton settingsBtn;
     }
 }
