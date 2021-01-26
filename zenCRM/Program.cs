@@ -76,9 +76,10 @@ namespace zenCRM
 
         public static void LaunchApp()
         {
+            Program.isMin = false;
             if (loginForm.ShowDialog() == DialogResult.OK)
             {
-                Program.isMin = false;
+                
                 master.Show();
             }
             else
