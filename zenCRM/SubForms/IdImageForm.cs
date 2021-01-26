@@ -54,48 +54,83 @@ namespace zenCRM
 
         }
 
-        
+
 
         private void ScanProcess()
         {
             this.Focus();
             WIA.ICommonDialog dialog = new WIA.CommonDialog();
+
+            Device scannerDevice = dialog.ShowSelectDevice(WiaDeviceType.ScannerDeviceType, false, false);
             try
             {
-                ImageFile image = (ImageFile)dialog.ShowAcquireImage(
-                            WiaDeviceType.ScannerDeviceType,
-                            WiaImageIntent.ColorIntent,
-                            WiaImageBias.MaximizeQuality,
-                            FormatID.wiaFormatBMP,
-                            false,
-                            true,
-                            false);
-
-
-                WIA.ImageProcess myip = new WIA.ImageProcess();  // use to compress jpeg.
-                myip.Filters.Add(myip.FilterInfos["Convert"].FilterID);
-                myip.Filters[1].Properties["FormatID"].set_Value(WIA.FormatID.wiaFormatJPEG);
-                myip.Filters[1].Properties["Quality"].set_Value(80);
-
-                if (image != null)
+                if (scannerDevice != null)
                 {
-                    imageFiles.Add(image);
 
-                    var confirmResult = MessageBox.Show("هل تريد تصوير وجهه اخر للهوية؟",
-                                    "مواصلة المسح الضوئي",
-                                    MessageBoxButtons.YesNo);
-                    if (confirmResult == DialogResult.Yes)
+                    var scannnerItems = dialog.ShowSelectItems(scannerDevice);
+
+                    var scannnerItem = scannnerItems[0];
+                    AdjustScannerSettings(scannnerItem, 300, 0, 0, 1010, 620, 0, 0);
+
+                    //ImageFile image = (ImageFile)dialog.ShowAcquireImage(
+                    //        WiaDeviceType.ScannerDeviceType,
+                    //        WiaImageIntent.ColorIntent,
+                    //        WiaImageBias.MaximizeQuality,
+                    //        FormatID.wiaFormatBMP,
+                    //        false,
+                    //        true,
+                    //        false);
+                    object scanResult = dialog.ShowTransfer(scannnerItem,WIA.FormatID.wiaFormatJPEG, false);
+                    ImageFile image = (ImageFile)scanResult;
+                    WIA.ImageProcess myip = new WIA.ImageProcess();  // use to compress jpeg.
+                    myip.Filters.Add(myip.FilterInfos["Convert"].FilterID);
+                    myip.Filters[1].Properties["FormatID"].set_Value(WIA.FormatID.wiaFormatJPEG);
+                    myip.Filters[1].Properties["Quality"].set_Value(80);
+
+                    if (image != null)
                     {
-                        ScanProcess();
-                        
+                        imageFiles.Add(image);
+
+                        var confirmResult = MessageBox.Show("هل تريد تصوير وجهه اخر للهوية؟",
+                                        "مواصلة المسح الضوئي",
+                                        MessageBoxButtons.YesNo);
+                        if (confirmResult == DialogResult.Yes)
+                        {
+                            ScanProcess();
+
+                        }
                     }
+
                 }
             }
+
             catch (Exception ex)
             {
                 DisplayMessage(ex.Message, false);
 
             }
+        }
+
+        private static void AdjustScannerSettings(IItem scannnerItem, int scanResolutionDPI, int scanStartLeftPixel, int scanStartTopPixel,
+       int scanWidthPixels, int scanHeightPixels, int brightnessPercents, int contrastPercents)
+        {
+            const string WIA_HORIZONTAL_SCAN_RESOLUTION_DPI = "6147";
+            const string WIA_VERTICAL_SCAN_RESOLUTION_DPI = "6148";
+            const string WIA_HORIZONTAL_SCAN_START_PIXEL = "6149";
+            const string WIA_VERTICAL_SCAN_START_PIXEL = "6150";
+            const string WIA_HORIZONTAL_SCAN_SIZE_PIXELS = "6151";
+            const string WIA_VERTICAL_SCAN_SIZE_PIXELS = "6152";
+            const string WIA_SCAN_BRIGHTNESS_PERCENTS = "6154";
+            const string WIA_SCAN_CONTRAST_PERCENTS = "6155";
+            SetWIAProperty(scannnerItem.Properties, WIA_HORIZONTAL_SCAN_RESOLUTION_DPI, scanResolutionDPI);
+            SetWIAProperty(scannnerItem.Properties, WIA_VERTICAL_SCAN_RESOLUTION_DPI, scanResolutionDPI);
+           
+        }
+
+        private static void SetWIAProperty(IProperties properties, object propName, object propValue)
+        {
+            Property prop = properties.get_Item(ref propName);
+            prop.set_Value(ref propValue);
         }
 
         private void SaveScanedImage()
@@ -131,7 +166,7 @@ namespace zenCRM
 
                 //update the size of the final bitmap
 
-     
+
 
 
                 height += bitmap.Height;
@@ -185,7 +220,7 @@ namespace zenCRM
             this.Close();
         }
 
-      
+
         private void buttonScan_Click(object sender, EventArgs e)
         {
             if (!IdValidation()) return;

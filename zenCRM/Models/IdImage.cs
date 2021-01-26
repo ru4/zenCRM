@@ -65,11 +65,12 @@ namespace zenCRM.Models
                          where idImage.ImageName == imageName
                          select idImage).FirstOrDefault();
 
-            db.Entry(x).Reference(s => s.Client).Load();
+            
 
             if (x != null)
             {
-               
+                db.Entry(x).Reference(s => s.Client).Load();
+
                 x.Client.IsSynced = false;
                 x.Client.LastUpdatedDate = DateTime.Now;
                 db.Remove<IdImage>(x);
