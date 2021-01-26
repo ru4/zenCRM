@@ -166,6 +166,7 @@ namespace zenCRM
         {
             this.Hide();
             Program.LaunchApp();
+            
         }
 
         protected override void WndProc(ref Message message)
@@ -192,8 +193,10 @@ namespace zenCRM
 
         private void NotifyIcon1_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-
-            LogoutBtn_Click(null, null);
+            if (Program.isMin)
+            {
+                LogoutBtn_Click(null, null);
+            }
         }
 
         public void ToTray()

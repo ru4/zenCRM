@@ -81,7 +81,7 @@ namespace zenCRM
             this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 7.5F);
-            this.label1.Location = new System.Drawing.Point(12, 257);
+            this.label1.Location = new System.Drawing.Point(12, 254);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(326, 17);
             this.label1.TabIndex = 1;
