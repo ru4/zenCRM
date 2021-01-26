@@ -1,4 +1,6 @@
-﻿namespace zenCRM
+﻿using zenCRM.Properties;
+
+namespace zenCRM
 {
     partial class Splash
     {
@@ -98,7 +100,7 @@
             // 
             // Splash
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(442, 296);
             this.Controls.Add(this.panel2);
