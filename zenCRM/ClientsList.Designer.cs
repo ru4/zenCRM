@@ -47,10 +47,11 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.flowLayoutPanel1.AutoScroll = true;
             this.flowLayoutPanel1.BackColor = System.Drawing.SystemColors.Control;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(-2, 72);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(-2, 58);
+            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(5, 10, 5, 10);
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(803, 322);
+            this.flowLayoutPanel1.Padding = new System.Windows.Forms.Padding(4, 8, 4, 8);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(642, 258);
             this.flowLayoutPanel1.TabIndex = 0;
             // 
             // panel1
@@ -59,8 +60,9 @@
             this.panel1.Controls.Add(this.cSearch);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(800, 71);
+            this.panel1.Size = new System.Drawing.Size(640, 57);
             this.panel1.TabIndex = 2;
             // 
             // fpSearch
@@ -70,9 +72,10 @@
             this.fpSearch.FlatAppearance.BorderColor = System.Drawing.Color.DarkGray;
             this.fpSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.fpSearch.Font = new System.Drawing.Font("Segoe UI", 7F);
-            this.fpSearch.Location = new System.Drawing.Point(12, 19);
+            this.fpSearch.Location = new System.Drawing.Point(10, 15);
+            this.fpSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.fpSearch.Name = "fpSearch";
-            this.fpSearch.Size = new System.Drawing.Size(39, 33);
+            this.fpSearch.Size = new System.Drawing.Size(31, 26);
             this.fpSearch.TabIndex = 2;
             this.fpSearch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.fpSearch.UseVisualStyleBackColor = true;
@@ -83,11 +86,12 @@
             this.cSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.cSearch.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cSearch.ForeColor = System.Drawing.Color.Silver;
-            this.cSearch.Location = new System.Drawing.Point(388, 19);
+            this.cSearch.Location = new System.Drawing.Point(310, 15);
+            this.cSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cSearch.Name = "cSearch";
-            this.cSearch.Size = new System.Drawing.Size(401, 30);
+            this.cSearch.Size = new System.Drawing.Size(322, 25);
             this.cSearch.TabIndex = 0;
-            this.cSearch.Text = "ابحث عن عميل ...";
+            this.cSearch.Text = "ابحث عن عميل..";
             this.cSearch.TextChanged += new System.EventHandler(this.CSearch_TextChanged);
             this.cSearch.Enter += new System.EventHandler(this.CSearch_Enter);
             this.cSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CSearch_KeyDown);
@@ -100,9 +104,10 @@
             this.paginationPanel.Controls.Add(this.prevBtn);
             this.paginationPanel.Controls.Add(this.nextBtn);
             this.paginationPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.paginationPanel.Location = new System.Drawing.Point(0, 393);
+            this.paginationPanel.Location = new System.Drawing.Point(0, 314);
+            this.paginationPanel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.paginationPanel.Name = "paginationPanel";
-            this.paginationPanel.Size = new System.Drawing.Size(800, 57);
+            this.paginationPanel.Size = new System.Drawing.Size(640, 46);
             this.paginationPanel.TabIndex = 3;
             this.paginationPanel.Paint += new System.Windows.Forms.PaintEventHandler(this.PaginationPanel_Paint);
             // 
@@ -110,9 +115,10 @@
             // 
             this.pageLbl.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.pageLbl.AutoSize = true;
-            this.pageLbl.Location = new System.Drawing.Point(388, 19);
+            this.pageLbl.Location = new System.Drawing.Point(310, 15);
+            this.pageLbl.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.pageLbl.Name = "pageLbl";
-            this.pageLbl.Size = new System.Drawing.Size(0, 19);
+            this.pageLbl.Size = new System.Drawing.Size(0, 13);
             this.pageLbl.TabIndex = 2;
             // 
             // prevBtn
@@ -121,9 +127,10 @@
             this.prevBtn.FlatAppearance.BorderColor = System.Drawing.Color.DarkGray;
             this.prevBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.prevBtn.Font = new System.Drawing.Font("Segoe UI", 6.5F);
-            this.prevBtn.Location = new System.Drawing.Point(714, 22);
+            this.prevBtn.Location = new System.Drawing.Point(571, 18);
+            this.prevBtn.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.prevBtn.Name = "prevBtn";
-            this.prevBtn.Size = new System.Drawing.Size(75, 23);
+            this.prevBtn.Size = new System.Drawing.Size(60, 18);
             this.prevBtn.TabIndex = 1;
             this.prevBtn.Text = "السابق";
             this.prevBtn.UseVisualStyleBackColor = true;
@@ -135,9 +142,10 @@
             this.nextBtn.FlatAppearance.BorderColor = System.Drawing.Color.DarkGray;
             this.nextBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.nextBtn.Font = new System.Drawing.Font("Segoe UI", 6.5F);
-            this.nextBtn.Location = new System.Drawing.Point(12, 22);
+            this.nextBtn.Location = new System.Drawing.Point(10, 18);
+            this.nextBtn.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.nextBtn.Name = "nextBtn";
-            this.nextBtn.Size = new System.Drawing.Size(75, 23);
+            this.nextBtn.Size = new System.Drawing.Size(60, 18);
             this.nextBtn.TabIndex = 0;
             this.nextBtn.Text = "التالي";
             this.nextBtn.UseVisualStyleBackColor = true;
@@ -145,15 +153,16 @@
             // 
             // ClientsList
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(640, 360);
             this.Controls.Add(this.paginationPanel);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.flowLayoutPanel1);
             this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.KeyPreview = true;
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "ClientsList";
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.RightToLeftLayout = true;

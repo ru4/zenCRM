@@ -55,16 +55,18 @@
             this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(398, 96);
+            this.panel1.Size = new System.Drawing.Size(318, 69);
             this.panel1.TabIndex = 0;
             // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::zenCRM.Properties.Resources.splash_logo_white;
-            this.pictureBox1.Location = new System.Drawing.Point(12, 12);
+            this.pictureBox1.Location = new System.Drawing.Point(156, 9);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(187, 78);
+            this.pictureBox1.Size = new System.Drawing.Size(150, 53);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
@@ -80,9 +82,10 @@
             this.panel2.Controls.Add(this.label10);
             this.panel2.Controls.Add(this.Password);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(0, 96);
+            this.panel2.Location = new System.Drawing.Point(0, 69);
+            this.panel2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(398, 228);
+            this.panel2.Size = new System.Drawing.Size(318, 190);
             this.panel2.TabIndex = 1;
             // 
             // statusBar
@@ -90,13 +93,13 @@
             this.statusBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.statusBar.Location = new System.Drawing.Point(0, 170);
-            this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
+            this.statusBar.Location = new System.Drawing.Point(0, 144);
+            this.statusBar.Margin = new System.Windows.Forms.Padding(4, 0, 2, 0);
             this.statusBar.Message = "اشعارات";
             this.statusBar.MessageType = false;
             this.statusBar.Name = "statusBar";
             this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.statusBar.Size = new System.Drawing.Size(398, 29);
+            this.statusBar.Size = new System.Drawing.Size(318, 23);
             this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
             this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
             this.statusBar.TabIndex = 22;
@@ -109,10 +112,11 @@
             this.ExitBtn.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.ExitBtn.ForeColor = System.Drawing.Color.White;
             this.ExitBtn.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.ExitBtn.Location = new System.Drawing.Point(154, 127);
+            this.ExitBtn.Location = new System.Drawing.Point(30, 102);
+            this.ExitBtn.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.ExitBtn.Name = "ExitBtn";
             this.ExitBtn.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.ExitBtn.Size = new System.Drawing.Size(103, 28);
+            this.ExitBtn.Size = new System.Drawing.Size(82, 22);
             this.ExitBtn.TabIndex = 20;
             this.ExitBtn.Text = "خروج";
             this.ExitBtn.UseVisualStyleBackColor = false;
@@ -126,11 +130,11 @@
             this.LoginBtn.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.LoginBtn.ForeColor = System.Drawing.Color.White;
             this.LoginBtn.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.LoginBtn.Location = new System.Drawing.Point(265, 127);
-            this.LoginBtn.Margin = new System.Windows.Forms.Padding(5, 3, 3, 3);
+            this.LoginBtn.Location = new System.Drawing.Point(118, 102);
+            this.LoginBtn.Margin = new System.Windows.Forms.Padding(4, 2, 2, 2);
             this.LoginBtn.Name = "LoginBtn";
             this.LoginBtn.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.LoginBtn.Size = new System.Drawing.Size(103, 28);
+            this.LoginBtn.Size = new System.Drawing.Size(99, 22);
             this.LoginBtn.TabIndex = 19;
             this.LoginBtn.Text = "تسجيل الدخول";
             this.LoginBtn.UseVisualStyleBackColor = false;
@@ -140,19 +144,20 @@
             // 
             this.label9.AutoSize = true;
             this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(278, 43);
-            this.label9.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
+            this.label9.Location = new System.Drawing.Point(222, 34);
+            this.label9.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(94, 19);
+            this.label9.Size = new System.Drawing.Size(72, 13);
             this.label9.TabIndex = 17;
             this.label9.Text = "اسم المستخدم";
             // 
             // Username
             // 
             this.Username.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.Username.Location = new System.Drawing.Point(37, 36);
+            this.Username.Location = new System.Drawing.Point(30, 29);
+            this.Username.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Username.Name = "Username";
-            this.Username.Size = new System.Drawing.Size(233, 30);
+            this.Username.Size = new System.Drawing.Size(187, 25);
             this.Username.TabIndex = 15;
             this.Username.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Password_KeyDown);
             // 
@@ -160,19 +165,20 @@
             // 
             this.label10.AutoSize = true;
             this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label10.Location = new System.Drawing.Point(278, 82);
-            this.label10.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
+            this.label10.Location = new System.Drawing.Point(222, 66);
+            this.label10.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(75, 19);
+            this.label10.Size = new System.Drawing.Size(60, 13);
             this.label10.TabIndex = 18;
             this.label10.Text = "كلمة المرور";
             // 
             // Password
             // 
             this.Password.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.Password.Location = new System.Drawing.Point(37, 75);
+            this.Password.Location = new System.Drawing.Point(30, 60);
+            this.Password.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Password.Name = "Password";
-            this.Password.Size = new System.Drawing.Size(233, 30);
+            this.Password.Size = new System.Drawing.Size(187, 25);
             this.Password.TabIndex = 16;
             this.Password.UseSystemPasswordChar = true;
             this.Password.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Password_KeyDown);
@@ -185,9 +191,10 @@
             this.connectedLbl,
             this.updateDataLbl,
             this.updateDataProgressBar});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 295);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 235);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(398, 29);
+            this.statusStrip1.Padding = new System.Windows.Forms.Padding(11, 0, 1, 0);
+            this.statusStrip1.Size = new System.Drawing.Size(318, 24);
             this.statusStrip1.SizingGrip = false;
             this.statusStrip1.TabIndex = 2;
             this.statusStrip1.Text = "statusStrip1";
@@ -198,33 +205,34 @@
             this.connectedLbl.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
             this.connectedLbl.ForeColor = System.Drawing.Color.White;
             this.connectedLbl.Name = "connectedLbl";
-            this.connectedLbl.Size = new System.Drawing.Size(108, 24);
+            this.connectedLbl.Size = new System.Drawing.Size(86, 19);
             this.connectedLbl.Text = "متصل بالانترنت";
             // 
             // updateDataLbl
             // 
             this.updateDataLbl.ForeColor = System.Drawing.Color.White;
             this.updateDataLbl.Name = "updateDataLbl";
-            this.updateDataLbl.Size = new System.Drawing.Size(100, 24);
+            this.updateDataLbl.Size = new System.Drawing.Size(78, 19);
             this.updateDataLbl.Text = "تحديث البيانات";
             // 
             // updateDataProgressBar
             // 
             this.updateDataProgressBar.Name = "updateDataProgressBar";
-            this.updateDataProgressBar.Size = new System.Drawing.Size(50, 23);
+            this.updateDataProgressBar.Size = new System.Drawing.Size(40, 18);
             this.updateDataProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
             // 
             // LoginForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(398, 324);
+            this.ClientSize = new System.Drawing.Size(318, 259);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "LoginForm";
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.RightToLeftLayout = true;

@@ -43,15 +43,15 @@
             this.label4 = new System.Windows.Forms.Label();
             this.cAddress = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.cNotes = new System.Windows.Forms.RichTextBox();
             this.cSave = new System.Windows.Forms.Button();
             this.cIdImageAdd = new System.Windows.Forms.Button();
             this.cFpReg = new System.Windows.Forms.Button();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.statusBar = new zenCRM.Controls.StatusBar();
             this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
             this.label15 = new System.Windows.Forms.Label();
             this.fpCheckImag = new System.Windows.Forms.PictureBox();
+            this.cNotes = new System.Windows.Forms.TextBox();
+            this.statusBar = new zenCRM.Controls.StatusBar();
             this.flowLayoutPanel3.SuspendLayout();
             this.flowLayoutPanel6.SuspendLayout();
             this.flowLayoutPanel7.SuspendLayout();
@@ -144,11 +144,6 @@
             resources.ApplyResources(this.label5, "label5");
             this.label5.Name = "label5";
             // 
-            // cNotes
-            // 
-            resources.ApplyResources(this.cNotes, "cNotes");
-            this.cNotes.Name = "cNotes";
-            // 
             // cSave
             // 
             this.cSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(187)))), ((int)(((byte)(64)))));
@@ -187,15 +182,6 @@
             this.flowLayoutPanel1.Controls.Add(this.cSave);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             // 
-            // statusBar
-            // 
-            resources.ApplyResources(this.statusBar, "statusBar");
-            this.statusBar.Message = "اشعارات";
-            this.statusBar.MessageType = false;
-            this.statusBar.Name = "statusBar";
-            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
-            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
-            // 
             // flowLayoutPanel2
             // 
             resources.ApplyResources(this.flowLayoutPanel2, "flowLayoutPanel2");
@@ -213,6 +199,20 @@
             resources.ApplyResources(this.fpCheckImag, "fpCheckImag");
             this.fpCheckImag.Name = "fpCheckImag";
             this.fpCheckImag.TabStop = false;
+            // 
+            // cNotes
+            // 
+            resources.ApplyResources(this.cNotes, "cNotes");
+            this.cNotes.Name = "cNotes";
+            // 
+            // statusBar
+            // 
+            resources.ApplyResources(this.statusBar, "statusBar");
+            this.statusBar.Message = "اشعارات";
+            this.statusBar.MessageType = false;
+            this.statusBar.Name = "statusBar";
+            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
+            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
             // 
             // AddClient
             // 
@@ -257,11 +257,11 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox cAddress;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.RichTextBox cNotes;
         private Controls.StatusBar statusBar;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel2;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.PictureBox fpCheckImag;
+        private System.Windows.Forms.TextBox cNotes;
     }
 }
 

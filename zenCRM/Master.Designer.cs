@@ -193,7 +193,7 @@ namespace zenCRM
             this.settingsBtn.OnMouseUpBackColor = System.Drawing.Color.DimGray;
             this.settingsBtn.Size = new System.Drawing.Size(66, 31);
             this.settingsBtn.TabIndex = 14;
-            this.settingsBtn.Text = "الأعدادات";
+            this.settingsBtn.Text = "الإعدادات";
             this.settingsBtn.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.settingsBtn.Click += new System.EventHandler(this.SettingsBtn_Click);
             // 
@@ -243,14 +243,14 @@ namespace zenCRM
             this.connectedLbl.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
             this.connectedLbl.ForeColor = System.Drawing.Color.White;
             this.connectedLbl.Name = "connectedLbl";
-            this.connectedLbl.Size = new System.Drawing.Size(108, 24);
+            this.connectedLbl.Size = new System.Drawing.Size(86, 24);
             this.connectedLbl.Text = "متصل بالانترنت";
             // 
             // updateDataLbl
             // 
             this.updateDataLbl.ForeColor = System.Drawing.Color.White;
             this.updateDataLbl.Name = "updateDataLbl";
-            this.updateDataLbl.Size = new System.Drawing.Size(100, 24);
+            this.updateDataLbl.Size = new System.Drawing.Size(78, 24);
             this.updateDataLbl.Text = "تحديث البيانات";
             // 
             // updateDataProgressBar
