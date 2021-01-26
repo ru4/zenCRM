@@ -64,6 +64,9 @@ namespace zenCRM
             _username = Username.Text;
             _password = Password.Text;
             statusBar.Visible = false;
+            LoginBtn.Enabled = false;
+            Username.Enabled = false;
+            Password.Enabled = false;
 
             using (var db = new DatabaseContext())
             {
@@ -75,8 +78,7 @@ namespace zenCRM
 
                 });
 
-                Username.Enabled = false;
-                Password.Enabled = false;
+                
 
                 Boolean isLogedin = await Task.Run(() => AuthClass.LoginUser(db, _username, _password, progress));
 
@@ -94,6 +96,7 @@ namespace zenCRM
 
                 Username.Enabled = true;
                 Password.Enabled = true;
+                LoginBtn.Enabled = true;
 
             }
 
@@ -107,6 +110,7 @@ namespace zenCRM
 
         private void ExitBtn_Click(object sender, EventArgs e)
         {
+            Program.isMin = true;
             DialogResult = DialogResult.Abort;
            
         }

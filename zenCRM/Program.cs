@@ -15,6 +15,7 @@ namespace zenCRM
 {
     static class Program
     {
+        public static Boolean isMin = false;
         public static ConnectionCheck connectionCheck;
 
         public static Thread connectionCheckThread;
@@ -77,7 +78,7 @@ namespace zenCRM
         {
             if (loginForm.ShowDialog() == DialogResult.OK)
             {
-
+                Program.isMin = false;
                 master.Show();
             }
             else
