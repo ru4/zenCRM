@@ -13,12 +13,10 @@ namespace zenCRM
 {
     public partial class IdImageForm : Form
     {
-        Image mergedImage;
 
         List<ImageFile> imageFiles = new List<ImageFile>();
 
         string fileDirPath = Utilities.idImagePath();
-        string fileDirPathTemp = Utilities.idImagePathTemp();
 
         List<string> idData = new List<string>();
 

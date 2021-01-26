@@ -202,6 +202,7 @@
     </Compile>
     <Compile Include="Helpers\ConnectionCheck.cs" />
     <Compile Include="Helpers\JsonRequest.cs" />
+    <Compile Include="Helpers\WinApi.cs" />
     <Compile Include="Migrations\20210124023040_Initial.cs" />
     <Compile Include="Migrations\20210124023040_Initial.designer.cs">
       <DependentUpon>20210124023040_Initial.cs</DependentUpon>

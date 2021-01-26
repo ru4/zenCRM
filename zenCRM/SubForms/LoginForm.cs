@@ -99,6 +99,7 @@ namespace zenCRM
         private void ExitBtn_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Abort;
+           
         }
 
 
@@ -118,6 +119,25 @@ namespace zenCRM
         {
             if (e.KeyCode == Keys.Enter)
                 LoginBtn.PerformClick();
+        }
+
+        protected override void WndProc(ref Message message)
+        {
+            if (message.Msg == SingleInstance.WM_SHOWFIRSTINSTANCE)
+            {
+                ShowWindow();
+            }
+            base.WndProc(ref message);
+        }
+
+        public void ShowWindow()
+        {
+            // Insert code here to make your form show itself.
+            WinApi.ShowToFront(this.Handle);
+            try { Program.LaunchApp(); }
+            catch { }
+            
+
         }
 
     }

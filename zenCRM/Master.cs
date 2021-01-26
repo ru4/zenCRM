@@ -30,7 +30,7 @@ namespace zenCRM
 
         ConnectionCheck connectionCheck = Program.connectionCheck;
 
-        Thread connectionCheckThread =Program.connectionCheckThread;
+        Thread connectionCheckThread = Program.connectionCheckThread;
 
         public Master()
         {
@@ -47,7 +47,28 @@ namespace zenCRM
 
             InitializeDataUpdate();
 
+            TrayMenuContext();
         }
+
+        private void TrayMenuContext()
+        {
+            this.notifyIcon1.ContextMenuStrip = new System.Windows.Forms.ContextMenuStrip();
+            this.notifyIcon1.ContextMenuStrip.Items.Add("فتح", null, this.open_from_notify_Click);
+            this.notifyIcon1.ContextMenuStrip.Items.Add("إغلاق", null, this.close_from_notify_Click);
+        }
+
+        void open_from_notify_Click(object sender, EventArgs e)
+        {
+            LogoutBtn_Click(null, null);
+        }
+
+        void close_from_notify_Click(object sender, EventArgs e)
+        {
+            notifyIcon1.Visible = false;
+            Application.Exit();
+        }
+
+
         private void InitializeDataUpdate()
         {
             updateDataLbl.Visible = false;
@@ -55,9 +76,9 @@ namespace zenCRM
         }
         private void InitializeConnectionCheck()
         {
-          
+
             connectionCheck.ProgressChanged += new EventHandler<ProgressChangedArgs>(OnConnectionCheckChanged);
-           
+
         }
         private void OnConnectionCheckChanged(object sender, ProgressChangedArgs e)
         {
@@ -117,7 +138,7 @@ namespace zenCRM
 
         private void CheckFingerPrintBtn_Click(object sender, EventArgs e)
         {
-             using (FingerPrintCheck formfp = new FingerPrintCheck(tabControl1))
+            using (FingerPrintCheck formfp = new FingerPrintCheck(tabControl1))
             {
                 formfp.ShowDialog();
 
@@ -127,6 +148,9 @@ namespace zenCRM
         private void Master_FormClosing(object sender, FormClosingEventArgs e)
         {
             Application.Exit();
+            //e.Cancel = true;
+            //this.Hide();
+            //ToTray();
         }
 
         private void SettingsBtn_Click(object sender, EventArgs e)
@@ -142,6 +166,40 @@ namespace zenCRM
         {
             this.Hide();
             Program.LaunchApp();
+        }
+
+        protected override void WndProc(ref Message message)
+        {
+            if (message.Msg == SingleInstance.WM_SHOWFIRSTINSTANCE)
+            {
+                ShowWindow();
+            }
+            base.WndProc(ref message);
+        }
+
+        public void ShowWindow()
+        {
+            
+            if (this.Visible == true)
+                WinApi.ShowToFront(this.Handle);
+            else
+                try { Program.LaunchApp(); }
+                catch { }
+
+        }
+
+
+
+        private void NotifyIcon1_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+
+            LogoutBtn_Click(null, null);
+        }
+
+        public void ToTray()
+        {
+            notifyIcon1.Visible = true;
+
         }
     }
 }

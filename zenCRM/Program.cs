@@ -34,6 +34,12 @@ namespace zenCRM
         [STAThread]
         static void Main()
         {
+            if (!SingleInstance.Start())
+            {
+                SingleInstance.ShowFirstInstance();
+                return;
+            }
+
             using (var db = new DatabaseContext())
             {
                 db.Clients.Load();
@@ -55,6 +61,8 @@ namespace zenCRM
 
             LaunchApp();
 
+            SingleInstance.Stop();
+
         }
 
         static private void StartConnectionCheckThread()
@@ -70,20 +78,22 @@ namespace zenCRM
             if (loginForm.ShowDialog() == DialogResult.OK)
             {
 
-                Application.Idle += new EventHandler(Application_Idle);
-                IdleTimer.Interval = MinuteMicroseconds;    // One minute; change as needed
-                IdleTimer.Tick += TimeDone;
-                IdleTimer.Start();
                 master.Show();
-
-                bool createdNew;
-                mutex = new System.Threading.Mutex(true, appName, out createdNew);
-                if (createdNew) Application.Run();
             }
             else
             {
-                Application.Exit();
+                _= master.Handle;
+                master.ToTray();
             }
+            Application.Idle += new EventHandler(Application_Idle);
+            IdleTimer.Interval = MinuteMicroseconds;    // One minute; change as needed
+            IdleTimer.Tick += TimeDone;
+            IdleTimer.Start();
+           
+
+            bool createdNew;
+            mutex = new System.Threading.Mutex(true, appName, out createdNew);
+            if (createdNew) Application.Run();
         }
         static private void Application_Idle(Object sender, EventArgs e)
         {
