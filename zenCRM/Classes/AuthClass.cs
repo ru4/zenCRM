@@ -12,12 +12,17 @@ namespace zenCRM.Classes
 {
     public class AuthClass
     {
-        public static Boolean LoginUser(DatabaseContext db, string username, string password)
+        public static Boolean LoginUser(DatabaseContext db, string username, string password, IProgress<string> progress)
         {
+            
             Boolean isSuspended = false;
-            Utilities.loginMessage = "بيانات الدخول خاطئة!";
 
-            if (String.IsNullOrWhiteSpace(password) || String.IsNullOrWhiteSpace(username)) return false;
+
+            if (String.IsNullOrWhiteSpace(password) || String.IsNullOrWhiteSpace(username))
+            {
+                progress?.Report("بيانات الدخول خاطئة!");
+                return false;
+            }
 
             //for testing TODELETE
             if (username == "test" && password == "test") return true;
@@ -26,19 +31,19 @@ namespace zenCRM.Classes
             Boolean checkLocal = User.CheckUserByPassword(db, username, password, ref isSuspended);
             if (checkLocal) return true;
 
-            Boolean checkCloud = CheckUserByPasswordCloud(db, username, password);
+            Boolean checkCloud = CheckUserByPasswordCloud(db, username, password, progress);
             if (checkCloud) return true;
 
-            if (isSuspended) Utilities.loginMessage = "هذا الحساب معطل!";
+            if (isSuspended)
+            {
+                progress?.Report("هذا الحساب معطل!");
+                return true;
+            }
             return false;
         }
 
-        private static Boolean CheckUserActivedCloud(DatabaseContext db, string username)
-        {
-            return false;
-        }
 
-        private static Boolean CheckUserByPasswordCloud(DatabaseContext db, string username, string password)
+        private static Boolean CheckUserByPasswordCloud(DatabaseContext db, string username, string password, IProgress<string> progress)
         {
             var request = new Request();
 
@@ -91,7 +96,7 @@ namespace zenCRM.Classes
             }
             catch (Exception ex)
             {
-                Utilities.loginMessage=ex.Message;
+                progress?.Report(ex.Message);
             }
             return false;
         }

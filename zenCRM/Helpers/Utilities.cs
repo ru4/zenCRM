@@ -13,7 +13,6 @@ namespace zenCRM.Helpers
 {
     public class Utilities
     {
-        public static string loginMessage = "بيانات الدخول خاطئة!";
 
         public static string idImagePath()
         {

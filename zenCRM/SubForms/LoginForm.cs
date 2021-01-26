@@ -59,33 +59,42 @@ namespace zenCRM
         }
 
 
-        private void LoginBtn_Click(object sender, EventArgs e)
+        private async  void LoginBtn_Click(object sender, EventArgs e)
         {
             _username = Username.Text;
             _password = Password.Text;
             statusBar.Visible = false;
-            Utilities.loginMessage = String.Empty;
 
             using (var db = new DatabaseContext())
             {
+                DisplayMessage("يتم تسجل الدخول... ", false);
 
-                if (AuthClass.LoginUser(db, _username, _password))
+                var progress = new Progress<string>(update =>
                 {
+                    DisplayMessage(update, false);
+
+                });
+
+                Username.Enabled = false;
+                Password.Enabled = false;
+
+                Boolean isLogedin = await Task.Run(() => AuthClass.LoginUser(db, _username, _password, progress));
+
+                if (isLogedin)
+                {
+                    statusBar.Visible = false;
                     Username.Text = String.Empty;
                     Password.Text = String.Empty;
                     _username = String.Empty;
                     _password = String.Empty;
-                    
-                    
+
                     this.Close();
                     DialogResult = DialogResult.OK;
                 }
 
-                else
-                {
-                   
-                    DisplayMessage(Utilities.loginMessage, false);
-                }
+                Username.Enabled = true;
+                Password.Enabled = true;
+
             }
 
         }
