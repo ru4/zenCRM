@@ -13,12 +13,10 @@ namespace zenCRM
 {
     public partial class IdImageForm : Form
     {
-        Image mergedImage;
 
         List<ImageFile> imageFiles = new List<ImageFile>();
 
         string fileDirPath = Utilities.idImagePath();
-        string fileDirPathTemp = Utilities.idImagePathTemp();
 
         List<string> idData = new List<string>();
 
@@ -56,15 +54,7 @@ namespace zenCRM
 
         }
 
-        public void ScanImage()
-        {
-
-
-            ScanProcess();
-            SaveScanedImage();
-
-
-        }
+        
 
         private void ScanProcess()
         {
@@ -86,11 +76,12 @@ namespace zenCRM
                 myip.Filters.Add(myip.FilterInfos["Convert"].FilterID);
                 myip.Filters[1].Properties["FormatID"].set_Value(WIA.FormatID.wiaFormatJPEG);
                 myip.Filters[1].Properties["Quality"].set_Value(80);
+
                 if (image != null)
                 {
                     imageFiles.Add(image);
 
-                    var confirmResult = MessageBox.Show("هل تريد تصوير وجه آخر للهوية؟?",
+                    var confirmResult = MessageBox.Show("هل تريد تصوير وجهه اخر للهوية؟",
                                     "مواصلة المسح الضوئي",
                                     MessageBoxButtons.YesNo);
                     if (confirmResult == DialogResult.Yes)
@@ -185,7 +176,7 @@ namespace zenCRM
 
 
 
-            finalImage.Save(filePath);
+            finalImage.Save(filePath, ImageFormat.Jpeg);
 
             idData = new List<string> { filePath, cIdNo.Text, cIdType.SelectedValue.ToString(),
                     cIdDateIssue.Text, cIdDateExp.Text };
@@ -198,7 +189,8 @@ namespace zenCRM
         private void buttonScan_Click(object sender, EventArgs e)
         {
             if (!IdValidation()) return;
-            ScanImage();
+            ScanProcess();
+            SaveScanedImage();
         }
 
         private void ButtonBrowse_Click(object sender, EventArgs e)
