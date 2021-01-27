@@ -25,7 +25,7 @@ namespace zenCRM
 
         public static int logoutTimeOut = Properties.Settings.Default.LogoutTimeOut;
         public static Timer IdleTimer = new Timer();
-        public static int MinuteMicroseconds = 60000 * logoutTimeOut;
+        public static int MinuteMicroseconds = 60000* Properties.Settings.Default.LogoutTimeOut;
         static LoginForm loginForm = null;
         static Master master = null;
 
@@ -79,19 +79,16 @@ namespace zenCRM
             Program.isMin = false;
             if (loginForm.ShowDialog() == DialogResult.OK)
             {
-                
+                SartTikcking();
                 master.Show();
             }
             else
             {
-                _= master.Handle;
-                master.ToTray();
+                SopTikcking();
+                _ = master.Handle;
             }
-            Application.Idle += new EventHandler(Application_Idle);
-            IdleTimer.Interval = MinuteMicroseconds;    // One minute; change as needed
-            IdleTimer.Tick += TimeDone;
-            IdleTimer.Start();
-           
+
+
 
             bool createdNew;
             mutex = new System.Threading.Mutex(true, appName, out createdNew);
@@ -105,11 +102,7 @@ namespace zenCRM
 
         static private void TimeDone(object sender, EventArgs e)
         {
-            IdleTimer.Interval = MinuteMicroseconds;
-            IdleTimer.Tick -= TimeDone;
-            Application.Idle -= new EventHandler(Application_Idle);
-            // not really necessary
-            IdleTimer.Stop(); // not really necessary
+            SopTikcking();
 
             //MessageBox.Show("Auto logoff");
 
@@ -117,6 +110,21 @@ namespace zenCRM
             LaunchApp();
         }
 
+        static private void SopTikcking()
+        {
+            IdleTimer.Interval = MinuteMicroseconds;
+            IdleTimer.Tick -= TimeDone;
+            Application.Idle -= new EventHandler(Application_Idle);
+            // not really necessary
+            IdleTimer.Stop(); // not really necessary
+        }
+        static private void SartTikcking()
+        {
+            Application.Idle += new EventHandler(Application_Idle);
+            IdleTimer.Interval = MinuteMicroseconds;    // One minute; change as needed
+            IdleTimer.Tick += TimeDone;
+            IdleTimer.Start();
+        }
     }
 
     [SecurityPermission(SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.UnmanagedCode)]

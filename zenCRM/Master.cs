@@ -165,8 +165,8 @@ namespace zenCRM
         private void LogoutBtn_Click(object sender, EventArgs e)
         {
             this.Hide();
-            Program.LaunchApp();
-            
+            try { Program.LaunchApp(); }
+            catch { }
         }
 
         protected override void WndProc(ref Message message)
@@ -197,12 +197,12 @@ namespace zenCRM
             {
                 LogoutBtn_Click(null, null);
             }
+            else
+            {
+                ShowWindow();
+            }
         }
 
-        public void ToTray()
-        {
-            notifyIcon1.Visible = true;
-
-        }
+       
     }
 }
