@@ -181,6 +181,45 @@ namespace zenCRM
 
        
 
-       
+        private void TabControl1_FocusedChanged(object sender, EventArgs e)
+        {
+            renderMdiBackground();
+        }
+
+        private void renderMdiBackground()
+        {
+            if (this.tabControl1.TabPages.Count == 0)
+            {
+                pnlMdiBackground.Location = tabControl1.Location;
+                pnlMdiBackground.ClientSize = tabControl1.Size;
+                picMdiLogo.Width = Convert.ToInt32(pnlMdiBackground.Width * 0.2);
+                picMdiLogo.Left = Convert.ToInt32(pnlMdiBackground.Width / 2 - picMdiLogo.Width / 2);
+                pnlMdiBackground.BringToFront();
+                pnlMdiBackground.Show();
+
+            }
+            else
+            {
+                pnlMdiBackground.Hide();
+                pnlMdiBackground.ClientSize = tabControl1.Size;
+                picMdiLogo.Width = Convert.ToInt32(pnlMdiBackground.Width * 0.2);
+                picMdiLogo.Left = Convert.ToInt32(pnlMdiBackground.Width / 2 - picMdiLogo.Width / 2);
+            }
+        }
+
+        private void TabControl1_Load(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void Master_Load(object sender, EventArgs e)
+        {
+            renderMdiBackground();
+        }
+
+        private void TabControl1_Resize(object sender, EventArgs e)
+        {
+            
+        }
     }
 }
