@@ -12,38 +12,38 @@ namespace zenCRM.Classes
 {
     public class AuthClass
     {
-        public static Boolean LoginUser(DatabaseContext db, string username, string password, IProgress<string> progress)
+        public static User LoginUser(DatabaseContext db, string username, string password, IProgress<string> progress)
         {
             
             Boolean isSuspended = false;
-
+            User user;
 
             if (String.IsNullOrWhiteSpace(password) || String.IsNullOrWhiteSpace(username))
             {
                 progress?.Report("بيانات الدخول خاطئة!");
-                return false;
+                return null;
             }
 
             //for testing TODELETE
-            if (username == "test" && password == "test") return true;
+            if (username == "test" && password == "test") return new User { UserName = "test"};
             //
 
-            Boolean checkLocal = User.CheckUserByPassword(db, username, password, ref isSuspended);
-            if (checkLocal) return true;
+            user = User.CheckUserByPassword(db, username, password, ref isSuspended);
+            if (user!=null) return user;
 
-            Boolean checkCloud = CheckUserByPasswordCloud(db, username, password, progress);
-            if (checkCloud) return true;
+            user = CheckUserByPasswordCloud(db, username, password, progress);
+            if (user != null) return user;
 
             if (isSuspended)
             {
                 progress?.Report("هذا الحساب معطل!");
-                return true;
+                return null;
             }
-            return false;
+            return null;
         }
 
 
-        private static Boolean CheckUserByPasswordCloud(DatabaseContext db, string username, string password, IProgress<string> progress)
+        private static User CheckUserByPasswordCloud(DatabaseContext db, string username, string password, IProgress<string> progress)
         {
             var request = new Request();
 
@@ -76,7 +76,7 @@ namespace zenCRM.Classes
                         currentUser.IsSuspended = false;
                         currentUser.Token = UserToken["token"];
                         db.SaveChanges();
-                        return true;
+                        return currentUser;
                     }
 
                     //if new user fetched from cloud
@@ -91,14 +91,14 @@ namespace zenCRM.Classes
                     };
                     db.Users.Add(user);
                     db.SaveChanges();
-                    return true;
+                    return currentUser;
                 }
             }
             catch (Exception ex)
             {
                 progress?.Report(ex.Message);
             }
-            return false;
+            return null;
         }
 
     }

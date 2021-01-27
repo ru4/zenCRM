@@ -30,7 +30,6 @@ namespace zenCRM
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Master));
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -45,7 +44,6 @@ namespace zenCRM
             this.connectedLbl = new System.Windows.Forms.ToolStripStatusLabel();
             this.updateDataLbl = new System.Windows.Forms.ToolStripStatusLabel();
             this.updateDataProgressBar = new System.Windows.Forms.ToolStripProgressBar();
-            this.notifyIcon1 = new System.Windows.Forms.NotifyIcon(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -243,14 +241,14 @@ namespace zenCRM
             this.connectedLbl.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
             this.connectedLbl.ForeColor = System.Drawing.Color.White;
             this.connectedLbl.Name = "connectedLbl";
-            this.connectedLbl.Size = new System.Drawing.Size(86, 24);
+            this.connectedLbl.Size = new System.Drawing.Size(108, 24);
             this.connectedLbl.Text = "متصل بالانترنت";
             // 
             // updateDataLbl
             // 
             this.updateDataLbl.ForeColor = System.Drawing.Color.White;
             this.updateDataLbl.Name = "updateDataLbl";
-            this.updateDataLbl.Size = new System.Drawing.Size(78, 24);
+            this.updateDataLbl.Size = new System.Drawing.Size(100, 24);
             this.updateDataLbl.Text = "تحديث البيانات";
             // 
             // updateDataProgressBar
@@ -258,13 +256,6 @@ namespace zenCRM
             this.updateDataProgressBar.Name = "updateDataProgressBar";
             this.updateDataProgressBar.Size = new System.Drawing.Size(50, 23);
             this.updateDataProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
-            // 
-            // notifyIcon1
-            // 
-            this.notifyIcon1.Icon = ((System.Drawing.Icon)(resources.GetObject("notifyIcon1.Icon")));
-            this.notifyIcon1.Text = "zenCRM";
-            this.notifyIcon1.Visible = true;
-            this.notifyIcon1.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.NotifyIcon1_MouseDoubleClick);
             // 
             // Master
             // 
@@ -310,6 +301,5 @@ namespace zenCRM
         private FlatButton settingsBtn;
         private FlatButton logoutBtn;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.NotifyIcon notifyIcon1;
     }
 }

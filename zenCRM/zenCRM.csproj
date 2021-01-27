@@ -195,8 +195,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Classes\AuthClass.cs" />
+    <Compile Include="Classes\AutoLogoutClass.cs" />
     <Compile Include="Classes\PrintClass.cs" />
     <Compile Include="Classes\Updater.cs" />
+    <Compile Include="Classes\UserInfo.cs" />
     <Compile Include="ClientDetails.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -361,6 +363,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SubForms\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="SubForms\SettingsForm.resx">
       <DependentUpon>SettingsForm.cs</DependentUpon>

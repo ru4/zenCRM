@@ -10,6 +10,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Threading;
 using zenCRM.Helpers;
+using zenCRM.Classes;
+using zenCRM.Models;
 
 namespace zenCRM
 {
@@ -30,9 +32,9 @@ namespace zenCRM
 
         ConnectionCheck connectionCheck = Program.connectionCheck;
 
-        Thread connectionCheckThread = Program.connectionCheckThread;
+        private LoginForm _loginForm;
 
-        public Master()
+        public Master(LoginForm loginForm)
         {
             InitializeComponent();
 
@@ -47,26 +49,11 @@ namespace zenCRM
 
             InitializeDataUpdate();
 
-            TrayMenuContext();
+
+            _loginForm = loginForm;
         }
 
-        private void TrayMenuContext()
-        {
-            this.notifyIcon1.ContextMenuStrip = new System.Windows.Forms.ContextMenuStrip();
-            this.notifyIcon1.ContextMenuStrip.Items.Add("فتح", null, this.open_from_notify_Click);
-            this.notifyIcon1.ContextMenuStrip.Items.Add("إغلاق", null, this.close_from_notify_Click);
-        }
 
-        void open_from_notify_Click(object sender, EventArgs e)
-        {
-            LogoutBtn_Click(null, null);
-        }
-
-        void close_from_notify_Click(object sender, EventArgs e)
-        {
-            notifyIcon1.Visible = false;
-            Application.Exit();
-        }
 
 
         private void InitializeDataUpdate()
@@ -111,6 +98,8 @@ namespace zenCRM
 
         private void BtnAddClient_Click(object sender, EventArgs e)
         {
+            Console.WriteLine(UserInfo.User.UserName);
+
             AddClient form = new AddClient();
             tabcount = tabcount + 1;
 
@@ -165,8 +154,8 @@ namespace zenCRM
         private void LogoutBtn_Click(object sender, EventArgs e)
         {
             this.Hide();
-            try { Program.LaunchApp(); }
-            catch { }
+            UserInfo.User = new User();
+            _loginForm.Show();
         }
 
         protected override void WndProc(ref Message message)
@@ -180,28 +169,17 @@ namespace zenCRM
 
         public void ShowWindow()
         {
-            
+
             if (this.Visible == true)
                 WinApi.ShowToFront(this.Handle);
             else
-                try { Program.LaunchApp(); }
-                catch { }
+                WinApi.ShowToFront(_loginForm.Handle);
 
         }
 
 
 
-        private void NotifyIcon1_MouseDoubleClick(object sender, MouseEventArgs e)
-        {
-            if (Program.isMin)
-            {
-                LogoutBtn_Click(null, null);
-            }
-            else
-            {
-                ShowWindow();
-            }
-        }
+       
 
        
     }

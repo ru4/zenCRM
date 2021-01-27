@@ -16,12 +16,16 @@ namespace zenCRM
 {
     public partial class LoginForm : Form
     {
+        public  Boolean isMin = false;
+
         private string _username;
         private string _password;
 
         ConnectionCheck connectionCheck = Program.connectionCheck;
 
-        Thread connectionCheckThread = Program.connectionCheckThread;
+        AutoLogoutClass autoLogout;
+
+        Master master;
 
         public LoginForm()
         {
@@ -31,7 +35,18 @@ namespace zenCRM
 
             InitializeDataUpdate();
 
+            TrayMenuContext();
+            master = new Master(this);
+
         }
+
+        private void NotifyIcon1_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            
+              ShowWindow();
+
+        }
+
         private void InitializeDataUpdate()
         {
             updateDataLbl.Visible = false;
@@ -80,18 +95,24 @@ namespace zenCRM
 
                 
 
-                Boolean isLogedin = await Task.Run(() => AuthClass.LoginUser(db, _username, _password, progress));
+                User user = await Task.Run(() => AuthClass.LoginUser(db, _username, _password, progress));
 
-                if (isLogedin)
+                if (user != null)
                 {
+                    
+                    UserInfo.User.UserName = user.UserName;
                     statusBar.Visible = false;
                     Username.Text = String.Empty;
                     Password.Text = String.Empty;
                     _username = String.Empty;
                     _password = String.Empty;
 
-                    this.Close();
-                    DialogResult = DialogResult.OK;
+                    this.Hide();
+                    master.Show();
+                    autoLogout = new AutoLogoutClass(master, this);
+                    autoLogout.SartTikcking();
+
+
                 }
 
                 Username.Enabled = true;
@@ -110,9 +131,9 @@ namespace zenCRM
 
         private void ExitBtn_Click(object sender, EventArgs e)
         {
-            Program.isMin = true;
-            DialogResult = DialogResult.Abort;
-           
+            isMin = true;
+            this.Hide();
+            
         }
 
 
@@ -146,12 +167,37 @@ namespace zenCRM
         public void ShowWindow()
         {
             // Insert code here to make your form show itself.
-            WinApi.ShowToFront(this.Handle);
-            try { Program.LaunchApp(); }
-            catch { }
-            
+            if (master.Visible) master.ShowWindow();
 
+            else WinApi.ShowToFront(this.Handle);
+           
+            if (isMin) this.Show();
+          
+            isMin = false;
         }
 
+
+        private void TrayMenuContext()
+        {
+            this.notifyIcon1.ContextMenuStrip = new System.Windows.Forms.ContextMenuStrip();
+            this.notifyIcon1.ContextMenuStrip.Items.Add("فتح", null, this.open_from_notify_Click);
+            this.notifyIcon1.ContextMenuStrip.Items.Add("إغلاق", null, this.close_from_notify_Click);
+        }
+
+        void open_from_notify_Click(object sender, EventArgs e)
+        {
+            NotifyIcon1_MouseDoubleClick(null,null);
+        }
+
+        void close_from_notify_Click(object sender, EventArgs e)
+        {
+            notifyIcon1.Visible = false;
+            Application.Exit();
+        }
+
+        private void LoginForm_VisibleChanged(object sender, EventArgs e)
+        {
+            if (autoLogout!=null && this.Visible == true) autoLogout.SopTikcking();
+        }
     }
 }
