@@ -35,6 +35,11 @@ namespace zenCRM
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.panel1 = new System.Windows.Forms.Panel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.logoutBtn = new zenCRM.Controls.FlatButton();
+            this.btnClientList = new zenCRM.Controls.FlatButton();
+            this.btnAddClient = new zenCRM.Controls.FlatButton();
+            this.checkFingerPrintBtn = new zenCRM.Controls.FlatButton();
+            this.settingsBtn = new zenCRM.Controls.FlatButton();
             this.pnlMdiBackground = new System.Windows.Forms.Panel();
             this.picMdiLogo = new System.Windows.Forms.PictureBox();
             this.tabControl1 = new JacksiroKe.MdiTabCtrl.TabControl();
@@ -43,11 +48,6 @@ namespace zenCRM
             this.updateDataLbl = new System.Windows.Forms.ToolStripStatusLabel();
             this.updateDataProgressBar = new System.Windows.Forms.ToolStripProgressBar();
             this.notifyIcon1 = new System.Windows.Forms.NotifyIcon(this.components);
-            this.logoutBtn = new zenCRM.Controls.FlatButton();
-            this.btnClientList = new zenCRM.Controls.FlatButton();
-            this.btnAddClient = new zenCRM.Controls.FlatButton();
-            this.checkFingerPrintBtn = new zenCRM.Controls.FlatButton();
-            this.settingsBtn = new zenCRM.Controls.FlatButton();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
@@ -108,90 +108,6 @@ namespace zenCRM
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 16;
             this.pictureBox1.TabStop = false;
-            // 
-            // pnlMdiBackground
-            // 
-            this.pnlMdiBackground.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(239)))), ((int)(((byte)(255)))));
-            this.pnlMdiBackground.Controls.Add(this.picMdiLogo);
-            this.pnlMdiBackground.Location = new System.Drawing.Point(155, 72);
-            this.pnlMdiBackground.Name = "pnlMdiBackground";
-            this.pnlMdiBackground.Size = new System.Drawing.Size(459, 187);
-            this.pnlMdiBackground.TabIndex = 2;
-            // 
-            // picMdiLogo
-            // 
-            this.picMdiLogo.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.picMdiLogo.Image = global::zenCRM.Properties.Resources.big_logo;
-            this.picMdiLogo.Location = new System.Drawing.Point(117, 40);
-            this.picMdiLogo.Name = "picMdiLogo";
-            this.picMdiLogo.Size = new System.Drawing.Size(215, 109);
-            this.picMdiLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picMdiLogo.TabIndex = 0;
-            this.picMdiLogo.TabStop = false;
-            // 
-            // tabControl1
-            // 
-            this.tabControl1.AutoScroll = true;
-            this.tabControl1.BackHighColor = System.Drawing.Color.White;
-            this.tabControl1.Cursor = System.Windows.Forms.Cursors.Default;
-            this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            this.tabControl1.Location = new System.Drawing.Point(1, 0);
-            this.tabControl1.Margin = new System.Windows.Forms.Padding(0);
-            this.tabControl1.MenuRenderer = null;
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.tabControl1.Size = new System.Drawing.Size(851, 547);
-            this.tabControl1.TabBackHighColorDisabled = System.Drawing.Color.White;
-            this.tabControl1.TabBackLowColor = System.Drawing.Color.White;
-            this.tabControl1.TabBorderEnhanced = true;
-            this.tabControl1.TabBorderEnhanceWeight = JacksiroKe.MdiTabCtrl.TabControl.Weight.Soft;
-            this.tabControl1.TabCloseButtonImage = null;
-            this.tabControl1.TabCloseButtonImageDisabled = null;
-            this.tabControl1.TabCloseButtonImageHot = null;
-            this.tabControl1.TabIndex = 1;
-            this.tabControl1.TabOffset = 0;
-            this.tabControl1.TabsDirection = JacksiroKe.MdiTabCtrl.TabControl.FlowDirection.RightToLeft;
-            this.tabControl1.TopSeparator = false;
-            // 
-            // statusStrip1
-            // 
-            this.statusStrip1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
-            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.connectedLbl,
-            this.updateDataLbl,
-            this.updateDataProgressBar});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 644);
-            this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(853, 29);
-            this.statusStrip1.SizingGrip = false;
-            this.statusStrip1.TabIndex = 0;
-            this.statusStrip1.Text = "statusStrip1";
-            // 
-            // connectedLbl
-            // 
-            this.connectedLbl.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Left;
-            this.connectedLbl.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
-            this.connectedLbl.ForeColor = System.Drawing.Color.White;
-            this.connectedLbl.Name = "connectedLbl";
-            this.connectedLbl.Size = new System.Drawing.Size(108, 24);
-            this.connectedLbl.Text = "متصل بالانترنت";
-            // 
-            // updateDataLbl
-            // 
-            this.updateDataLbl.ForeColor = System.Drawing.Color.White;
-            this.updateDataLbl.Name = "updateDataLbl";
-            this.updateDataLbl.Size = new System.Drawing.Size(100, 24);
-            this.updateDataLbl.Text = "تحديث البيانات";
-            // 
-            // updateDataProgressBar
-            // 
-            this.updateDataProgressBar.Name = "updateDataProgressBar";
-            this.updateDataProgressBar.Size = new System.Drawing.Size(50, 23);
-            this.updateDataProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
             // 
             // logoutBtn
             // 
@@ -285,6 +201,90 @@ namespace zenCRM
             this.settingsBtn.Text = "الإعدادات";
             this.settingsBtn.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.settingsBtn.Click += new System.EventHandler(this.SettingsBtn_Click);
+            // 
+            // pnlMdiBackground
+            // 
+            this.pnlMdiBackground.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(239)))), ((int)(((byte)(255)))));
+            this.pnlMdiBackground.Controls.Add(this.picMdiLogo);
+            this.pnlMdiBackground.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlMdiBackground.Location = new System.Drawing.Point(1, 0);
+            this.pnlMdiBackground.Name = "pnlMdiBackground";
+            this.pnlMdiBackground.Size = new System.Drawing.Size(851, 547);
+            this.pnlMdiBackground.TabIndex = 2;
+            // 
+            // picMdiLogo
+            // 
+            this.picMdiLogo.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.picMdiLogo.Image = global::zenCRM.Properties.Resources.big_logo;
+            this.picMdiLogo.Location = new System.Drawing.Point(273, 139);
+            this.picMdiLogo.Name = "picMdiLogo";
+            this.picMdiLogo.Size = new System.Drawing.Size(286, 169);
+            this.picMdiLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picMdiLogo.TabIndex = 0;
+            this.picMdiLogo.TabStop = false;
+            // 
+            // tabControl1
+            // 
+            this.tabControl1.AutoScroll = true;
+            this.tabControl1.BackHighColor = System.Drawing.Color.White;
+            this.tabControl1.BackPanel = this.pnlMdiBackground;
+            this.tabControl1.Cursor = System.Windows.Forms.Cursors.Default;
+            this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+            this.tabControl1.Location = new System.Drawing.Point(1, 0);
+            this.tabControl1.Margin = new System.Windows.Forms.Padding(0);
+            this.tabControl1.MenuRenderer = null;
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            this.tabControl1.Size = new System.Drawing.Size(851, 547);
+            this.tabControl1.TabBackHighColorDisabled = System.Drawing.Color.White;
+            this.tabControl1.TabBackLowColor = System.Drawing.Color.White;
+            this.tabControl1.TabBorderEnhanced = true;
+            this.tabControl1.TabBorderEnhanceWeight = JacksiroKe.MdiTabCtrl.TabControl.Weight.Soft;
+            this.tabControl1.TabCloseButtonImage = null;
+            this.tabControl1.TabCloseButtonImageDisabled = null;
+            this.tabControl1.TabCloseButtonImageHot = null;
+            this.tabControl1.TabIndex = 1;
+            this.tabControl1.TabOffset = 0;
+            this.tabControl1.TabsDirection = JacksiroKe.MdiTabCtrl.TabControl.FlowDirection.RightToLeft;
+            this.tabControl1.TopSeparator = false;
+            // 
+            // statusStrip1
+            // 
+            this.statusStrip1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
+            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.connectedLbl,
+            this.updateDataLbl,
+            this.updateDataProgressBar});
+            this.statusStrip1.Location = new System.Drawing.Point(0, 644);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new System.Drawing.Size(853, 29);
+            this.statusStrip1.SizingGrip = false;
+            this.statusStrip1.TabIndex = 0;
+            this.statusStrip1.Text = "statusStrip1";
+            // 
+            // connectedLbl
+            // 
+            this.connectedLbl.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Left;
+            this.connectedLbl.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
+            this.connectedLbl.ForeColor = System.Drawing.Color.White;
+            this.connectedLbl.Name = "connectedLbl";
+            this.connectedLbl.Size = new System.Drawing.Size(108, 24);
+            this.connectedLbl.Text = "متصل بالانترنت";
+            // 
+            // updateDataLbl
+            // 
+            this.updateDataLbl.ForeColor = System.Drawing.Color.White;
+            this.updateDataLbl.Name = "updateDataLbl";
+            this.updateDataLbl.Size = new System.Drawing.Size(100, 24);
+            this.updateDataLbl.Text = "تحديث البيانات";
+            // 
+            // updateDataProgressBar
+            // 
+            this.updateDataProgressBar.Name = "updateDataProgressBar";
+            this.updateDataProgressBar.Size = new System.Drawing.Size(50, 23);
+            this.updateDataProgressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
             // 
             // Master
             // 

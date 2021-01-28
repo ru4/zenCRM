@@ -70,16 +70,14 @@ namespace zenCRM.Helpers
         private static JacksiroKe.MdiTabCtrl.TabControl _tabControl;
         public static JacksiroKe.MdiTabCtrl.TabControl tabControl
         {
-
-
             get {
-                _tabControl.FocusedChanged += TabControl1_FocusedChanged;
+               
                 return _tabControl;
             }
             set
             {
                 _tabControl = value;
-                _tabControl.Hide();
+               // _tabControl.FocusedChanged += TabControl1_FocusedChanged;
             }
 
         }

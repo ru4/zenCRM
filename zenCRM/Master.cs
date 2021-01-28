@@ -52,22 +52,8 @@ namespace zenCRM
 
 
             _loginForm = loginForm;
-            InitializeMainPanel();
 
         }
-
-       
-
-        private void InitializeMainPanel()
-        {
-            pnlMdiBackground.Location = tabControl1.Location;
-            pnlMdiBackground.ClientSize = tabControl1.Size;
-            picMdiLogo.Width = Convert.ToInt32(pnlMdiBackground.Width * 0.2);
-            picMdiLogo.Left = Convert.ToInt32(pnlMdiBackground.Width / 2 - picMdiLogo.Width / 2);
-            pnlMdiBackground.SendToBack();
-        }
-
-
 
         private void InitializeDataUpdate()
         {
@@ -115,10 +101,8 @@ namespace zenCRM
 
             AddClientForm form = new AddClientForm();
             tabcount = tabcount + 1;
-            tabControl1.Show();
             form.Text += String.Format(" {0}", tabcount); //Declare text for this tab
             tabControl1.TabPages.Add(form);
-
         }
 
         private void SplitContainer1_Paint(object sender, PaintEventArgs e)
@@ -132,7 +116,6 @@ namespace zenCRM
 
             ClientsListForm form = new ClientsListForm();
             tabcount = tabcount + 1;
-            tabControl1.Show();
             form.Text += String.Format(" {0}", tabcount); //Declare text for this tab
             tabControl1.TabPages.Add(form);
 
@@ -147,7 +130,6 @@ namespace zenCRM
                 if(client!=null)
                 {
                     ClientDetailsForm form = new ClientDetailsForm(client);
-                    tabControl1.Show();
                     formfp.Text += client.Name; //Declare text for this tab
                     tabControl1.TabPages.Add(form);
 
@@ -199,6 +181,8 @@ namespace zenCRM
 
         }
 
+
+       
 
     }
 }

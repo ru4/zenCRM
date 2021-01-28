@@ -201,7 +201,6 @@ namespace zenCRM
                 if (client != null)
                 {
                     ClientDetailsForm form = new ClientDetailsForm(client);
-                    _tabControl.Show();
                     formfp.Text += client.Name; //Declare text for this tab
                     _tabControl.TabPages.Add(form);
 

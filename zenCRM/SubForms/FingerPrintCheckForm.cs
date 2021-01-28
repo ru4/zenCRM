@@ -19,7 +19,6 @@ namespace zenCRM
         Client _client = null;
         ClientListItem clientListItem = new ClientListItem();
         private List<Client> _clients = new List<Client>();
-        private JacksiroKe.MdiTabCtrl.TabControl _tabControl = Utilities.tabControl;
 
         Thread captureThread = null;
 
