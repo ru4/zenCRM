@@ -8,7 +8,7 @@ using zenCRM.Models;
 namespace zenCRM.Classes
 {
    
-    public class UserInfo
+    public class UserClass
     {
 
         public static User User { get; set; } = new User();

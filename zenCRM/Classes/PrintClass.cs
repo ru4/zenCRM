@@ -23,7 +23,7 @@ namespace zenCRM.Classes
 
 
             string hasFingerPrint = String.IsNullOrWhiteSpace(client.FpTemplate) ? "لا" : "نعم";
-            string templatPath = @"../../PrintTemplates/";
+            string templatPath = "PrintTemplates/";
 
             string templatPathFile = templatPath + "ClientPrintTemplate.html";
             var html = Render.FileToString(templatPathFile, new { client = client, ids = idImagesPrint, hasFingerPrint= hasFingerPrint });

@@ -16,7 +16,8 @@
     <Deterministic>true</Deterministic>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
-    <PublishUrl>publish\</PublishUrl>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>C:\Users\Rami\Desktop\test2\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
     <UpdateEnabled>false</UpdateEnabled>
@@ -26,10 +27,11 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
+    <AutorunEnabled>true</AutorunEnabled>
+    <ApplicationRevision>6</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -57,7 +59,26 @@
     <ApplicationIcon>logo_icon.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
-    <StartupObject />
+    <StartupObject>
+    </StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>C20DF1B89B96BB8707135285F831CC459A4D5F90</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>zenCRM_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -196,20 +217,21 @@
   <ItemGroup>
     <Compile Include="Classes\AuthClass.cs" />
     <Compile Include="Classes\AutoLogoutClass.cs" />
+    <Compile Include="Classes\ClientClass.cs" />
     <Compile Include="Classes\PrintClass.cs" />
     <Compile Include="Classes\Updater.cs" />
-    <Compile Include="Classes\UserInfo.cs" />
-    <Compile Include="ClientDetails.cs">
+    <Compile Include="Classes\UserClass.cs" />
+    <Compile Include="ClientDetailsForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ClientDetails.Designer.cs">
-      <DependentUpon>ClientDetails.cs</DependentUpon>
+    <Compile Include="ClientDetailsForm.Designer.cs">
+      <DependentUpon>ClientDetailsForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="ClientsList.cs">
+    <Compile Include="ClientsListForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ClientsList.Designer.cs">
-      <DependentUpon>ClientsList.cs</DependentUpon>
+    <Compile Include="ClientsListForm.Designer.cs">
+      <DependentUpon>ClientsListForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Controls\ClientListItem.cs">
       <SubType>UserControl</SubType>
@@ -259,11 +281,11 @@
     <Compile Include="Models\IdImage.cs" />
     <Compile Include="Models\IdType.cs" />
     <Compile Include="Models\User.cs" />
-    <Compile Include="SubForms\FingerPrintCheck.cs">
+    <Compile Include="SubForms\FingerPrintCheckForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="SubForms\FingerPrintCheck.Designer.cs">
-      <DependentUpon>FingerPrintCheck.cs</DependentUpon>
+    <Compile Include="SubForms\FingerPrintCheckForm.Designer.cs">
+      <DependentUpon>FingerPrintCheckForm.cs</DependentUpon>
     </Compile>
     <Compile Include="SubForms\FingerPrintForm.cs">
       <SubType>Form</SubType>
@@ -271,11 +293,11 @@
     <Compile Include="SubForms\FingerPrintForm.designer.cs">
       <DependentUpon>FingerPrintForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="AddClient.cs">
+    <Compile Include="AddClientForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AddClient.Designer.cs">
-      <DependentUpon>AddClient.cs</DependentUpon>
+    <Compile Include="AddClientForm.Designer.cs">
+      <DependentUpon>AddClientForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Helpers\BitmapFormat.cs" />
     <Compile Include="Helpers\FingerPrintDeviceUtilities.cs" />
@@ -290,11 +312,11 @@
     <Compile Include="SubForms\IdImageForm.Designer.cs">
       <DependentUpon>IdImageForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="SubForms\ImageViewer.cs">
+    <Compile Include="SubForms\ImageViewerForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="SubForms\ImageViewer.Designer.cs">
-      <DependentUpon>ImageViewer.cs</DependentUpon>
+    <Compile Include="SubForms\ImageViewerForm.Designer.cs">
+      <DependentUpon>ImageViewerForm.cs</DependentUpon>
     </Compile>
     <Compile Include="SubForms\LoginForm.cs">
       <SubType>Form</SubType>
@@ -308,17 +330,17 @@
     <Compile Include="SubForms\SettingsForm.Designer.cs">
       <DependentUpon>SettingsForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="SubForms\Splash.cs">
+    <Compile Include="SubForms\SplashForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="SubForms\Splash.Designer.cs">
-      <DependentUpon>Splash.cs</DependentUpon>
+    <Compile Include="SubForms\SplashForm.Designer.cs">
+      <DependentUpon>SplashForm.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="ClientDetails.resx">
-      <DependentUpon>ClientDetails.cs</DependentUpon>
+    <EmbeddedResource Include="ClientDetailsForm.resx">
+      <DependentUpon>ClientDetailsForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ClientsList.resx">
-      <DependentUpon>ClientsList.cs</DependentUpon>
+    <EmbeddedResource Include="ClientsListForm.resx">
+      <DependentUpon>ClientsListForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\ClientListItem.resx">
       <DependentUpon>ClientListItem.cs</DependentUpon>
@@ -332,18 +354,14 @@
     <EmbeddedResource Include="Controls\StatusBar.resx">
       <DependentUpon>StatusBar.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="SubForms\FingerPrintCheck.resx">
-      <DependentUpon>FingerPrintCheck.cs</DependentUpon>
+    <EmbeddedResource Include="SubForms\FingerPrintCheckForm.resx">
+      <DependentUpon>FingerPrintCheckForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SubForms\FingerPrintForm.resx">
       <DependentUpon>FingerPrintForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AddClient.ar.resx">
-      <DependentUpon>AddClient.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="AddClient.resx">
-      <DependentUpon>AddClient.cs</DependentUpon>
+    <EmbeddedResource Include="AddClientForm.resx">
+      <DependentUpon>AddClientForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -358,8 +376,8 @@
     <EmbeddedResource Include="SubForms\IdImageForm.resx">
       <DependentUpon>IdImageForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="SubForms\ImageViewer.resx">
-      <DependentUpon>ImageViewer.cs</DependentUpon>
+    <EmbeddedResource Include="SubForms\ImageViewerForm.resx">
+      <DependentUpon>ImageViewerForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SubForms\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
@@ -368,10 +386,11 @@
     <EmbeddedResource Include="SubForms\SettingsForm.resx">
       <DependentUpon>SettingsForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="SubForms\Splash.resx">
-      <DependentUpon>Splash.cs</DependentUpon>
+    <EmbeddedResource Include="SubForms\SplashForm.resx">
+      <DependentUpon>SplashForm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="packages.config" />
+    <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -386,6 +405,7 @@
     <Content Include="zencrmdb.db">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="zenCRM_TemporaryKey.pfx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -426,7 +446,9 @@
     <None Include="Resources\fp_small.png" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="PrintTemplates\ClientPrintTemplate.html" />
+    <Content Include="PrintTemplates\ClientPrintTemplate.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="Resources\splash-logo %282%29.png" />
     <None Include="Resources\fp_small_w.png" />
   </ItemGroup>

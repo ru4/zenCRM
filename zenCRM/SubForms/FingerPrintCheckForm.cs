@@ -221,7 +221,7 @@ namespace zenCRM
         private void listItem_Click(object sender, EventArgs e, Client client)
         {
             this.Close();
-            ClientDetails form = new ClientDetails(client);
+            ClientDetailsForm form = new ClientDetailsForm(client);
             form.Text = client.Name;
             _tabControl.TabPages.Add(form);
         }

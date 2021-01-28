@@ -98,9 +98,9 @@ namespace zenCRM
 
         private void BtnAddClient_Click(object sender, EventArgs e)
         {
-            Console.WriteLine(UserInfo.User.UserName);
+            Console.WriteLine(UserClass.User.UserName);
 
-            AddClient form = new AddClient();
+            AddClientForm form = new AddClientForm();
             tabcount = tabcount + 1;
 
             form.Text += String.Format(" {0}", tabcount); //Declare text for this tab
@@ -117,7 +117,7 @@ namespace zenCRM
         private void BtnClientList_Click(object sender, EventArgs e)
         {
 
-            ClientsList form = new ClientsList();
+            ClientsListForm form = new ClientsListForm();
             tabcount = tabcount + 1;
 
             form.Text += String.Format(" {0}", tabcount); //Declare text for this tab
@@ -154,7 +154,7 @@ namespace zenCRM
         private void LogoutBtn_Click(object sender, EventArgs e)
         {
             this.Hide();
-            UserInfo.User = new User();
+            UserClass.User = new User();
             _loginForm.Show();
         }
 

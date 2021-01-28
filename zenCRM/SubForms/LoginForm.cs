@@ -100,7 +100,7 @@ namespace zenCRM
                 if (user != null)
                 {
                     
-                    UserInfo.User.UserName = user.UserName;
+                    UserClass.User.UserName = user.UserName;
                     statusBar.Visible = false;
                     Username.Text = String.Empty;
                     Password.Text = String.Empty;

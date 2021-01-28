@@ -15,7 +15,7 @@ using zenCRM.Properties;
 
 namespace zenCRM
 {
-    public partial class ClientDetails : Form
+    public partial class ClientDetailsForm : Form
     {
         private Client _client = new Client();
         private List<IdImage> _idImages = new List<IdImage>();
@@ -23,7 +23,7 @@ namespace zenCRM
 
         private Label cStatusMsg = new Label();
 
-        public ClientDetails(Client client)
+        public ClientDetailsForm(Client client)
         {
             InitializeComponent();
 
@@ -125,7 +125,7 @@ namespace zenCRM
 
         private void CEdit_Click(object sender, EventArgs e)
         {
-            AddClient form = new AddClient(_client);
+            AddClientForm form = new AddClientForm(_client);
             form.Text = _client.Name;
             _tabControl.TabPages.Add(form);
             this.Close();

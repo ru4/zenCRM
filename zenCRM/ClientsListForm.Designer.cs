@@ -1,6 +1,6 @@
 ﻿namespace zenCRM
 {
-    partial class ClientsList
+    partial class ClientsListForm
     {
         /// <summary>
         /// Required designer variable.

@@ -10,10 +10,11 @@ using System.IO;
 using System.Data;
 using zenCRM.Controls;
 using Microsoft.EntityFrameworkCore.Storage;
+using zenCRM.Classes;
 
 namespace zenCRM
 {
-    public partial class AddClient : Form
+    public partial class AddClientForm : Form
     {
         private string _cName;
         private string _cFpTemplate;
@@ -32,7 +33,7 @@ namespace zenCRM
 
         Utilities utilities = new Utilities();
 
-        public AddClient(Client client)
+        public AddClientForm(Client client)
         {
             InitializeComponent();
             _client = client;
@@ -43,11 +44,12 @@ namespace zenCRM
             ReInitialize();
 
             InitializeEdit();
+
             DisplayMessage("تعديل بيانات العميل", true);
 
 
         }
-        public AddClient()
+        public AddClientForm()
         {
             InitializeComponent();
 
@@ -56,6 +58,21 @@ namespace zenCRM
 
         }
 
+        private void ReInitialize()
+        {
+
+
+            idDataList = new List<List<string>>();
+            fpTemplate = null;
+            this.ActiveControl = cName;
+
+            InitializeData();
+            PopulateIdImages();
+            InitializeFp();
+
+            Utilities.ClearTextBoxes(this.Controls);
+
+        }
 
         private void InitializeEdit()
         {
@@ -68,11 +85,11 @@ namespace zenCRM
             fpTemplate = _client.FpTemplate;
 
             InitializeFp();
-            populateIdImagesEdit();
-            InitializeIdImages();
+            PopulateIdImagesEdit();
+            PopulateIdImages();
 
         }
-        private void populateIdImagesEdit()
+        private void PopulateIdImagesEdit()
         {
             foreach (IdImage idImage in _idImages)
             {
@@ -82,20 +99,7 @@ namespace zenCRM
                     idImage.IdDateIssue.ToString(), idImage.IdDateExp.ToString() });
             }
         }
-        private void ReInitialize()
-        {
 
-
-            idDataList = new List<List<string>>();
-            fpTemplate = null;
-            this.ActiveControl = cName;
-
-            InitializeData();
-            InitializeFp();
-
-            Utilities.ClearTextBoxes(this.Controls);
-            InitializeIdImages();
-        }
 
         private void InitializeData()
         {
@@ -121,7 +125,7 @@ namespace zenCRM
             }
         }
 
-        private void InitializeIdImages()
+        private void PopulateIdImages()
         {
             flowLayoutPanel2.Controls.OfType<IdListItem>().ToList().ForEach(idListItem => idListItem.Dispose());
             if (idDataList.Count == 0) return;
@@ -164,7 +168,7 @@ namespace zenCRM
 
                     File.Delete(imageLocation);
                     idDataList.RemoveAll(subList => subList.Contains(imageLocation));
-                    InitializeIdImages();
+                    PopulateIdImages();
 
                 }
             }
@@ -190,74 +194,37 @@ namespace zenCRM
 
         private void CSave_Click(object sender, EventArgs e)
         {
-
-            Client client = _client != null ? _client : new Client();
-            client.UId = _client != null ? _client.UId : Guid.NewGuid().ToString();
-
-            Client resultClient = null;
-
-            List<IdImage> idImages = new List<IdImage>();
-
+            Client client;
+            Boolean isAddNew = false;
+            if (_client == null)
+            {
+                client = new Client();
+                client.CreatedDate = DateTime.Now;
+                client.UId = Guid.NewGuid().ToString();
+                isAddNew = true;
+            }
+            else client = _client;
 
             _cName = cName.Text;
-            _cFpTemplate = fpTemplate;
-
-            //client
-            if (!String.IsNullOrWhiteSpace(_cName))
-            {
-                client.Name = _cName;
-                client.NameNormalizeArabic = Utilities.NormalizeArabic(_cName);
-            }
-            else { DisplayMessage("أضف اسما!", false); return; }
-
-            if (!String.IsNullOrWhiteSpace(fpTemplate)) client.FpTemplate = _cFpTemplate;
-
+            client.Name = _cName;
+            client.NameNormalizeArabic = Utilities.NormalizeArabic(_cName);
+            client.FpTemplate = fpTemplate;
             client.Mobile = cMobile.Text;
             client.Tel = cTel.Text;
             client.Fax = cFax.Text;
             client.Address = cAddress.Text;
             client.Notes = cNotes.Text;
-
-            if (_client == null) client.CreatedDate = DateTime.Now;
-
             client.LastUpdatedDate = DateTime.Now;
             client.IsSynced = false;
 
-            using (DatabaseContext db = new DatabaseContext())
-            using (var transaction = db.Database.BeginTransaction())
-            {
-                resultClient = _client != null ? client.Update(db) : client.Save(db);
-                //id images
-                foreach (List<string> idData in idDataList)
-                {
-                    string imageName = Path.GetFileName(idData[0]);
-                    if (IdImage.Get(db, imageName) != null) continue;
-
-                    IdImage idImage = new IdImage();
-                    idImage.UId = Guid.NewGuid().ToString();
-
-                    idImage.Client = resultClient;
-                    idImage.ImageName = imageName;
-                    idImage.IdNo = idData[1];
-                    idImage.IdType = Int32.Parse(idData[2]);
-                    idImage.IdDateIssue = Convert.ToDateTime(idData[3]);
-                    idImage.IdDateExp = Convert.ToDateTime(idData[4]);
-                    idImage.CreatedDate = DateTime.Now;
-                    idImages.Add(idImage);
-
-                }
-                db.IdImages.AddRange(idImages);
-                db.SaveChanges();
-                transaction.Commit();
-            }
-
-            if (resultClient != null)
+            Client newClient = ClientClass.AddOrUpdateClient(client, idDataList, isAddNew);
+            if (newClient != null)
             {
 
-                if (_client == null) DisplayMessage("تم إضافة العميل!", true);
+                if (isAddNew) DisplayMessage("تم إضافة العميل!", true);
                 else
                 {
-                    ClientDetails form = new ClientDetails(_client);
+                    ClientDetailsForm form = new ClientDetailsForm(_client);
                     form.Text = _client.Name;
                     _tabControl.TabPages.Add(form);
                     this.Close();
@@ -293,7 +260,7 @@ namespace zenCRM
                 if (idData.Count == 0) return;
                 idDataList.Add(idData);
 
-                InitializeIdImages();
+                PopulateIdImages();
 
                 // do what ever with result...
             }

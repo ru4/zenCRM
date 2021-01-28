@@ -14,7 +14,7 @@ using zenCRM.Properties;
 
 namespace zenCRM
 {
-    public partial class ClientsList : Form
+    public partial class ClientsListForm : Form
     {
         private List<Client> clients;
         private int clientsCount;
@@ -29,7 +29,7 @@ namespace zenCRM
         Panel IconPanel = new Panel();
         PictureBox fpIcon = new PictureBox();
 
-        public ClientsList()
+        public ClientsListForm()
         {
             InitializeComponent();
 
@@ -97,7 +97,7 @@ namespace zenCRM
 
         private void listItem_Click(object sender, EventArgs e, Client client)
         {
-            ClientDetails form = new ClientDetails(client);
+            ClientDetailsForm form = new ClientDetailsForm(client);
             form.Text = client.Name;
             _tabControl.TabPages.Add(form);
         }

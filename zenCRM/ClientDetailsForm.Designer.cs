@@ -1,6 +1,6 @@
 ﻿namespace zenCRM
 {
-    partial class ClientDetails
+    partial class ClientDetailsForm
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ClientDetails));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ClientDetailsForm));
             this.panel1 = new System.Windows.Forms.Panel();
             this.cLastUpdateLbl = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
