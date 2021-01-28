@@ -34,6 +34,8 @@ namespace zenCRM
             InitializeBtns();
             DisplayMessage("بيانات العميل", true);
 
+            this.FormClosing += Utilities.TabControl1_FocusedChanged;
+
         }
 
         private void InitializeBtns()

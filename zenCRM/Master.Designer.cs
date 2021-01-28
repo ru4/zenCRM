@@ -117,7 +117,6 @@ namespace zenCRM
             this.pnlMdiBackground.Name = "pnlMdiBackground";
             this.pnlMdiBackground.Size = new System.Drawing.Size(459, 187);
             this.pnlMdiBackground.TabIndex = 2;
-            this.pnlMdiBackground.Visible = false;
             // 
             // picMdiLogo
             // 
@@ -156,7 +155,6 @@ namespace zenCRM
             this.tabControl1.TabOffset = 0;
             this.tabControl1.TabsDirection = JacksiroKe.MdiTabCtrl.TabControl.FlowDirection.RightToLeft;
             this.tabControl1.TopSeparator = false;
-            this.tabControl1.FocusedChanged += new System.EventHandler(this.TabControl1_FocusedChanged);
             // 
             // statusStrip1
             // 
@@ -179,14 +177,14 @@ namespace zenCRM
             this.connectedLbl.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
             this.connectedLbl.ForeColor = System.Drawing.Color.White;
             this.connectedLbl.Name = "connectedLbl";
-            this.connectedLbl.Size = new System.Drawing.Size(86, 24);
+            this.connectedLbl.Size = new System.Drawing.Size(108, 24);
             this.connectedLbl.Text = "متصل بالانترنت";
             // 
             // updateDataLbl
             // 
             this.updateDataLbl.ForeColor = System.Drawing.Color.White;
             this.updateDataLbl.Name = "updateDataLbl";
-            this.updateDataLbl.Size = new System.Drawing.Size(78, 24);
+            this.updateDataLbl.Size = new System.Drawing.Size(100, 24);
             this.updateDataLbl.Text = "تحديث البيانات";
             // 
             // updateDataProgressBar
@@ -304,7 +302,6 @@ namespace zenCRM
             this.RightToLeftLayout = true;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Master_FormClosing);
-            this.Load += new System.EventHandler(this.Master_Load);
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();

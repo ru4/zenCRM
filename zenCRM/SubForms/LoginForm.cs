@@ -42,9 +42,7 @@ namespace zenCRM
 
         private void NotifyIcon1_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            
-              ShowWindow();
-
+            ShowWindow();
         }
 
         private void InitializeDataUpdate()

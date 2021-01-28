@@ -53,10 +53,10 @@
             this.cUnsuspend = new System.Windows.Forms.Button();
             this.cPrint = new System.Windows.Forms.Button();
             this.cEdit = new System.Windows.Forms.Button();
-            this.statusBar = new zenCRM.Controls.StatusBar();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.label15 = new System.Windows.Forms.Label();
             this.fpCheckImag = new System.Windows.Forms.PictureBox();
+            this.statusBar = new zenCRM.Controls.StatusBar();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.cImagePb)).BeginInit();
@@ -373,21 +373,6 @@
             this.cEdit.UseVisualStyleBackColor = false;
             this.cEdit.Click += new System.EventHandler(this.CEdit_Click);
             // 
-            // statusBar
-            // 
-            this.statusBar.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.statusBar.Location = new System.Drawing.Point(0, 421);
-            this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
-            this.statusBar.Message = "اشعارات";
-            this.statusBar.MessageType = false;
-            this.statusBar.Name = "statusBar";
-            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.statusBar.Size = new System.Drawing.Size(800, 29);
-            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
-            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
-            this.statusBar.TabIndex = 21;
-            // 
             // flowLayoutPanel1
             // 
             this.flowLayoutPanel1.AutoScroll = true;
@@ -423,7 +408,22 @@
             this.fpCheckImag.TabIndex = 9;
             this.fpCheckImag.TabStop = false;
             // 
-            // ClientDetails
+            // statusBar
+            // 
+            this.statusBar.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.statusBar.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.statusBar.Location = new System.Drawing.Point(0, 421);
+            this.statusBar.Margin = new System.Windows.Forms.Padding(5, 0, 3, 0);
+            this.statusBar.Message = "اشعارات";
+            this.statusBar.MessageType = false;
+            this.statusBar.Name = "statusBar";
+            this.statusBar.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.statusBar.Size = new System.Drawing.Size(800, 29);
+            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
+            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
+            this.statusBar.TabIndex = 21;
+            // 
+            // ClientDetailsForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
@@ -434,7 +434,7 @@
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
-            this.Name = "ClientDetails";
+            this.Name = "ClientDetailsForm";
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.RightToLeftLayout = true;
             this.Text = "بيانات العميل";

@@ -194,9 +194,18 @@ namespace zenCRM
 
         private void FpSearch_Click(object sender, EventArgs e)
         {
-            using (FingerPrintCheck formfp = new FingerPrintCheck(_tabControl))
+            using (FingerPrintCheck formfp = new FingerPrintCheck())
             {
                 formfp.ShowDialog();
+                Client client = formfp.GetMyResult();
+                if (client != null)
+                {
+                    ClientDetailsForm form = new ClientDetailsForm(client);
+                    _tabControl.Show();
+                    formfp.Text += client.Name; //Declare text for this tab
+                    _tabControl.TabPages.Add(form);
+
+                }
 
             }
         }

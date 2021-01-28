@@ -58,34 +58,31 @@ namespace zenCRM
 
         private void ScanProcess()
         {
+            ImageFile image = null;
             this.Focus();
             WIA.ICommonDialog dialog = new WIA.CommonDialog();
 
             Device scannerDevice = dialog.ShowSelectDevice(WiaDeviceType.ScannerDeviceType, false, false);
+
             try
             {
                 if (scannerDevice != null)
                 {
 
-                    var scannnerItems = dialog.ShowSelectItems(scannerDevice);
+                    IItems scannnerItems = dialog.ShowSelectItems(scannerDevice);
 
-                    var scannnerItem = scannnerItems[0];
-                    AdjustScannerSettings(scannnerItem, 300, 0, 0, 1010, 620, 0, 0);
+                    if (scannnerItems != null)
+                    {
+                        foreach (WIA.Item scannnerItem in scannnerItems)
+                        {
+                            AdjustScannerSettings(scannnerItem, 200);
+                            object scanResult = dialog.ShowTransfer(scannnerItem, WIA.FormatID.wiaFormatJPEG, false);
+                            image = (ImageFile)scanResult;
+                            break;
+                        }
 
-                    //ImageFile image = (ImageFile)dialog.ShowAcquireImage(
-                    //        WiaDeviceType.ScannerDeviceType,
-                    //        WiaImageIntent.ColorIntent,
-                    //        WiaImageBias.MaximizeQuality,
-                    //        FormatID.wiaFormatBMP,
-                    //        false,
-                    //        true,
-                    //        false);
-                    object scanResult = dialog.ShowTransfer(scannnerItem,WIA.FormatID.wiaFormatJPEG, false);
-                    ImageFile image = (ImageFile)scanResult;
-                    WIA.ImageProcess myip = new WIA.ImageProcess();  // use to compress jpeg.
-                    myip.Filters.Add(myip.FilterInfos["Convert"].FilterID);
-                    myip.Filters[1].Properties["FormatID"].set_Value(WIA.FormatID.wiaFormatJPEG);
-                    myip.Filters[1].Properties["Quality"].set_Value(80);
+                    }
+
 
                     if (image != null)
                     {
@@ -103,28 +100,22 @@ namespace zenCRM
 
                 }
             }
-
             catch (Exception ex)
             {
                 DisplayMessage(ex.Message, false);
-
             }
+
+
         }
 
-        private static void AdjustScannerSettings(IItem scannnerItem, int scanResolutionDPI, int scanStartLeftPixel, int scanStartTopPixel,
-       int scanWidthPixels, int scanHeightPixels, int brightnessPercents, int contrastPercents)
+        private static void AdjustScannerSettings(IItem scannnerItem, int scanResolutionDPI)
         {
             const string WIA_HORIZONTAL_SCAN_RESOLUTION_DPI = "6147";
             const string WIA_VERTICAL_SCAN_RESOLUTION_DPI = "6148";
-            const string WIA_HORIZONTAL_SCAN_START_PIXEL = "6149";
-            const string WIA_VERTICAL_SCAN_START_PIXEL = "6150";
-            const string WIA_HORIZONTAL_SCAN_SIZE_PIXELS = "6151";
-            const string WIA_VERTICAL_SCAN_SIZE_PIXELS = "6152";
-            const string WIA_SCAN_BRIGHTNESS_PERCENTS = "6154";
-            const string WIA_SCAN_CONTRAST_PERCENTS = "6155";
+         
             SetWIAProperty(scannnerItem.Properties, WIA_HORIZONTAL_SCAN_RESOLUTION_DPI, scanResolutionDPI);
             SetWIAProperty(scannnerItem.Properties, WIA_VERTICAL_SCAN_RESOLUTION_DPI, scanResolutionDPI);
-           
+
         }
 
         private static void SetWIAProperty(IProperties properties, object propName, object propValue)
@@ -162,12 +153,7 @@ namespace zenCRM
                 var ms = new MemoryStream(imageBytes);
                 Image img = Image.FromStream(ms);
 
-                System.Drawing.Bitmap bitmap = new System.Drawing.Bitmap(img);
-
-                //update the size of the final bitmap
-
-
-
+                Bitmap bitmap = new Bitmap(img);
 
                 height += bitmap.Height;
 
@@ -209,7 +195,9 @@ namespace zenCRM
 
             }
 
-
+            //to compress the image
+            //var encoderParameters = new EncoderParameters(1);
+            //encoderParameters.Param[0] = new EncoderParameter(Encoder.Quality, 75L);
 
             finalImage.Save(filePath, ImageFormat.Jpeg);
 
@@ -219,6 +207,7 @@ namespace zenCRM
             imageFiles = new List<ImageFile>();
             this.Close();
         }
+
 
 
         private void buttonScan_Click(object sender, EventArgs e)

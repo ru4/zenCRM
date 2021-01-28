@@ -17,7 +17,6 @@ namespace zenCRM
     public partial class AddClientForm : Form
     {
         private string _cName;
-        private string _cFpTemplate;
 
         private JacksiroKe.MdiTabCtrl.TabControl _tabControl = Utilities.tabControl;
 

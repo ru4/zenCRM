@@ -16,9 +16,10 @@ namespace zenCRM
 
     public partial class FingerPrintCheck : Form
     {
+        Client _client = null;
         ClientListItem clientListItem = new ClientListItem();
         private List<Client> _clients = new List<Client>();
-        private JacksiroKe.MdiTabCtrl.TabControl _tabControl;
+        private JacksiroKe.MdiTabCtrl.TabControl _tabControl = Utilities.tabControl;
 
         Thread captureThread = null;
 
@@ -39,13 +40,11 @@ namespace zenCRM
         private int mfpHeight = 0;
 
 
-        public FingerPrintCheck(JacksiroKe.MdiTabCtrl.TabControl tabControl)
+        public FingerPrintCheck()
         {
             InitializeComponent();
             using (var db = new DatabaseContext())
                 _clients = Client.GetClients(db);
-
-            _tabControl = tabControl;
 
             InitializeFpDevices();
 
@@ -220,10 +219,9 @@ namespace zenCRM
 
         private void listItem_Click(object sender, EventArgs e, Client client)
         {
+            _client = client;
             this.Close();
-            ClientDetailsForm form = new ClientDetailsForm(client);
-            form.Text = client.Name;
-            _tabControl.TabPages.Add(form);
+           
         }
 
         private void FingerPrintCheck_FormClosing(object sender, FormClosingEventArgs e)
@@ -231,10 +229,15 @@ namespace zenCRM
             bIsTimeToDie = true;
             fpInstance.Clear();
             fpInstance.Finalize();
-
             fpInstance.CloseDevice();
             if (captureThread != null) captureThread.Abort();
 
         }
+
+        public Client GetMyResult()
+        {
+            return _client;
+        }
+
     }
 }

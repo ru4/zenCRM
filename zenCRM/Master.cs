@@ -40,6 +40,7 @@ namespace zenCRM
 
             Utilities.tabControl = tabControl1;
 
+
             Application.AddMessageFilter(this);
 
             controlsToMove.Add(this);
@@ -51,8 +52,20 @@ namespace zenCRM
 
 
             _loginForm = loginForm;
+            InitializeMainPanel();
+
         }
 
+       
+
+        private void InitializeMainPanel()
+        {
+            pnlMdiBackground.Location = tabControl1.Location;
+            pnlMdiBackground.ClientSize = tabControl1.Size;
+            picMdiLogo.Width = Convert.ToInt32(pnlMdiBackground.Width * 0.2);
+            picMdiLogo.Left = Convert.ToInt32(pnlMdiBackground.Width / 2 - picMdiLogo.Width / 2);
+            pnlMdiBackground.SendToBack();
+        }
 
 
 
@@ -102,7 +115,7 @@ namespace zenCRM
 
             AddClientForm form = new AddClientForm();
             tabcount = tabcount + 1;
-
+            tabControl1.Show();
             form.Text += String.Format(" {0}", tabcount); //Declare text for this tab
             tabControl1.TabPages.Add(form);
 
@@ -119,7 +132,7 @@ namespace zenCRM
 
             ClientsListForm form = new ClientsListForm();
             tabcount = tabcount + 1;
-
+            tabControl1.Show();
             form.Text += String.Format(" {0}", tabcount); //Declare text for this tab
             tabControl1.TabPages.Add(form);
 
@@ -127,9 +140,18 @@ namespace zenCRM
 
         private void CheckFingerPrintBtn_Click(object sender, EventArgs e)
         {
-            using (FingerPrintCheck formfp = new FingerPrintCheck(tabControl1))
+            using (FingerPrintCheck formfp = new FingerPrintCheck())
             {
                 formfp.ShowDialog();
+                Client client =  formfp.GetMyResult();
+                if(client!=null)
+                {
+                    ClientDetailsForm form = new ClientDetailsForm(client);
+                    tabControl1.Show();
+                    formfp.Text += client.Name; //Declare text for this tab
+                    tabControl1.TabPages.Add(form);
+
+                }
 
             }
         }
@@ -178,48 +200,5 @@ namespace zenCRM
         }
 
 
-
-       
-
-        private void TabControl1_FocusedChanged(object sender, EventArgs e)
-        {
-            renderMdiBackground();
-        }
-
-        private void renderMdiBackground()
-        {
-            if (this.tabControl1.TabPages.Count == 0)
-            {
-                pnlMdiBackground.Location = tabControl1.Location;
-                pnlMdiBackground.ClientSize = tabControl1.Size;
-                picMdiLogo.Width = Convert.ToInt32(pnlMdiBackground.Width * 0.2);
-                picMdiLogo.Left = Convert.ToInt32(pnlMdiBackground.Width / 2 - picMdiLogo.Width / 2);
-                pnlMdiBackground.BringToFront();
-                pnlMdiBackground.Show();
-
-            }
-            else
-            {
-                pnlMdiBackground.Hide();
-                pnlMdiBackground.ClientSize = tabControl1.Size;
-                picMdiLogo.Width = Convert.ToInt32(pnlMdiBackground.Width * 0.2);
-                picMdiLogo.Left = Convert.ToInt32(pnlMdiBackground.Width / 2 - picMdiLogo.Width / 2);
-            }
-        }
-
-        private void TabControl1_Load(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void Master_Load(object sender, EventArgs e)
-        {
-            renderMdiBackground();
-        }
-
-        private void TabControl1_Resize(object sender, EventArgs e)
-        {
-            
-        }
     }
 }

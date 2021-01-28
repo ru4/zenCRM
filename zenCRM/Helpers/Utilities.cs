@@ -21,12 +21,18 @@ namespace zenCRM.Helpers
             return idImagePath;
 
         }
-        public static string idImagePathTemp()
-        {
-            string idImagePathTemp = AppDomain.CurrentDomain.BaseDirectory + "id_images_temp\\";
-            Directory.CreateDirectory(idImagePathTemp);
-            return idImagePathTemp;
 
+        public static ImageCodecInfo GetEncoder(ImageFormat format)
+        {
+            var codecs = ImageCodecInfo.GetImageDecoders();
+            foreach (var codec in codecs)
+            {
+                if (codec.FormatID == format.Guid)
+                {
+                    return codec;
+                }
+            }
+            return null;
         }
 
         public static string HashPassword(string input)
@@ -61,9 +67,39 @@ namespace zenCRM.Helpers
             return text;
         }
 
+        private static JacksiroKe.MdiTabCtrl.TabControl _tabControl;
+        public static JacksiroKe.MdiTabCtrl.TabControl tabControl
+        {
 
-        public static JacksiroKe.MdiTabCtrl.TabControl tabControl { get; set; }
 
+            get {
+                _tabControl.FocusedChanged += TabControl1_FocusedChanged;
+                return _tabControl;
+            }
+            set
+            {
+                _tabControl = value;
+                _tabControl.Hide();
+            }
+
+        }
+
+
+        public static void TabControl1_FocusedChanged(object sender, EventArgs e)
+        {
+            renderMdiBackground();
+        }
+
+        private static void renderMdiBackground()
+        {
+            if (tabControl.TabPages.Count == 0)
+            {
+
+                tabControl.Hide();
+
+            }
+
+        }
 
         public static void ClearTextBoxes(Control.ControlCollection controls)
         {
