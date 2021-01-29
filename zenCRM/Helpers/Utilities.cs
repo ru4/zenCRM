@@ -13,7 +13,6 @@ namespace zenCRM.Helpers
 {
     public class Utilities
     {
-
         public static string idImagePath()
         {
             string idImagePath = AppDomain.CurrentDomain.BaseDirectory + "id_images\\";

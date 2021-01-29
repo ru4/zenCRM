@@ -199,7 +199,21 @@ namespace zenCRM
             //var encoderParameters = new EncoderParameters(1);
             //encoderParameters.Param[0] = new EncoderParameter(Encoder.Quality, 75L);
 
-            finalImage.Save(filePath, ImageFormat.Jpeg);
+
+            //finalImage.Save(filePath, ImageFormat.Jpeg);
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                finalImage.Save(ms, ImageFormat.Jpeg);
+                // Example usage: DecryptBytes(encryptedBytes, "SensitivePhrase", "SodiumChloride");
+                byte[] imageByte = DataEncryption.Encrypt(ms.ToArray(), "bxwD5j4LK4NEvlakuPp1g==",
+                    "JU=JVGLSFSgN4=!-LW", "H2+_=S*QFA=P!Gu_");
+
+
+                File.WriteAllBytes(filePath, imageByte);
+            }
+
+
 
             idData = new List<string> { filePath, cIdNo.Text, cIdType.SelectedValue.ToString(),
                     cIdDateIssue.Text, cIdDateExp.Text };
@@ -233,7 +247,19 @@ namespace zenCRM
                      DateTime.Now.ToString("yyyyMMddHHmmss.fff") + string.Format(@"{0}.jpg", Guid.NewGuid());
 
 
-                bitmap.Save(filePath, ImageFormat.Jpeg);
+                //bitmap.Save(filePath, ImageFormat.Jpeg);
+
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    bitmap.Save(ms, ImageFormat.Jpeg);
+                    // Example usage: DecryptBytes(encryptedBytes, "SensitivePhrase", "SodiumChloride");
+                    byte[] imageByte = DataEncryption.Encrypt(ms.ToArray(), "bxwD5j4LK4NEvlakuPp1g==", 
+                        "JU=JVGLSFSgN4=!-LW", "H2+_=S*QFA=P!Gu_");
+
+
+                    File.WriteAllBytes(filePath, imageByte);
+                }
+
 
                 idData = new List<string> { filePath, cIdNo.Text, cIdType.SelectedValue.ToString(),
                     cIdDateIssue.Text, cIdDateExp.Text };

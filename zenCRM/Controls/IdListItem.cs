@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using zenCRM.Helpers;
+using System.IO;
 
 namespace zenCRM.Controls
 {
@@ -110,7 +112,24 @@ namespace zenCRM.Controls
         public string IdImageLocation
         {
             get { return _cIdPb; }
-            set { _cIdPb = value; cIdPb.ImageLocation = value; }
+            set {
+                _cIdPb = value;
+                try
+                {
+                    byte[] encryptedBytes = File.ReadAllBytes(value);
+                    byte[] imageByte = DataEncryption.Decrypt(encryptedBytes, "bxwD5j4LK4NEvlakuPp1g==",
+                       "JU=JVGLSFSgN4=!-LW", "H2+_=S*QFA=P!Gu_");
+
+                    using (MemoryStream ms = new MemoryStream(imageByte))
+                    {
+                        Image image = Image.FromStream(ms);
+                        cIdPb.Image = image;
+                    }
+                }
+                catch { }
+
+               
+            }
         }
 
 
