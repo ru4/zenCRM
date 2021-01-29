@@ -229,8 +229,8 @@ namespace zenCRM
             // picMdiLogo
             // 
             this.picMdiLogo.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.picMdiLogo.Image = global::zenCRM.Properties.Resources.big_logo;
-            this.picMdiLogo.Location = new System.Drawing.Point(273, 139);
+            this.picMdiLogo.Image = global::zenCRM.Properties.Resources.logoLargeGrey;
+            this.picMdiLogo.Location = new System.Drawing.Point(273, 189);
             this.picMdiLogo.Name = "picMdiLogo";
             this.picMdiLogo.Size = new System.Drawing.Size(286, 169);
             this.picMdiLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
