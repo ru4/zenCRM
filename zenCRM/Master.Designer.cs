@@ -114,19 +114,19 @@ namespace zenCRM
             // logoutBtn
             // 
             this.logoutBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.logoutBtn.BackColor = System.Drawing.Color.DimGray;
+            this.logoutBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
+            this.logoutBtn.BackgroundImage = global::zenCRM.Properties.Resources.icoLogout;
             this.logoutBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.logoutBtn.BorderThickness = 2F;
             this.logoutBtn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.logoutBtn.ForeColor = System.Drawing.Color.Black;
-            this.logoutBtn.Location = new System.Drawing.Point(753, 10);
+            this.logoutBtn.Location = new System.Drawing.Point(814, 10);
             this.logoutBtn.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
             this.logoutBtn.Name = "logoutBtn";
-            this.logoutBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
-            this.logoutBtn.OnMouseUpBackColor = System.Drawing.Color.DimGray;
-            this.logoutBtn.Size = new System.Drawing.Size(86, 31);
+            this.logoutBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
+            this.logoutBtn.OnMouseUpBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
+            this.logoutBtn.Size = new System.Drawing.Size(22, 31);
             this.logoutBtn.TabIndex = 15;
-            this.logoutBtn.Text = "تسجيل خروج";
             this.logoutBtn.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.logoutBtn.Click += new System.EventHandler(this.LogoutBtn_Click);
             // 
@@ -188,19 +188,19 @@ namespace zenCRM
             // settingsBtn
             // 
             this.settingsBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.settingsBtn.BackColor = System.Drawing.Color.DimGray;
+            this.settingsBtn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
+            this.settingsBtn.BackgroundImage = global::zenCRM.Properties.Resources.icoSettings;
             this.settingsBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.settingsBtn.BorderThickness = 2F;
             this.settingsBtn.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
             this.settingsBtn.ForeColor = System.Drawing.Color.Black;
-            this.settingsBtn.Location = new System.Drawing.Point(677, 10);
+            this.settingsBtn.Location = new System.Drawing.Point(771, 10);
             this.settingsBtn.Margin = new System.Windows.Forms.Padding(5, 20, 5, 5);
             this.settingsBtn.Name = "settingsBtn";
-            this.settingsBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(48)))), ((int)(((byte)(43)))));
-            this.settingsBtn.OnMouseUpBackColor = System.Drawing.Color.DimGray;
-            this.settingsBtn.Size = new System.Drawing.Size(66, 31);
+            this.settingsBtn.OnMouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
+            this.settingsBtn.OnMouseUpBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(52)))), ((int)(((byte)(69)))));
+            this.settingsBtn.Size = new System.Drawing.Size(22, 31);
             this.settingsBtn.TabIndex = 14;
-            this.settingsBtn.Text = "الإعدادات";
             this.settingsBtn.TextColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.settingsBtn.Click += new System.EventHandler(this.SettingsBtn_Click);
             // 

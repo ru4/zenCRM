@@ -143,9 +143,29 @@ namespace zenCRM.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icoLogout {
+            get {
+                object obj = ResourceManager.GetObject("icoLogout", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap iconArrow {
             get {
                 object obj = ResourceManager.GetObject("iconArrow", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icoSettings {
+            get {
+                object obj = ResourceManager.GetObject("icoSettings", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
