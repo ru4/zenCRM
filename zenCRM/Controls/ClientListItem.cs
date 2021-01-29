@@ -44,7 +44,8 @@ namespace zenCRM.Controls
                     cStatusMsg.BackColor = Color.FromArgb(150, 191, 31, 31);
                     cStatusMsg.Visible = true;
                     cStatusMsg.Text = "معطل";
-                    
+                    cStatusMsg.MouseEnter += new System.EventHandler(this.ClientListItem_MouseEnter);
+
                 }
                 else cStatusMsg.Visible = false;
             }
@@ -95,24 +96,12 @@ namespace zenCRM.Controls
         [Description("Invoked when user clicks button")]
         public event EventHandler ListItemClick;
 
-      
-        private void CNameLbl_Click(object sender, EventArgs e)
-        {
-            if (this.ListItemClick != null)
-                this.ListItemClick(this, e);
-        }
-
-        private void CAddressLbl_Click(object sender, EventArgs e)
-        {
-            if (this.ListItemClick != null)
-                this.ListItemClick(this, e);
-        }
-
         private void ClientListItem_Click(object sender, EventArgs e)
         {
             if (this.ListItemClick != null)
                 this.ListItemClick(this, e);
 
         }
+
     }
 }

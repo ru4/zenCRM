@@ -46,7 +46,7 @@
             this.cNameLbl.Size = new System.Drawing.Size(263, 22);
             this.cNameLbl.TabIndex = 1;
             this.cNameLbl.Text = "اسم العميل";
-            this.cNameLbl.Click += new System.EventHandler(this.CNameLbl_Click);
+            this.cNameLbl.Click += new System.EventHandler(this.ClientListItem_Click);
             this.cNameLbl.MouseEnter += new System.EventHandler(this.ClientListItem_MouseEnter);
             this.cNameLbl.MouseLeave += new System.EventHandler(this.ClientListItem_MouseLeave);
             // 
@@ -61,12 +61,13 @@
             this.cAddressLbl.Size = new System.Drawing.Size(263, 15);
             this.cAddressLbl.TabIndex = 2;
             this.cAddressLbl.Text = "عنوان العميل";
-            this.cAddressLbl.Click += new System.EventHandler(this.CAddressLbl_Click);
+            this.cAddressLbl.Click += new System.EventHandler(this.ClientListItem_Click);
             this.cAddressLbl.MouseEnter += new System.EventHandler(this.ClientListItem_MouseEnter);
             this.cAddressLbl.MouseLeave += new System.EventHandler(this.ClientListItem_MouseLeave);
             // 
             // picArrow
             // 
+            this.picArrow.BackColor = System.Drawing.Color.Transparent;
             this.picArrow.Image = global::zenCRM.Properties.Resources.iconArrow;
             this.picArrow.Location = new System.Drawing.Point(29, 20);
             this.picArrow.Name = "picArrow";
@@ -74,6 +75,8 @@
             this.picArrow.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.picArrow.TabIndex = 4;
             this.picArrow.TabStop = false;
+            this.picArrow.Click += new System.EventHandler(this.ClientListItem_Click);
+            this.picArrow.MouseEnter += new System.EventHandler(this.ClientListItem_MouseEnter);
             // 
             // cPhoto
             // 
@@ -85,6 +88,8 @@
             this.cPhoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.cPhoto.TabIndex = 3;
             this.cPhoto.TabStop = false;
+            this.cPhoto.Click += new System.EventHandler(this.ClientListItem_Click);
+            this.cPhoto.MouseEnter += new System.EventHandler(this.ClientListItem_MouseEnter);
             // 
             // ClientListItem
             // 
@@ -96,7 +101,7 @@
             this.Controls.Add(this.cAddressLbl);
             this.Controls.Add(this.cNameLbl);
             this.Font = new System.Drawing.Font("Segoe UI", 7.8F);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "ClientListItem";
             this.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.Size = new System.Drawing.Size(320, 58);
