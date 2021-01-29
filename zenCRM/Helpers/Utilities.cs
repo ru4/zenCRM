@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -20,6 +21,15 @@ namespace zenCRM.Helpers
             return idImagePath;
 
         }
+
+        public static Dictionary<string, String> EncryptionPhrases = new Dictionary<string, String>
+        {
+            { "passPhrase", "xCLD=^eTtRsm5C5Q#F" },
+            { "salt", "mHG+=TbxTav@Y8jQcB" },
+            { "initVector", "XpPDVQxb7Y-WMmqL" },
+
+
+         };
 
         public static ImageCodecInfo GetEncoder(ImageFormat format)
         {
@@ -69,14 +79,15 @@ namespace zenCRM.Helpers
         private static JacksiroKe.MdiTabCtrl.TabControl _tabControl;
         public static JacksiroKe.MdiTabCtrl.TabControl tabControl
         {
-            get {
-               
+            get
+            {
+
                 return _tabControl;
             }
             set
             {
                 _tabControl = value;
-               // _tabControl.FocusedChanged += TabControl1_FocusedChanged;
+                // _tabControl.FocusedChanged += TabControl1_FocusedChanged;
             }
 
         }

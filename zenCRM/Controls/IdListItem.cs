@@ -117,8 +117,8 @@ namespace zenCRM.Controls
                 try
                 {
                     byte[] encryptedBytes = File.ReadAllBytes(value);
-                    byte[] imageByte = DataEncryption.Decrypt(encryptedBytes, "bxwD5j4LK4NEvlakuPp1g==",
-                       "JU=JVGLSFSgN4=!-LW", "H2+_=S*QFA=P!Gu_");
+                    byte[] imageByte = DataEncryption.Decrypt(encryptedBytes, Utilities.EncryptionPhrases["passPhrase"],
+                       Utilities.EncryptionPhrases["salt"], Utilities.EncryptionPhrases["initVector"]);
 
                     using (MemoryStream ms = new MemoryStream(imageByte))
                     {

@@ -206,8 +206,8 @@ namespace zenCRM
             {
                 finalImage.Save(ms, ImageFormat.Jpeg);
                 // Example usage: DecryptBytes(encryptedBytes, "SensitivePhrase", "SodiumChloride");
-                byte[] imageByte = DataEncryption.Encrypt(ms.ToArray(), "bxwD5j4LK4NEvlakuPp1g==",
-                    "JU=JVGLSFSgN4=!-LW", "H2+_=S*QFA=P!Gu_");
+                byte[] imageByte = DataEncryption.Encrypt(ms.ToArray(), Utilities.EncryptionPhrases["passPhrase"],
+                       Utilities.EncryptionPhrases["salt"], Utilities.EncryptionPhrases["initVector"]);
 
 
                 File.WriteAllBytes(filePath, imageByte);
@@ -253,8 +253,8 @@ namespace zenCRM
                 {
                     bitmap.Save(ms, ImageFormat.Jpeg);
                     // Example usage: DecryptBytes(encryptedBytes, "SensitivePhrase", "SodiumChloride");
-                    byte[] imageByte = DataEncryption.Encrypt(ms.ToArray(), "bxwD5j4LK4NEvlakuPp1g==", 
-                        "JU=JVGLSFSgN4=!-LW", "H2+_=S*QFA=P!Gu_");
+                    byte[] imageByte = DataEncryption.Encrypt(ms.ToArray(), Utilities.EncryptionPhrases["passPhrase"],
+                       Utilities.EncryptionPhrases["salt"], Utilities.EncryptionPhrases["initVector"]);
 
 
                     File.WriteAllBytes(filePath, imageByte);
