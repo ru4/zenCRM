@@ -83,7 +83,7 @@ namespace zenCRM
 
             using (var db = new DatabaseContext())
             {
-                DisplayMessage("يتم تسجل الدخول... ", false);
+                DisplayMessage("يتم تسجيل الدخول..", false);
 
                 var progress = new Progress<string>(update =>
                 {
@@ -178,6 +178,7 @@ namespace zenCRM
         private void TrayMenuContext()
         {
             this.notifyIcon1.ContextMenuStrip = new System.Windows.Forms.ContextMenuStrip();
+            this.notifyIcon1.ContextMenuStrip.RightToLeft = RightToLeft;
             this.notifyIcon1.ContextMenuStrip.Items.Add("فتح", null, this.open_from_notify_Click);
             this.notifyIcon1.ContextMenuStrip.Items.Add("إغلاق", null, this.close_from_notify_Click);
         }

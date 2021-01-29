@@ -403,6 +403,7 @@
     </Compile>
     <None Include="Resources\splash-logo-white.png" />
     <Content Include="logo_icon.ico" />
+    <Content Include="Resources\splash-contact.png" />
     <Content Include="zencrmdb.db">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

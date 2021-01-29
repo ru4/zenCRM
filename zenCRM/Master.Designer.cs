@@ -41,6 +41,7 @@ namespace zenCRM
             this.checkFingerPrintBtn = new zenCRM.Controls.FlatButton();
             this.settingsBtn = new zenCRM.Controls.FlatButton();
             this.pnlMdiBackground = new System.Windows.Forms.Panel();
+            this.picMdiContact = new System.Windows.Forms.PictureBox();
             this.picMdiLogo = new System.Windows.Forms.PictureBox();
             this.tabControl1 = new JacksiroKe.MdiTabCtrl.TabControl();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
@@ -55,6 +56,7 @@ namespace zenCRM
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.pnlMdiBackground.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picMdiContact)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picMdiLogo)).BeginInit();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -205,12 +207,24 @@ namespace zenCRM
             // pnlMdiBackground
             // 
             this.pnlMdiBackground.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(239)))), ((int)(((byte)(255)))));
+            this.pnlMdiBackground.Controls.Add(this.picMdiContact);
             this.pnlMdiBackground.Controls.Add(this.picMdiLogo);
             this.pnlMdiBackground.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlMdiBackground.Location = new System.Drawing.Point(1, 0);
             this.pnlMdiBackground.Name = "pnlMdiBackground";
             this.pnlMdiBackground.Size = new System.Drawing.Size(851, 547);
             this.pnlMdiBackground.TabIndex = 2;
+            // 
+            // picMdiContact
+            // 
+            this.picMdiContact.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.picMdiContact.Image = global::zenCRM.Properties.Resources.splash_contact;
+            this.picMdiContact.Location = new System.Drawing.Point(11, 494);
+            this.picMdiContact.Name = "picMdiContact";
+            this.picMdiContact.Size = new System.Drawing.Size(305, 42);
+            this.picMdiContact.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picMdiContact.TabIndex = 1;
+            this.picMdiContact.TabStop = false;
             // 
             // picMdiLogo
             // 
@@ -270,14 +284,14 @@ namespace zenCRM
             this.connectedLbl.BorderStyle = System.Windows.Forms.Border3DStyle.Sunken;
             this.connectedLbl.ForeColor = System.Drawing.Color.White;
             this.connectedLbl.Name = "connectedLbl";
-            this.connectedLbl.Size = new System.Drawing.Size(108, 24);
+            this.connectedLbl.Size = new System.Drawing.Size(86, 24);
             this.connectedLbl.Text = "متصل بالانترنت";
             // 
             // updateDataLbl
             // 
             this.updateDataLbl.ForeColor = System.Drawing.Color.White;
             this.updateDataLbl.Name = "updateDataLbl";
-            this.updateDataLbl.Size = new System.Drawing.Size(100, 24);
+            this.updateDataLbl.Size = new System.Drawing.Size(78, 24);
             this.updateDataLbl.Text = "تحديث البيانات";
             // 
             // updateDataProgressBar
@@ -309,6 +323,7 @@ namespace zenCRM
             this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.pnlMdiBackground.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.picMdiContact)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picMdiLogo)).EndInit();
             this.statusStrip1.ResumeLayout(false);
             this.statusStrip1.PerformLayout();
@@ -335,5 +350,6 @@ namespace zenCRM
         private System.Windows.Forms.NotifyIcon notifyIcon1;
         private System.Windows.Forms.Panel pnlMdiBackground;
         private System.Windows.Forms.PictureBox picMdiLogo;
+        private System.Windows.Forms.PictureBox picMdiContact;
     }
 }
