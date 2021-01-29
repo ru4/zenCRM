@@ -30,7 +30,7 @@ namespace zenCRM.Helpers
                     OnProgressChanged(new ProgressChangedArgs("غير متصل بالانترنت"));
                 else
                 { OnProgressChanged(new ProgressChangedArgs("متصل بالانترنت")); failerCount = 5; }
-                Thread.Sleep(30000);
+                Thread.Sleep(60000);
             }
 
         }
@@ -40,7 +40,7 @@ namespace zenCRM.Helpers
             {
                 failerCount--;
                 Console.WriteLine("try connection");
-                Thread.Sleep(3000);
+                Thread.Sleep(5000);
                 CheckInternetConnection();
 
             }
