@@ -62,10 +62,9 @@ namespace zenCRM
             this.Focus();
             WIA.ICommonDialog dialog = new WIA.CommonDialog();
 
-            Device scannerDevice = dialog.ShowSelectDevice(WiaDeviceType.ScannerDeviceType, false, false);
-
             try
             {
+                Device scannerDevice = dialog.ShowSelectDevice(WiaDeviceType.ScannerDeviceType, false, false);
                 if (scannerDevice != null)
                 {
 

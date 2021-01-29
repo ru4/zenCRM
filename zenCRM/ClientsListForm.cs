@@ -103,7 +103,7 @@ namespace zenCRM
         }
         private void CSearch_Enter(object sender, EventArgs e)
         {
-            if (cSearch.Text == "ابحث عن عميل ...")
+            if (cSearch.ForeColor == Color.Silver)
             {
                 cSearch.ForeColor = Color.Black;
                 cSearch.Text = "";
@@ -114,7 +114,7 @@ namespace zenCRM
         {
             if (string.IsNullOrWhiteSpace(cSearch.Text))
             {
-                cSearch.ForeColor = Color.LightGray;
+                cSearch.ForeColor = Color.Silver;
                 cSearch.Text = "ابحث عن عميل ...";
             }
         }
@@ -152,7 +152,7 @@ namespace zenCRM
 
         private void CSearch_TextChanged(object sender, EventArgs e)
         {
-            IconPanel.BackgroundImage = cSearch.ForeColor == Color.LightGray ?
+            IconPanel.BackgroundImage = cSearch.ForeColor == Color.Silver ?
             Resources.search_icon :
             Resources.close_button;
         }
