@@ -16,7 +16,10 @@ namespace zenCRM.Helpers
     {
         public static string idImagePath()
         {
-            string idImagePath = AppDomain.CurrentDomain.BaseDirectory + "id_images\\";
+            string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+            string userFilePath = Path.Combine(localAppData, "zenCRM\\");
+
+            string idImagePath = userFilePath + "IdImages\\";
             Directory.CreateDirectory(idImagePath);
             return idImagePath;
 
