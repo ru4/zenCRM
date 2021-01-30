@@ -60,17 +60,37 @@ namespace zenCRM
         private void ReInitialize()
         {
 
-
             idDataList = new List<List<string>>();
             fpTemplate = null;
             this.ActiveControl = cName;
 
+            InitializeTextboxIcons();
             InitializeData();
             PopulateIdImages();
             InitializeFp();
 
             Utilities.ClearTextBoxes(this.Controls);
 
+        }
+
+        private void ResetTextboxIcon(PictureBox picIcon, TextBox txtParent)
+        {
+            picIcon.Parent = txtParent;
+            picIcon.Location = new Point(0, 2);
+            picIcon.Height = txtParent.Height - 8;
+        }
+
+        private void InitializeTextboxIcons()
+        {
+            // Initialize textboxes icons
+            ResetTextboxIcon(picIcoName, cName);
+            ResetTextboxIcon(picIcoMobile, cMobile);
+            ResetTextboxIcon(picIcoPhone, cTel);
+            ResetTextboxIcon(picIcoFax, cFax);
+            ResetTextboxIcon(picIcoLocation, cAddress);
+            ResetTextboxIcon(picIcoNotes, cNotes);
+            // Adjust icon height for multiline textbox
+            picIcoNotes.Height = cAddress.Height - 8;
         }
 
         private void InitializeEdit()
@@ -126,7 +146,7 @@ namespace zenCRM
 
         private void PopulateIdImages()
         {
-            flowLayoutPanel2.Controls.OfType<IdListItem>().ToList().ForEach(idListItem => idListItem.Dispose());
+            panel3.Controls.OfType<IdListItem>().ToList().ForEach(idListItem => idListItem.Dispose());
             if (idDataList.Count == 0) return;
             foreach (List<string> idData in idDataList)
             {
@@ -139,7 +159,7 @@ namespace zenCRM
                 idListItem.IdListDelClick += new EventHandler((sender, e) => IdListDel_Click(sender, e, idData[0]));
                 idListItem.IdListViewClick += new EventHandler((sender, e) => IdListView_Click(sender, e, idData[0]));
 
-                flowLayoutPanel2.Controls.Add(idListItem);
+                panel3.Controls.Add(idListItem);
             }
         }
 

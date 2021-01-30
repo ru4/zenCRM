@@ -408,6 +408,12 @@
     <None Include="Resources\icoSettings.png" />
     <None Include="Resources\icoLogout.png" />
     <None Include="Resources\logoLargeGrey.png" />
+    <None Include="Resources\icoPhone.png" />
+    <None Include="Resources\icoCustomer.png" />
+    <None Include="Resources\icoFax.png" />
+    <None Include="Resources\icoLocation.png" />
+    <None Include="Resources\icoMobile.png" />
+    <None Include="Resources\icoNote.png" />
     <Content Include="Resources\splash-contact.png" />
     <Content Include="zencrmdb.db">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
