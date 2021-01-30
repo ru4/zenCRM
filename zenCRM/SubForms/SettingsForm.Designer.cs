@@ -177,7 +177,7 @@
             this.groupBox1.Size = new System.Drawing.Size(397, 100);
             this.groupBox1.TabIndex = 27;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "اعدادات السرفر";
+            this.groupBox1.Text = "اعدادات السرفر ";
             // 
             // label9
             // 
