@@ -139,7 +139,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label1.Location = new System.Drawing.Point(293, 57);
+            this.label1.Location = new System.Drawing.Point(301, 53);
             this.label1.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(42, 19);
@@ -149,7 +149,7 @@
             // IdelTimeoutTb
             // 
             this.IdelTimeoutTb.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.IdelTimeoutTb.Location = new System.Drawing.Point(341, 46);
+            this.IdelTimeoutTb.Location = new System.Drawing.Point(349, 46);
             this.IdelTimeoutTb.Mask = "00";
             this.IdelTimeoutTb.Name = "IdelTimeoutTb";
             this.IdelTimeoutTb.Size = new System.Drawing.Size(42, 30);
@@ -160,7 +160,7 @@
             // 
             this.label10.AutoSize = true;
             this.label10.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label10.Location = new System.Drawing.Point(244, 24);
+            this.label10.Location = new System.Drawing.Point(248, 24);
             this.label10.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(143, 19);
@@ -183,7 +183,7 @@
             // 
             this.label9.AutoSize = true;
             this.label9.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label9.Location = new System.Drawing.Point(303, 24);
+            this.label9.Location = new System.Drawing.Point(311, 24);
             this.label9.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(84, 19);
@@ -193,10 +193,10 @@
             // serverAddressTb
             // 
             this.serverAddressTb.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.serverAddressTb.Location = new System.Drawing.Point(4, 46);
+            this.serverAddressTb.Location = new System.Drawing.Point(6, 46);
             this.serverAddressTb.Name = "serverAddressTb";
             this.serverAddressTb.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.serverAddressTb.Size = new System.Drawing.Size(380, 30);
+            this.serverAddressTb.Size = new System.Drawing.Size(385, 30);
             this.serverAddressTb.TabIndex = 24;
             // 
             // SettingsForm
