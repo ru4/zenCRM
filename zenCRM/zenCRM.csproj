@@ -405,6 +405,9 @@
     <None Include="Resources\splash-logo-white.png" />
     <Content Include="logo_icon.ico" />
     <None Include="Resources\iconArrow.png" />
+    <None Include="Resources\icoSettings.png" />
+    <None Include="Resources\icoLogout.png" />
+    <None Include="Resources\logoLargeGrey.png" />
     <Content Include="Resources\splash-contact.png" />
     <Content Include="zencrmdb.db">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

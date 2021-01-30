@@ -37,7 +37,7 @@ namespace zenCRM
             populateClients(null, currentPage, currentSize);
             InitializeSearchIcons();
 
-            noResultsLbl.Text = "لاتوجد نتائج!";
+            noResultsLbl.Text = "لا توجد نتائج!";
         }
 
         private void InitializeData()
@@ -115,7 +115,7 @@ namespace zenCRM
             if (string.IsNullOrWhiteSpace(cSearch.Text))
             {
                 cSearch.ForeColor = Color.Silver;
-                cSearch.Text = "ابحث عن عميل ...";
+                cSearch.Text = "ابحث عن عميل..";
             }
         }
 
@@ -123,7 +123,7 @@ namespace zenCRM
         {
 
             IconPanel.Parent = cSearch;
-            IconPanel.Size = new Size(22, 22);  // use your numbers!
+            IconPanel.Size = new Size(cSearch.Height - 8, cSearch.Height - 8);  // use your numbers!
             IconPanel.Location = new Point(2, 2);
             IconPanel.BackgroundImageLayout = ImageLayout.Zoom;
             IconPanel.BackgroundImage = Resources.search_icon;
