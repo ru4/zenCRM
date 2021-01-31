@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.IO;
 using System.Linq;
 using System.Security.Permissions;
@@ -31,10 +30,13 @@ namespace zenCRM
                 return;
             }
 
+            if (Environment.OSVersion.Version.Major >= 6)
+                SetProcessDPIAware();
+
             using (var db = new DatabaseContext())
             {
-                db.Clients.Load();
-                db.IdImages.Load();
+                db.Clients.ToList();
+                db.IdImages.ToList();
             }
 
             Application.EnableVisualStyles();
@@ -53,6 +55,9 @@ namespace zenCRM
             SingleInstance.Stop();
 
         }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool SetProcessDPIAware();
 
         static private void StartConnectionCheckThread()
         {

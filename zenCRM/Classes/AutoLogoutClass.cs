@@ -56,7 +56,6 @@ namespace zenCRM.Classes
         }
     }
 
-    [SecurityPermission(SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.UnmanagedCode)]
     public class LeaveIdleMessageFilter : IMessageFilter
     {
         const int WM_NCLBUTTONDOWN = 0x00A1;

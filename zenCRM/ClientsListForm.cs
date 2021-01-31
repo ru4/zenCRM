@@ -218,5 +218,15 @@ namespace zenCRM
                 populateClients(cSearch.Text, currentPage, currentSize);
             }
         }
+
+        private void refreshBtn_Click(object sender, EventArgs e)
+        {
+            cSearch.ForeColor = Color.Silver;
+            cSearch.Text = "ابحث عن عميل..";
+
+            InitializeSearchIcons();
+            currentPage = 0;
+            populateClients(null, currentPage, currentSize);
+        }
     }
 }

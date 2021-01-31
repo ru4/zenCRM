@@ -1,64 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <!-- 
-    Microsoft ResX Schema 
-    
-    Version 2.0
-    
-    The primary goals of this format is to allow a simple XML format 
-    that is mostly human readable. The generation and parsing of the 
-    various data types are done through the TypeConverter classes 
-    associated with the data types.
-    
-    Example:
-    
-    ... ado.net/XML headers & schema ...
-    <resheader name="resmimetype">text/microsoft-resx</resheader>
-    <resheader name="version">2.0</resheader>
-    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
-    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-        <value>[base64 mime encoded serialized .NET Framework object]</value>
-    </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
-        <comment>This is a comment</comment>
-    </data>
-                
-    There are any number of "resheader" rows that contain simple 
-    name/value pairs.
-    
-    Each data row contains a name, and value. The row also contains a 
-    type or mimetype. Type corresponds to a .NET class that support 
-    text/value conversion through the TypeConverter architecture. 
-    Classes that don't support this are serialized and stored with the 
-    mimetype set.
-    
-    The mimetype is used for serialized objects, and tells the 
-    ResXResourceReader how to depersist the object. This is currently not 
-    extensible. For a given mimetype the value must be set accordingly:
-    
-    Note - application/x-microsoft.net.object.binary.base64 is the format 
-    that the ResXResourceWriter will generate, however the reader can 
-    read any of the formats listed below.
-    
-    mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with 
-            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
-            : and then encoded with base64 encoding.
-    
-    mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with 
-            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array 
-            : using a System.ComponentModel.TypeConverter
-            : and then encoded with base64 encoding.
-    -->
+﻿<root>
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -117,4 +57,37 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing.Common" name="System.Drawing.Common, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51" />
+  <data name="fpSearch.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing.Common" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+        pip5AAAAAElFTkSuQmCC
+</value>
+  </data>
 </root>
