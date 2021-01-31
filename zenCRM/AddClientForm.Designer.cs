@@ -35,7 +35,14 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.label15 = new System.Windows.Forms.Label();
+            this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.picIcoNotes = new System.Windows.Forms.PictureBox();
+            this.picIcoLocation = new System.Windows.Forms.PictureBox();
+            this.picIcoName = new System.Windows.Forms.PictureBox();
+            this.picIcoFax = new System.Windows.Forms.PictureBox();
+            this.picIcoMobile = new System.Windows.Forms.PictureBox();
+            this.picIcoPhone = new System.Windows.Forms.PictureBox();
             this.label2 = new System.Windows.Forms.Label();
             this.cName = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
@@ -49,15 +56,9 @@
             this.label5 = new System.Windows.Forms.Label();
             this.cNotes = new System.Windows.Forms.TextBox();
             this.statusBar = new zenCRM.Controls.StatusBar();
-            this.picIcoNotes = new System.Windows.Forms.PictureBox();
-            this.picIcoLocation = new System.Windows.Forms.PictureBox();
-            this.picIcoName = new System.Windows.Forms.PictureBox();
-            this.picIcoFax = new System.Windows.Forms.PictureBox();
-            this.picIcoMobile = new System.Windows.Forms.PictureBox();
-            this.picIcoPhone = new System.Windows.Forms.PictureBox();
-            this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoNotes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoLocation)).BeginInit();
@@ -65,7 +66,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.picIcoFax)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoMobile)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoPhone)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).BeginInit();
             this.SuspendLayout();
             // 
             // cSave
@@ -118,6 +118,12 @@
             resources.ApplyResources(this.label15, "label15");
             this.label15.Name = "label15";
             // 
+            // fpCheckImag
+            // 
+            resources.ApplyResources(this.fpCheckImag, "fpCheckImag");
+            this.fpCheckImag.Name = "fpCheckImag";
+            this.fpCheckImag.TabStop = false;
+            // 
             // panel1
             // 
             this.panel1.Controls.Add(this.picIcoNotes);
@@ -140,75 +146,6 @@
             this.panel1.Controls.Add(this.cNotes);
             resources.ApplyResources(this.panel1, "panel1");
             this.panel1.Name = "panel1";
-            // 
-            // label2
-            // 
-            resources.ApplyResources(this.label2, "label2");
-            this.label2.Name = "label2";
-            // 
-            // cName
-            // 
-            resources.ApplyResources(this.cName, "cName");
-            this.cName.Name = "cName";
-            // 
-            // label7
-            // 
-            resources.ApplyResources(this.label7, "label7");
-            this.label7.Name = "label7";
-            // 
-            // cMobile
-            // 
-            resources.ApplyResources(this.cMobile, "cMobile");
-            this.cMobile.Name = "cMobile";
-            // 
-            // label9
-            // 
-            resources.ApplyResources(this.label9, "label9");
-            this.label9.Name = "label9";
-            // 
-            // cTel
-            // 
-            resources.ApplyResources(this.cTel, "cTel");
-            this.cTel.Name = "cTel";
-            // 
-            // label10
-            // 
-            resources.ApplyResources(this.label10, "label10");
-            this.label10.Name = "label10";
-            // 
-            // cFax
-            // 
-            resources.ApplyResources(this.cFax, "cFax");
-            this.cFax.Name = "cFax";
-            // 
-            // label4
-            // 
-            resources.ApplyResources(this.label4, "label4");
-            this.label4.Name = "label4";
-            // 
-            // cAddress
-            // 
-            resources.ApplyResources(this.cAddress, "cAddress");
-            this.cAddress.Name = "cAddress";
-            // 
-            // label5
-            // 
-            resources.ApplyResources(this.label5, "label5");
-            this.label5.Name = "label5";
-            // 
-            // cNotes
-            // 
-            resources.ApplyResources(this.cNotes, "cNotes");
-            this.cNotes.Name = "cNotes";
-            // 
-            // statusBar
-            // 
-            resources.ApplyResources(this.statusBar, "statusBar");
-            this.statusBar.Message = "اشعارات";
-            this.statusBar.MessageType = false;
-            this.statusBar.Name = "statusBar";
-            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
-            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
             // 
             // picIcoNotes
             // 
@@ -258,11 +195,80 @@
             this.picIcoPhone.Name = "picIcoPhone";
             this.picIcoPhone.TabStop = false;
             // 
-            // fpCheckImag
+            // label2
             // 
-            resources.ApplyResources(this.fpCheckImag, "fpCheckImag");
-            this.fpCheckImag.Name = "fpCheckImag";
-            this.fpCheckImag.TabStop = false;
+            resources.ApplyResources(this.label2, "label2");
+            this.label2.BackColor = System.Drawing.Color.Transparent;
+            this.label2.Name = "label2";
+            // 
+            // cName
+            // 
+            resources.ApplyResources(this.cName, "cName");
+            this.cName.Name = "cName";
+            // 
+            // label7
+            // 
+            resources.ApplyResources(this.label7, "label7");
+            this.label7.BackColor = System.Drawing.Color.Transparent;
+            this.label7.Name = "label7";
+            // 
+            // cMobile
+            // 
+            resources.ApplyResources(this.cMobile, "cMobile");
+            this.cMobile.Name = "cMobile";
+            // 
+            // label9
+            // 
+            resources.ApplyResources(this.label9, "label9");
+            this.label9.BackColor = System.Drawing.Color.Transparent;
+            this.label9.Name = "label9";
+            // 
+            // cTel
+            // 
+            resources.ApplyResources(this.cTel, "cTel");
+            this.cTel.Name = "cTel";
+            // 
+            // label10
+            // 
+            resources.ApplyResources(this.label10, "label10");
+            this.label10.BackColor = System.Drawing.Color.Transparent;
+            this.label10.Name = "label10";
+            // 
+            // cFax
+            // 
+            resources.ApplyResources(this.cFax, "cFax");
+            this.cFax.Name = "cFax";
+            // 
+            // label4
+            // 
+            resources.ApplyResources(this.label4, "label4");
+            this.label4.BackColor = System.Drawing.Color.Transparent;
+            this.label4.Name = "label4";
+            // 
+            // cAddress
+            // 
+            resources.ApplyResources(this.cAddress, "cAddress");
+            this.cAddress.Name = "cAddress";
+            // 
+            // label5
+            // 
+            resources.ApplyResources(this.label5, "label5");
+            this.label5.BackColor = System.Drawing.Color.Transparent;
+            this.label5.Name = "label5";
+            // 
+            // cNotes
+            // 
+            resources.ApplyResources(this.cNotes, "cNotes");
+            this.cNotes.Name = "cNotes";
+            // 
+            // statusBar
+            // 
+            resources.ApplyResources(this.statusBar, "statusBar");
+            this.statusBar.Message = "اشعارات";
+            this.statusBar.MessageType = false;
+            this.statusBar.Name = "statusBar";
+            this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
+            this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
             // 
             // AddClientForm
             // 
@@ -277,6 +283,7 @@
             this.panel2.ResumeLayout(false);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoNotes)).EndInit();
@@ -285,7 +292,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.picIcoFax)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoMobile)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoPhone)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).EndInit();
             this.ResumeLayout(false);
 
         }
