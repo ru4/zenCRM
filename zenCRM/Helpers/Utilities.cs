@@ -14,6 +14,8 @@ namespace zenCRM.Helpers
 {
     public class Utilities
     {
+        static Timer statusMsgTimer = new Timer();
+
         public static string idImagePath()
         {
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
@@ -147,6 +149,8 @@ namespace zenCRM.Helpers
 
         public static void ShowStatusBar(string message, Controls.StatusBar statusBar, bool type)
         {
+            statusMsgTimer.Stop();
+
             statusBar.Visible = true;
             statusBar.Message = message;
             statusBar.StatusBarForeColor = Color.White;
@@ -163,14 +167,14 @@ namespace zenCRM.Helpers
 
         private static void HideStatusBar(Controls.StatusBar statusBar)
         {
-            var t = new Timer();
-            t.Interval = 3000; // it will Tick in 3 seconds
-            t.Tick += (s, e) =>
+            statusMsgTimer = new Timer();
+            statusMsgTimer.Interval = 3000; // it will Tick in 3 seconds
+            statusMsgTimer.Tick += (s, e) =>
             {
                 statusBar.Visible = false;
-                t.Stop();
+                statusMsgTimer.Stop();
             };
-            t.Start();
+            statusMsgTimer.Start();
         }
 
 
