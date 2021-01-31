@@ -33,9 +33,6 @@
             this.cIdImageAdd = new System.Windows.Forms.Button();
             this.cFpReg = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label15 = new System.Windows.Forms.Label();
-            this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
             this.picIcoNotes = new System.Windows.Forms.PictureBox();
             this.picIcoLocation = new System.Windows.Forms.PictureBox();
@@ -56,9 +53,10 @@
             this.label5 = new System.Windows.Forms.Label();
             this.cNotes = new System.Windows.Forms.TextBox();
             this.statusBar = new zenCRM.Controls.StatusBar();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.label15 = new System.Windows.Forms.Label();
+            this.fpCheckImag = new System.Windows.Forms.PictureBox();
             this.panel2.SuspendLayout();
-            this.panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).BeginInit();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoNotes)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoLocation)).BeginInit();
@@ -66,6 +64,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.picIcoFax)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoMobile)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoPhone)).BeginInit();
+            this.flowLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).BeginInit();
             this.SuspendLayout();
             // 
             // cSave
@@ -105,24 +105,6 @@
             this.panel2.Controls.Add(this.cIdImageAdd);
             this.panel2.Controls.Add(this.cSave);
             this.panel2.Name = "panel2";
-            // 
-            // panel3
-            // 
-            resources.ApplyResources(this.panel3, "panel3");
-            this.panel3.Controls.Add(this.label15);
-            this.panel3.Controls.Add(this.fpCheckImag);
-            this.panel3.Name = "panel3";
-            // 
-            // label15
-            // 
-            resources.ApplyResources(this.label15, "label15");
-            this.label15.Name = "label15";
-            // 
-            // fpCheckImag
-            // 
-            resources.ApplyResources(this.fpCheckImag, "fpCheckImag");
-            this.fpCheckImag.Name = "fpCheckImag";
-            this.fpCheckImag.TabStop = false;
             // 
             // panel1
             // 
@@ -270,20 +252,35 @@
             this.statusBar.StatusBarBackColor = System.Drawing.SystemColors.Control;
             this.statusBar.StatusBarForeColor = System.Drawing.SystemColors.ControlText;
             // 
+            // flowLayoutPanel1
+            // 
+            resources.ApplyResources(this.flowLayoutPanel1, "flowLayoutPanel1");
+            this.flowLayoutPanel1.Controls.Add(this.label15);
+            this.flowLayoutPanel1.Controls.Add(this.fpCheckImag);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            // 
+            // label15
+            // 
+            resources.ApplyResources(this.label15, "label15");
+            this.label15.Name = "label15";
+            // 
+            // fpCheckImag
+            // 
+            resources.ApplyResources(this.fpCheckImag, "fpCheckImag");
+            this.fpCheckImag.Name = "fpCheckImag";
+            this.fpCheckImag.TabStop = false;
+            // 
             // AddClientForm
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.panel3);
             this.Controls.Add(this.statusBar);
             this.Controls.Add(this.panel2);
             this.Name = "AddClientForm";
             this.panel2.ResumeLayout(false);
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoNotes)).EndInit();
@@ -292,6 +289,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.picIcoFax)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoMobile)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picIcoPhone)).EndInit();
+            this.flowLayoutPanel1.ResumeLayout(false);
+            this.flowLayoutPanel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.fpCheckImag)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -302,9 +302,6 @@
         private System.Windows.Forms.Button cFpReg;
         private System.Windows.Forms.Panel panel2;
         private Controls.StatusBar statusBar;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.PictureBox fpCheckImag;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox cName;
@@ -324,6 +321,9 @@
         private System.Windows.Forms.PictureBox picIcoName;
         private System.Windows.Forms.PictureBox picIcoFax;
         private System.Windows.Forms.PictureBox picIcoMobile;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.PictureBox fpCheckImag;
     }
 }
 

@@ -146,7 +146,7 @@ namespace zenCRM
 
         private void PopulateIdImages()
         {
-            panel3.Controls.OfType<IdListItem>().ToList().ForEach(idListItem => idListItem.Dispose());
+            flowLayoutPanel1.Controls.OfType<IdListItem>().ToList().ForEach(idListItem => idListItem.Dispose());
             if (idDataList.Count == 0) return;
             foreach (List<string> idData in idDataList)
             {
@@ -159,7 +159,7 @@ namespace zenCRM
                 idListItem.IdListDelClick += new EventHandler((sender, e) => IdListDel_Click(sender, e, idData[0]));
                 idListItem.IdListViewClick += new EventHandler((sender, e) => IdListView_Click(sender, e, idData[0]));
 
-                panel3.Controls.Add(idListItem);
+                flowLayoutPanel1.Controls.Add(idListItem);
             }
         }
 
