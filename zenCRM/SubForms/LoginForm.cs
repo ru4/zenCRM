@@ -83,7 +83,7 @@ namespace zenCRM
 
             using (var db = new DatabaseContext())
             {
-                DisplayMessage("يتم تسجيل الدخول..", false);
+                DisplayMessage("يتم تسجيل الدخول..", true);
 
                 var progress = new Progress<string>(update =>
                 {

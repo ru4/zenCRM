@@ -61,9 +61,9 @@ namespace zenCRM.Classes
             try
             {
                 string serverAddress = Properties.Settings.Default.ServerAddress;
-                HttpWebResponse response = request.Execute($"{serverAddress}api-token-auth/", json, "POST");
+                HttpWebResponse response = (HttpWebResponse)request.Execute($"{serverAddress}api-token-auth/", json, "POST");
 
-                if (response.StatusCode == HttpStatusCode.OK)
+                if (response?.StatusCode == HttpStatusCode.OK)
                 {
                     string responseString = request.ReadResponse(response);
                     Dictionary<string, string> UserToken = JsonConvert.DeserializeObject<Dictionary<string, string>>(responseString);
@@ -93,6 +93,13 @@ namespace zenCRM.Classes
                     db.SaveChanges();
                     return currentUser;
                 }
+                else if(response is not null)
+                {
+                    string responseString = request.ReadResponse(response);
+                    Dictionary<string, List<string>> errorData = JsonConvert.DeserializeObject<Dictionary<string, List<string>>>(responseString);
+                    progress?.Report(errorData["non_field_errors"][0]);
+                }
+                else progress?.Report("لايمكن الإتصال بالسرفر!");
             }
             catch (Exception ex)
             {

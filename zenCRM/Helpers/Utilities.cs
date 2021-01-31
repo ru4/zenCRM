@@ -20,8 +20,10 @@ namespace zenCRM.Helpers
         {
             string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
             string userFilePath = Path.Combine(localAppData, "zenCRM\\");
-
             string idImagePath = userFilePath + "IdImages\\";
+
+            //string idImagePath = AppDomain.CurrentDomain.BaseDirectory + "IdImages\\";
+
             Directory.CreateDirectory(idImagePath);
             return idImagePath;
 
@@ -168,7 +170,7 @@ namespace zenCRM.Helpers
         private static void HideStatusBar(Controls.StatusBar statusBar)
         {
             statusMsgTimer = new Timer();
-            statusMsgTimer.Interval = 3000; // it will Tick in 3 seconds
+            statusMsgTimer.Interval = 6000; // it will Tick in 3 seconds
             statusMsgTimer.Tick += (s, e) =>
             {
                 statusBar.Visible = false;

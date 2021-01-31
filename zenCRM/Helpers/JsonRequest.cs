@@ -130,9 +130,17 @@ namespace zenCRM.Helpers
 
             WriteStream(obj);
 
-          
-            HttpResponse = (HttpWebResponse)HttpRequest.GetResponse();
-           
+
+            try
+            {
+                HttpResponse = (HttpWebResponse)HttpRequest.GetResponse();
+
+            }
+            catch (WebException error)
+            {
+                HttpResponse = (HttpWebResponse)error.Response;
+            }
+
             return HttpResponse;
         }
 
