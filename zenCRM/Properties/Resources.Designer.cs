@@ -153,6 +153,36 @@ namespace zenCRM.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icoCustomerDisable {
+            get {
+                object obj = ResourceManager.GetObject("icoCustomerDisable", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icoCustomerEnable {
+            get {
+                object obj = ResourceManager.GetObject("icoCustomerEnable", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icoEditWhite {
+            get {
+                object obj = ResourceManager.GetObject("icoEditWhite", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icoFax {
             get {
                 object obj = ResourceManager.GetObject("icoFax", resourceCulture);
@@ -166,6 +196,16 @@ namespace zenCRM.Properties {
         internal static System.Drawing.Bitmap icoLocation {
             get {
                 object obj = ResourceManager.GetObject("icoLocation", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icoLocationBlue {
+            get {
+                object obj = ResourceManager.GetObject("icoLocationBlue", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -216,6 +256,26 @@ namespace zenCRM.Properties {
         internal static System.Drawing.Bitmap icoPhone {
             get {
                 object obj = ResourceManager.GetObject("icoPhone", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icoPrintWhite {
+            get {
+                object obj = ResourceManager.GetObject("icoPrintWhite", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icoPrintWhite1 {
+            get {
+                object obj = ResourceManager.GetObject("icoPrintWhite1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

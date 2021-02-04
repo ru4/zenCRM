@@ -72,7 +72,7 @@ namespace zenCRM
             cTelLbl.Text = _client.Tel;
             cFaxLbl.Text = _client.Fax;
             cAddressLbl.Text = _client.Address;
-            cNotesLbl.Text = _client.Notes;
+            lblCNotesVal.Text = _client.Notes;
             cAddressTopLbl.Text = _client.Address;
             cLastUpdateLbl.Text = _client.LastUpdatedDate.ToString();
             
