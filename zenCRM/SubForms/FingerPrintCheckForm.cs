@@ -229,7 +229,7 @@ namespace zenCRM
             fpInstance.Clear();
             fpInstance.Finalize();
             fpInstance.CloseDevice();
-            if (captureThread != null) captureThread.Abort();
+           // if (captureThread != null) captureThread.Abort();
 
         }
 

@@ -487,7 +487,7 @@ namespace zenCRM
             Thread.Sleep(1000);
             int result = fpInstance.CloseDevice();
 
-            captureThread.Abort();
+            //captureThread.Abort();
             if (result == zkfp.ZKFP_ERR_OK)
             {
                 Utilities.EnableControls(false, btnVerify, btnIdentify);
@@ -634,7 +634,7 @@ namespace zenCRM
             fpInstance.Finalize();
 
             fpInstance.CloseDevice();
-            if (captureThread != null) captureThread.Abort();
+            //if (captureThread != null) captureThread.Abort();
 
         }
     }
