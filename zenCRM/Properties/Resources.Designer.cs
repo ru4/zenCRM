@@ -193,6 +193,36 @@ namespace zenCRM.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icoFingerprintDefault {
+            get {
+                object obj = ResourceManager.GetObject("icoFingerprintDefault", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icoFingerprintFailed {
+            get {
+                object obj = ResourceManager.GetObject("icoFingerprintFailed", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icoFingerprintSuccess {
+            get {
+                object obj = ResourceManager.GetObject("icoFingerprintSuccess", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap icoLocation {
             get {
                 object obj = ResourceManager.GetObject("icoLocation", resourceCulture);
@@ -256,6 +286,16 @@ namespace zenCRM.Properties {
         internal static System.Drawing.Bitmap icoPhone {
             get {
                 object obj = ResourceManager.GetObject("icoPhone", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap icoPhoneBlue {
+            get {
+                object obj = ResourceManager.GetObject("icoPhoneBlue", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -72,7 +72,7 @@ namespace zenCRM
             cTelLbl.Text = _client.Tel;
             cFaxLbl.Text = _client.Fax;
             cAddressLbl.Text = _client.Address;
-            lblCNotesVal.Text = _client.Notes;
+            cNotesLbl.Text = _client.Notes;
             cAddressTopLbl.Text = _client.Address;
             cLastUpdateLbl.Text = _client.LastUpdatedDate.ToString();
             
@@ -84,11 +84,11 @@ namespace zenCRM
             if (String.IsNullOrWhiteSpace(_client.FpTemplate))
             {
 
-                fpCheckImag.Image = Resources.fp;
+                fpCheckImag.Image = Resources.icoFingerprintFailed;
             }
             else
             {
-                fpCheckImag.Image = Resources.fp_succ;
+                fpCheckImag.Image = Resources.icoFingerprintSuccess;
 
             }
         }
@@ -141,7 +141,7 @@ namespace zenCRM
 
         private void CSuspend_Click(object sender, EventArgs e)
         {
-            var confirmResult = MessageBox.Show("هل تريد تعطيل العميل?",
+            var confirmResult = MessageBox.Show("هل تريد تعطيل حساب العميل؟",
                             "تأكيد التعطيل!",
                             MessageBoxButtons.YesNo);
             if (confirmResult == DialogResult.Yes)
@@ -152,7 +152,7 @@ namespace zenCRM
                     if (_client.IsSuspended == true)
                     {
                         InitializeBtns();
-                        DisplayMessage("تعم تعطيل العميل!", true);
+                        DisplayMessage("تم تعطيل حساب العميل بنجاح!", true);
                     }
                 }
              
@@ -161,7 +161,7 @@ namespace zenCRM
 
         private void CUnsuspend_Click(object sender, EventArgs e)
         {
-            var confirmResult = MessageBox.Show("هل تريد تتشيط العميل?",
+            var confirmResult = MessageBox.Show("هل تريد تنشيط حساب العميل؟",
                                      "تأكيد النشيط!",
                                      MessageBoxButtons.YesNo);
             if (confirmResult == DialogResult.Yes)
@@ -172,7 +172,7 @@ namespace zenCRM
                     if (_client.IsSuspended == false)
                     {
                         InitializeBtns();
-                        DisplayMessage("تم تنشيط العميل!", true);
+                        DisplayMessage("تم تنشيط حساب العميل بنجاح!", true);
                     }
                 }
               
